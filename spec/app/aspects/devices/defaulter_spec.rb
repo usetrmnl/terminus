@@ -9,11 +9,13 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
     it "answers random defaults" do
       expect(builder.call).to match(
         api_key: match_device_api_key,
-        mac_address: match_mac_address,
         firmware_update: true,
         image_timeout: 0,
         label: match_device_label,
-        refresh_rate: 900
+        mac_address: match_mac_address,
+        refresh_rate: 900,
+        screen_duration: 0,
+        command: "screen_forward"
       )
     end
 
@@ -24,11 +26,13 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
 
       expect(builder.call).to eq(
         api_key: "abc123",
-        mac_address: "02:A1:B2:C3:D4:E5",
         firmware_update: true,
         image_timeout: 0,
         label: "Device abc123",
-        refresh_rate: 900
+        mac_address: "02:A1:B2:C3:D4:E5",
+        refresh_rate: 900,
+        screen_duration: 0,
+        command: "screen_forward"
       )
     end
   end
