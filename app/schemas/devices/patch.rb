@@ -27,6 +27,7 @@ module Terminus
         optional(:wifi_band).filled :float, gteq?: 0
         optional(:wifi_signal).filled :integer
         optional(:command).filled :string
+        optional(:screen_duration).filled :integer, gteq?: 0
         optional(:touch_bar).filled :string
         optional(:wake_duration).maybe :integer
         optional(:wake_reason).filled :string
