@@ -17,17 +17,17 @@ module Terminus
         private
 
         def process mold, directory
-          mold.output_path = directory.join mold.file_name
-
-          capture_input(mold, directory).bind { converter.call mold }
-                                        .bind { |path| block_given? ? yield(path) : path }
+          mold.with(output_path: directory.join(mold.file_name))
+              .then { capture_input it, directory }
+              .bind { converter.call it }
+              .bind { |path| block_given? ? yield(path) : path }
         end
 
         def capture_input mold, directory
           content = sanitizer.call mold.content
 
           shoter.call(content, directory.join("input.png"), **mold.viewport)
-                .fmap { |path| mold.input_path = path }
+                .fmap { |path| mold.with input_path: path }
         end
       end
     end

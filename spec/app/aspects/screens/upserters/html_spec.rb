@@ -3,8 +3,6 @@
 require "hanami_helper"
 
 RSpec.describe Terminus::Aspects::Screens::Upserters::HTML, :db do
-  using Refinements::Struct
-
   subject(:upserter) { described_class.new }
 
   include_context "with screen mold"
@@ -12,10 +10,8 @@ RSpec.describe Terminus::Aspects::Screens::Upserters::HTML, :db do
   describe "#call" do
     let(:model) { Factory[:model] }
 
-    before { mold.with! model_id: model.id }
-
     it "answers screen" do
-      result = upserter.call mold
+      result = upserter.call mold.with(model_id: model.id)
 
       expect(result.success).to have_attributes(
         model_id: model.id,

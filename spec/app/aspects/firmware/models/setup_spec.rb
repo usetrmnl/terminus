@@ -29,10 +29,6 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
         status: 404
       )
     end
-
-    it "is frozen" do
-      expect(model.frozen?).to be(true)
-    end
   end
 
   describe "#to_json" do

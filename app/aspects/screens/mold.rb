@@ -4,7 +4,7 @@ module Terminus
   module Aspects
     module Screens
       # Defines the blueprint in which to create a screen.
-      Mold = Struct.new(
+      Mold = Data.define(
         :model_id,
         :device_id,
         :extension_id,
@@ -29,8 +29,7 @@ module Terminus
         :output_path
       ) do
         def initialize(**)
-          super
-          self[:kind] ||= "general"
+          super(**members.to_h { [it, nil] }, kind: "general", **)
         end
 
         def color? = dither? && Array(color_codes).any?

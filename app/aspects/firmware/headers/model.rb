@@ -40,7 +40,7 @@ module Terminus
         }.freeze
 
         # Models the HTTP headers for quick access to attributes.
-        Model = Struct.new(*KEY_MAP.values) do
+        Model = Data.define(*KEY_MAP.values) do
           using Refinements::Hash
 
           def self.for headers, key_map: KEY_MAP
@@ -48,8 +48,7 @@ module Terminus
           end
 
           def initialize(**)
-            super
-            freeze
+            super(**members.to_h { [it, nil] }, **)
           end
 
           def device_attributes

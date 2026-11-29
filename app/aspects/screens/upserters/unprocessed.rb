@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "dry/monads"
-require "refinements/struct"
 
 module Terminus
   module Aspects
@@ -16,8 +15,6 @@ module Terminus
           ]
           include Dry::Monads[:result]
 
-          using Refinements::Struct
-
           def initialize(struct: Terminus::Structs::Screen.new, **)
             @struct = struct
             super(**)
@@ -30,13 +27,13 @@ module Terminus
           attr_reader :struct
 
           def process mold, directory
-            mold.with! input_path: Pathname(directory).join("input.png"),
-                       output_path: directory.join(mold.file_name)
+            updated_mold = mold.with input_path: Pathname(directory).join("input.png"),
+                                     output_path: directory.join(mold.file_name)
 
-            image.open(mold.content)
-                 .write(mold.input_path)
-                 .then { converter.call mold }
-                 .bind { |path| save mold, path }
+            image.open(updated_mold.content)
+                 .write(updated_mold.input_path)
+                 .then { converter.call updated_mold }
+                 .bind { |path| save updated_mold, path }
           end
 
           def save(mold, path) = Success repository.upsert_with_image(path, mold, struct)
