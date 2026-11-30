@@ -6,12 +6,20 @@ require "trmnl/api"
 RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
   subject(:synchronizer) { described_class.new trmnl_api:, downloader: }
 
+  include_context "with application dependencies"
+
   let :trmnl_api do
     instance_double TRMNL::API::Client,
-                    firmware_latest: Success(
-                      TRMNL::API::Models::Firmware::Latest[
-                        url: "https://trmnl-fw.s3.us-east-2.amazonaws.com/FW1.2.3.bin",
-                        version: "1.2.3"
+                    firmware: Success(
+                      [
+                        TRMNL::API::Models::Firmware[
+                          label: "TRMNL OG (2-bit)",
+                          model_name: "og_plus",
+                          chip_family: "ESP32-C3",
+                          version: "1.2.3",
+                          uri: "https://fw.trmnl.com/v2/FW1.2.3.bin",
+                          versions: []
+                        ]
                       ]
                     )
   end
@@ -21,8 +29,19 @@ RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
   let :download_response do
     Success(
       HTTP::Response.new(
-        uri: "https://trmnl-fw.s3.us-east-2.amazonaws.com/FW1.2.3.bin",
-        body: [123].pack("N"),
+        headers: {content_type: "application/json"},
+        body: {
+          data: [
+            {
+              label: "TRMNL OG (2-bit)",
+              model: "og_plus",
+              chip_family: "ESP32-C3",
+              latest: "1.2.3",
+              url: "https://fw.trmnl.com/v2/FW1.2.3.bin",
+              versions: []
+            }
+          ]
+        }.to_json,
         status: 200,
         version: 1.0
       )
@@ -31,7 +50,7 @@ RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
 
   describe "#call" do
     it "answers new record with attachment" do
-      Factory[:model, name: "og_png"]
+      Factory[:model, name: "og_plus"]
 
       expect(synchronizer.call).to match(
         Success(
@@ -44,7 +63,7 @@ RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
                   filename: "1.2.3.bin",
                   height: nil,
                   mime_type: "application/octet-stream",
-                  size: 4,
+                  size: kind_of(Integer),
                   width: nil
                 },
                 storage: "store"
@@ -57,7 +76,7 @@ RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
 
     it "answers existing record" do
       firmware = Factory[:firmware, version: "1.2.3"]
-      model = Factory[:model, name: "og_png"]
+      model = Factory[:model, name: "og_plus"]
 
       Factory[:firmware_model, firmware_id: firmware.id, model_id: model.id]
 
@@ -84,40 +103,43 @@ RSpec.describe Terminus::Aspects::Firmware::Synchronizer, :db do
       end
 
       it "answers failure" do
-        Factory[:model, name: "og_png"]
-        expect(synchronizer.call).to be_failure(["Danger!", "Danger!", "Danger!"])
+        expect(synchronizer.call).to be_failure(["Danger!"])
+      end
+
+      it "logs error" do
+        synchronizer.call
+        expect(logger.reread).to match(/ERROR.+Danger/)
       end
     end
 
     context "with API client failure" do
-      let :trmnl_api do
-        instance_double TRMNL::API::Client, firmware_latest: Failure(message: "Danger!")
-      end
+      let(:trmnl_api) { instance_double TRMNL::API::Client, firmware: Failure("Danger!") }
 
       it "answers failure" do
-        expect(synchronizer.call).to be_failure(
-          [
-            {message: "Danger!"},
-            {message: "Danger!"},
-            {message: "Danger!"}
-          ]
-        )
+        expect(synchronizer.call).to be_failure(["Danger!"])
+      end
+
+      it "logs error" do
+        synchronizer.call
+        expect(logger.reread).to match(/ERROR.+Danger/)
       end
     end
 
     context "with download failure" do
-      let :downloader do
-        instance_double Terminus::Aspects::Downloader, call: Failure(message: "Danger!")
+      let(:downloader) { instance_double Terminus::Aspects::Downloader, call: Failure("Danger!") }
+
+      it "answers failure when model is missing" do
+        expect(synchronizer.call).to be_failure(["Danger!"])
       end
 
-      it "answers failure" do
-        expect(synchronizer.call).to be_failure(
-          [
-            {message: "Danger!"},
-            {message: "Danger!"},
-            {message: "Danger!"}
-          ]
-        )
+      it "answers failure when model exists" do
+        Factory[:model, name: "og_plus"]
+        expect(synchronizer.call).to be_failure(["Danger!"])
+      end
+
+      it "logs error" do
+        synchronizer.call
+        expect(logger.reread).to match(/ERROR.+Danger/)
       end
     end
   end

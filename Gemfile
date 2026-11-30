@@ -53,7 +53,7 @@ gem "shrine", "~> 3.6"
 gem "sidekiq", "~> 8.0"
 gem "sidekiq-scheduler", "~> 6.0"
 gem "superfluid", "~> 0.3"
-gem "trmnl-api", "~> 0.23"
+gem "trmnl-api", "~> 0.24"
 gem "versionaire", "~> 15.3"
 gem "wholeable", "~> 2.1"
 

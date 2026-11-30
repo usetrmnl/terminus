@@ -1,75 +1,82 @@
 # frozen_string_literal: true
 
 require "initable"
+require "refinements/array"
 
 module Terminus
   module Aspects
     module Firmware
       # A firmware attachment synchronizer with Core server.
       class Synchronizer
-        MODEL_MAP = {trmnl_bwry: ["og_bwry"], trmnl_og: %w[og_png og_plus], trmnl_x: ["v2"]}.freeze
-
         include Deps[
           :trmnl_api,
+          :logger,
           "aspects.downloader",
           "aspects.firmware.creator",
           repository: "repositories.firmware",
           model_repository: "repositories.model"
         ]
-        include Initable[model_map: MODEL_MAP, struct: Structs::Firmware]
+        include Initable[struct: Structs::Firmware, records: [], errors: []]
         include Dry::Monads[:result]
 
+        using Refinements::Array
+
         def call
-          model_map.keys
-                   .flat_map { fetch it }
-                   .then do |collection|
-                     if collection.all? struct then Success collection
-                     else Failure(collection.grep_v(struct))
-                     end
-                   end
+          fetch
+
+          if errors.empty?
+            Success records
+          else
+            log_errors
+            Failure errors
+          end
         end
 
         private
 
-        def fetch name
-          result = trmnl_api.firmware_latest model_name: name
+        def fetch
+          records.clear
+          errors.clear
 
-          case result
-            in Success(payload) then download name, payload
-            in Failure(errors) then errors
+          case trmnl_api.firmware
+            in Success(*models) then models.each { find_or_create it }
+            in Failure(failures) then errors.append failures
           end
         end
 
-        def download name, payload
-          case downloader.call payload.url
-            in Success(response) then find_or_create response, name, payload.version
-            in Failure(payload) then payload
+        def find_or_create record
+          model = model_repository.find_by name: record.model_name
+          firmware = repository.find_by(name: model.name, version: record.version) if model
+
+          if firmware
+            records.append firmware
+          else
+            download record, model
           end
         end
 
-        def find_or_create response, name, version
-          model_names = model_map[name]
-          models = model_repository.where name: model_names
-          firmware = repository.where(name: model_names, version:).first
-
-          return firmware if firmware
-
-          attach response, version, models
+        def download record, model
+          case downloader.call record.uri
+            in Success(response) then records.append attach(response, record.version, model)
+            in Failure(error) then errors.append error
+          end
         end
 
-        def attach response, version, models
+        def attach response, version, model
           struct.new.then do |instance|
             instance.upload StringIO.new(response), metadata: {"filename" => "#{version}.bin"}
-            instance.valid? ? create(version, instance, models) : instance.errors
+            instance.valid? ? create(version, instance, model) : errors.concat(instance.errors)
           end
         end
 
-        def create version, struct, models
+        def create version, struct, model
           repository.create_with_models(
             {version:, attachment_data: struct.attachment_attributes},
-            models.map(&:id)
+            [model.id]
           )
         end
+
+        def log_errors = errors.each { |message| logger.error { message } }
       end
     end
   end

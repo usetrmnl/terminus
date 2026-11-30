@@ -561,7 +561,7 @@ GEM
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
     transproc (1.1.1)
-    trmnl-api (0.23.0)
+    trmnl-api (0.24.0)
       cogger (~> 2.3)
       containable (~> 2.5)
       core (~> 3.4)
@@ -677,7 +677,7 @@ DEPENDENCIES
   sidekiq-scheduler (~> 6.0)
   simplecov (~> 1.0)
   superfluid (~> 0.3)
-  trmnl-api (~> 0.23)
+  trmnl-api (~> 0.24)
   versionaire (~> 15.3)
   warning (~> 1.5)
   wholeable (~> 2.1)
@@ -883,7 +883,7 @@ CHECKSUMS
   tilt (2.9.0) sha256=da5735d0280bba96e9a91041bb14aee435ccad5c17b0fa519249ae543d9aa3a5
   tone (3.5.0) sha256=abbe788e9f984e9105c7545803915267363e07343c8486427174da43e554b9b8
   transproc (1.1.1) sha256=b2f9a85ecaf7064f0b3893ffac929de9fd713b13f5aaf822b0bd091fd6f5c8c2
-  trmnl-api (0.23.0) sha256=98716927651832afce021a9dd8b7c7a56b14e31c3cd7bda3bd983b499fb87f3e
+  trmnl-api (0.24.0) sha256=978ab90729f7f1b61484280c797d64c0785fa435a2088438203d08598741b051
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
