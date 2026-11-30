@@ -18,7 +18,7 @@ module Terminus
           chromium.call do |page|
             page.content = content
             page.set_viewport(**viewport)
-            page.network.wait_for_idle duration: 5
+            page.network.wait_idle interval: 5
             page.screenshot path: output_path.to_s
           end
         end

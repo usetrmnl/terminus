@@ -12,7 +12,7 @@ RSpec.describe Terminus::Chromium::Browser do
       described_class.new
 
       expect(logger.reread).to match(
-        /DEBUG.+Ferrum browser options.+timeout.+process_timeout.+js_errors.+no-sandbox.+/
+        /DEBUG.+Ferrum browser options.+timeout.+process_timeout.+no-sandbox.+/
       )
     end
 

@@ -16,8 +16,7 @@ module Terminus
       include Initable[
         options_map: {
           ferrum_default_timeout: :timeout,
-          ferrum_process_timeout: :process_timeout,
-          ferrum_javascript_errors: :js_errors
+          ferrum_process_timeout: :process_timeout
         }
       ]
       include Dry::Monads[:result]
