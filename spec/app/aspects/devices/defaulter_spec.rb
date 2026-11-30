@@ -12,7 +12,7 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
         mac_address: match_mac_address,
         firmware_update: true,
         image_timeout: 0,
-        label: "TRMNL",
+        label: match_device_label,
         refresh_rate: 900
       )
     end
@@ -27,7 +27,7 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
         mac_address: "02:A1:B2:C3:D4:E5",
         firmware_update: true,
         image_timeout: 0,
-        label: "TRMNL",
+        label: "Device abc123",
         refresh_rate: 900
       )
     end

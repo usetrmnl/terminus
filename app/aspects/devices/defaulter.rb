@@ -17,7 +17,7 @@ module Terminus
             api_key: randomizer.alphanumeric(30),
             firmware_update: true,
             image_timeout: 0,
-            label: "TRMNL",
+            label: "Device #{randomizer.alphanumeric 5}",
             mac_address: mac_address_builder.call,
             refresh_rate: 900
           }
