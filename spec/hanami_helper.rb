@@ -18,14 +18,22 @@ using Refinements::Pathname
 Factory = ROM::Factory.configure { |config| config.rom = Hanami.app["db.rom"] }
                       .struct_namespace(Terminus::Structs)
 
-ENV["LD_PRELOAD"] = nil
 Capybara.app = Hanami.app
 Capybara.server = :puma, {Silent: true, Threads: "2:2"}
 Capybara.javascript_driver = :cuprite
 Capybara.save_path = Hanami.app.root.join "tmp/capybara"
+
+unless ENV["CHROME_URL"].nil?
+  capybara_host = ENV.fetch "CAPYBARA_HOST", "http://host.docker.internal"
+
+  Capybara.server_host = "0.0.0.0"
+  Capybara.server_port = 3001
+  Capybara.app_host = "#{capybara_host}:#{Capybara.server_port}"
+end
+
 Capybara.register_driver :cuprite do |app|
-  browser_options = Terminus::Chromium::Loader.new.call.browser_options
-  Capybara::Cuprite::Driver.new app, browser_options:, window_size: [1920, 1080]
+  configuration = Terminus::Chromium::Loader.new.call
+  Capybara::Cuprite::Driver.new app, **configuration.merge_options
 end
 
 Sidekiq.testing! :inline
