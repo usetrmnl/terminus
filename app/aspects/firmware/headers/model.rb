@@ -20,7 +20,6 @@ module Terminus
           HTTP_GAUGE_HEALTH: :gauge_healh,
           HTTP_GAUGE_SOC: :gauge_state_of_charge,
           HTTP_HEIGHT: :height,
-          HTTP_HOST: :host,
           HTTP_ID: :mac_address,
           HTTP_IMAGE_CACHED: :image_cached,
           HTTP_MODEL: :model_name,
@@ -33,7 +32,6 @@ module Terminus
           HTTP_TEMPERATURE_PROFILE: :firmware_profile,
           HTTP_UPDATE_SOURCE: :wake_reason,
           HTTP_USB_CONNECTED: :charging,
-          HTTP_USER_AGENT: :user_agent,
           HTTP_WAKE_TIME: :wake_duration,
           HTTP_WIDTH: :width,
           HTTP_WIFI_BAND: :wifi_band

@@ -16,7 +16,6 @@ RSpec.describe Terminus::Aspects::Firmware::Headers::Parser do
         HTTP_BATTERY_VOLTAGE.+
         HTTP_FW_VERSION.+
         HTTP_HEIGHT.+
-        HTTP_HOST.+
         HTTP_ID.+
         HTTP_MODEL.+
         HTTP_PERCENT_CHARGE.+
@@ -52,7 +51,6 @@ RSpec.describe Terminus::Aspects::Firmware::Headers::Parser do
           gauge_healh: 95,
           gauge_state_of_charge: 75,
           height: 480,
-          host: "https://localhost",
           image_cached: false,
           mac_address: "A1:B2:C3:D4:E5:F6",
           model_name: "og_plus",
@@ -69,7 +67,6 @@ RSpec.describe Terminus::Aspects::Firmware::Headers::Parser do
               source: "device"
             }
           ],
-          user_agent: nil,
           wake_duration: 20,
           wake_reason: "timer",
           width: 800,

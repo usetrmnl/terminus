@@ -16,7 +16,6 @@ RSpec.shared_context "with firmware headers" do
       "HTTP_GAUGE_HEALTH" => "95",
       "HTTP_GAUGE_SOC" => "75",
       "HTTP_HEIGHT" => "480",
-      "HTTP_HOST" => "https://localhost",
       "HTTP_ID" => "A1:B2:C3:D4:E5:F6",
       "HTTP_IMAGE_CACHED" => "false",
       "HTTP_MODEL" => "og",
@@ -28,7 +27,6 @@ RSpec.shared_context "with firmware headers" do
       "HTTP_TEMPERATURE_PROFILE" => "true",
       "HTTP_UPDATE_SOURCE" => "timer",
       "HTTP_USB_CONNECTED" => "false",
-      "HTTP_USER_AGENT" => "ESP32HTTPClient",
       "HTTP_WAKE_TIME" => "20",
       "HTTP_WIDTH" => "800",
       "HTTP_WIFI_BAND" => "2.4"

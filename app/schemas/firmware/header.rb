@@ -18,7 +18,6 @@ module Terminus
         optional(:HTTP_GAUGE_HEALTH).filled :integer
         optional(:HTTP_GAUGE_SOC).filled :integer
         optional(:HTTP_HEIGHT).filled :integer
-        optional(:HTTP_HOST).filled :string
         optional(:HTTP_ID).filled Types::MACAddress
         optional(:HTTP_IMAGE_CACHED).filled :bool
         optional(:HTTP_MODEL).filled :string

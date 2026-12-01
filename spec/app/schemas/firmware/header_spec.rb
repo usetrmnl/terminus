@@ -23,7 +23,6 @@ RSpec.describe Terminus::Schemas::Firmware::Header do
         HTTP_GAUGE_HEALTH: 95,
         HTTP_GAUGE_SOC: 75,
         HTTP_HEIGHT: 480,
-        HTTP_HOST: "https://localhost",
         HTTP_ID: "A1:B2:C3:D4:E5:F6",
         HTTP_IMAGE_CACHED: false,
         HTTP_MODEL: "og",
