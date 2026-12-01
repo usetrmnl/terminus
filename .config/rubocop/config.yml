@@ -85,6 +85,7 @@ Metrics/ParameterLists:
     - app/aspects/screens/faux.rb
     - app/aspects/superfluid/filters/number_to_currency.rb
     - app/views/helpers.rb
+    - lib/terminus/chromium/model.rb
 Metrics/PerceivedComplexity:
   Exclude:
     - lib/terminus/refines/icalendar/event.rb
