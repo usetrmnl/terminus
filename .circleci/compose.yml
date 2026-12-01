@@ -1,0 +1,61 @@
+services:
+  app:
+    image: bkuhlmann/alpine-ruby:latest
+    environment:
+      API_URI: http://localhost:2300
+      APP_SECRET: 89637534f5ef577003a625c4f415b374c0164c8ecaf8f6299c84e83f6e54523e
+      CAPYBARA_HOST: http://localhost
+      CHROME_URL: http://localhost:3000
+      CI: "true"
+      CIRCLECI: "true"
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${PWD}
+      HANAMI_ENV: test
+      HANAMI_PORT: "2300"
+      KEYVALUE_URL: redis://localhost:6379/1
+      TMPDIR: ${PWD}/tmp
+    network_mode: host
+    working_dir: ${PWD}
+    volumes:
+      - ${PWD}:${PWD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      chromium:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c", "sleep infinity"]
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_PASSWORD: postgres
+    network_mode: host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  valkey:
+    image: valkey/valkey:latest
+    network_mode: host
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  chromium:
+    image: ghcr.io/rubycdp/chromium:latest
+    environment:
+      CONCURRENT: 8
+    network_mode: host
+    working_dir: ${PWD}
+    volumes:
+      - ${PWD}:${PWD}
