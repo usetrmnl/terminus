@@ -19,17 +19,19 @@ RSpec.describe Terminus::Chromium::Browser do
     context "with processing timeout error" do
       subject(:browser) { described_class.new client: }
 
+      let(:error) { ENV["CHROME_URL"] ? Ferrum::ConnectTimeoutError : Ferrum::ProcessTimeoutError }
+
       before { allow(settings).to receive(:to_h).and_return(ferrum_process_timeout: 0.01) }
 
       it "logs fatal message" do
         described_class.new
-      rescue Ferrum::ProcessTimeoutError
+      rescue error
         expect(logger.reread).to match(/FATAL.+Browser process timed out after 0.01 seconds+/)
       end
 
       it "fails with same exception" do
         expectation = proc { described_class.new }
-        expect(&expectation).to raise_error(Ferrum::ProcessTimeoutError, /within 0.01 seconds/)
+        expect(&expectation).to raise_error(error, /within 0.01 seconds/)
       end
     end
   end
@@ -93,8 +95,8 @@ RSpec.describe Terminus::Chromium::Browser do
         expect(logger.reread).to match(/ERROR.+Browser recovery failed.+Danger!/)
       end
 
-      it "answers success" do
-        expect(browser.call).to be_success
+      it "answers failure" do
+        expect(browser.call).to be_failure
       end
     end
 
@@ -159,15 +161,15 @@ RSpec.describe Terminus::Chromium::Browser do
     end
   end
 
-  describe "#quit" do
-    it "quits the client" do
+  describe "#shutdown" do
+    it "shuts down the client" do
       instance = instance_spy Ferrum::Browser
       client = class_double Ferrum::Browser, new: instance
       browser = described_class.new(client:)
 
-      browser.quit
+      browser.shutdown
 
-      expect(instance).to have_received(:quit)
+      expect(instance).to have_received(:shutdown)
     end
   end
 

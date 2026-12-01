@@ -39,7 +39,7 @@ module Terminus
         @recoveries = 0
 
         log_options
-      rescue Ferrum::ProcessTimeoutError => error
+      rescue Ferrum::ConnectTimeoutError, Ferrum::ProcessTimeoutError => error
         handle_process_timeout
         raise error
       end
@@ -60,7 +60,7 @@ module Terminus
       rescue Ferrum::TimeoutError then handle_timeout
       end
 
-      def quit = lock.with_write_lock { client.quit }
+      def shutdown = lock.with_write_lock { client.shutdown }
 
       private
 
@@ -115,7 +115,7 @@ module Terminus
 
       def handle_dead_browser
         logger.warn { i18n.translate "aspects.browser.dead" }
-        Success()
+        Failure()
       end
 
       def handle_browser_error

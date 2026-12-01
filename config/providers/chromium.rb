@@ -5,5 +5,5 @@ Hanami.app.register_provider :chromium do
 
   start { register :chromium, Terminus::Chromium::Browser.new }
 
-  stop { slice[:chromium].quit }
+  stop { slice[:chromium].shutdown }
 end
