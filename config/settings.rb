@@ -12,8 +12,8 @@ module Terminus
             constructor: Types::Params::String.constrained(filled: true, min_size: 64),
             default: SecureRandom.hex(40)
     setting :api_uri, constructor: Types::Params::String.constrained(filled: true)
-    setting :ferrum_default_timeout, constructor: Types::Params::Integer, default: 30
-    setting :ferrum_process_timeout, constructor: Types::Params::Integer, default: 15
+    setting :ferrum_default_timeout, constructor: Types::Params::Integer, default: 60
+    setting :ferrum_process_timeout, constructor: Types::Params::Integer, default: 60
     setting :fonts_root,
             constructor: Terminus::Types::Pathname,
             default: Hanami.app.root.join("public/fonts")

@@ -143,7 +143,7 @@ RSpec.describe Terminus::Chromium::Browser do
       subject(:browser) { described_class.new client: }
 
       let :message do
-        "Browser timed out after 30 seconds. " \
+        "Browser timed out after #{settings.ferrum_default_timeout} seconds. " \
         "This might be due to the page taking a long time to load."
       end
 
