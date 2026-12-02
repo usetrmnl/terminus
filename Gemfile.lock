@@ -57,7 +57,7 @@ GEM
       concurrent-ruby (~> 1.3)
     content_disposition (1.0.0)
     core (3.6.0)
-    crass (1.0.8)
+    crass (1.0.9)
     csv (3.3.7)
     cuprite (0.22)
       capybara (~> 3.0)
@@ -73,9 +73,8 @@ GEM
     diff-lcs (1.6.2)
     domain_name (0.7.20261117)
     dotenv (3.2.0)
-    down (6.0.0)
+    down (6.1.0)
       addressable (~> 2.8)
-      base64 (~> 0.3)
       tempfile (>= 0.3.1)
     dry-auto_inject (1.2.2)
       dry-core (~> 1.1)
@@ -512,15 +511,15 @@ GEM
       zeitwerk (~> 2.8)
     samovar (2.5.1)
       console (~> 1.0)
-    sanitize (7.0.2)
-      crass (~> 1.0.8)
+    sanitize (7.0.3)
+      crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
-    sequel (5.110.0)
+    sequel (5.111.0)
       bigdecimal
     shrine (3.11.1)
       content_disposition (~> 1.0)
       down (>= 5.1, < 7)
-    sidekiq (8.1.7)
+    sidekiq (8.1.8)
       connection_pool (>= 3.0.0)
       json (>= 2.16.0)
       logger (>= 1.7.0)
@@ -582,7 +581,7 @@ GEM
     versionaire (15.6.0)
       refinements (~> 14.0)
     warning (1.6.0)
-    websocket-driver (0.9.1)
+    websocket-driver (0.9.2)
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.3.0)
@@ -704,7 +703,7 @@ CHECKSUMS
   containable (2.7.0) sha256=92edb7fc4e66374ef8b034e6b9390f674f1a85e59b0dfb22282cd779a7b2c391
   content_disposition (1.0.0) sha256=aa153da9c1543a45413a3f5f281d8dd50384bb0fba864fe1bd42ba80d88da516
   core (3.6.0) sha256=6ebfe0a3b7a5fd44d9e5a50ad949db2e51dea3eac7c2bef1f816fd4ae96f1c12
-  crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
+  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (0.22) sha256=0be36125d65f5fe06a4355413e5518fe81400cf6e5cced26f131295584296509
   database_cleaner-core (2.0.1) sha256=8646574c32162e59ed7b5258a97a208d3c44551b854e510994f24683865d846c
@@ -714,7 +713,7 @@ CHECKSUMS
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
-  down (6.0.0) sha256=20bd223788d5c29f891539b698d0886b7b10a58dc3c62b324f872ae54b420be1
+  down (6.1.0) sha256=c8eaed5b901f4d858ebb131d16199e67431eba993881d6efc62cf05ec289dc59
   dry-auto_inject (1.2.2) sha256=e548b45177c12768a1cb7b18563da21252420cbfce8e415ae8bafa97ca12d152
   dry-cli (1.4.1) sha256=b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874
   dry-configurable (1.4.0) sha256=e35d1b5f3c081753ef361f564919db79000f32cfa6f20ee3a3ba5921b41b73ce
@@ -867,10 +866,10 @@ CHECKSUMS
   rufus-scheduler (3.9.2) sha256=55fa9e4db0ff69d7f38c804f17baba0c9bce5cba39984ae3c5cf6c039d1323b9
   runcom (13.5.0) sha256=5553c09b881a2f9a3e65a582c1bea8c72f86f91b4049af82a584b94293fb5b80
   samovar (2.5.1) sha256=8a9fc41eb8868084f0321eb41678c485cfbc7d282fb306c0be67c3284b1d2394
-  sanitize (7.0.2) sha256=84c14aca3f69ee42da4ccd8aef5ee0f70c94bd600a652260b37fbfe833a77b97
-  sequel (5.110.0) sha256=c316335b352adb4109bb02ade237b1a6dbd493493def34542ce05893f62138ae
+  sanitize (7.0.3) sha256=7f92d7b56843ecb36924bc5b7a360a09af281aeef88fd603fe02c7070c2f9d78
+  sequel (5.111.0) sha256=ecb5490d8d79f630bf95ee8ce6d1bb0b5a276adcbd7b23e038ac53ce4235890e
   shrine (3.11.1) sha256=01ce366066013c226a88f1e078328e59b58812ba14193acec9f14fdd4b04e41e
-  sidekiq (8.1.7) sha256=91ad48c7e6c32e1846bf1d5b74c27948758049b93fed0cb539f8d586c7de3415
+  sidekiq (8.1.8) sha256=27cde03db00d3b683b75225733a37f9b6537ef8067e7b377e216e553d21f9104
   sidekiq-scheduler (6.0.2) sha256=1065f1a989e750849de1d23d1f34338c104ed6ec5a6dc22a2620c5af54a2d6fc
   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
   sod (2.6.0) sha256=848bf5c5ac714be3efa9ef7179aeb96d1ab2993819d13dcf657d5c67387e4f9c
@@ -890,7 +889,7 @@ CHECKSUMS
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   versionaire (15.6.0) sha256=083b62562ded471911dda7d596690da67ea13d9730486532277d6196bdff596c
   warning (1.6.0) sha256=a49cdfae19fb77d19afff2efbe45f8ab759e9cd25b4e4ce2c79dbaf46bdb6c9e
-  websocket-driver (0.9.1) sha256=8b6c5c0834f77f53b86d486cc761c99d60df807a8264267ea52fca0da660bb1e
+  websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
   websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   wholeable (2.5.0) sha256=956e2f67f8b21dc252ecc43cea643badb24b3c5b6ae6766107e80adf925125fc
   xdg (10.5.0) sha256=5f8091d3477636bdab167ae1e748fd813310cca1b7c4204e85cc438f5f72f12b
