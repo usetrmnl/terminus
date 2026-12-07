@@ -32,6 +32,15 @@ RSpec.describe Terminus::Aspects::Screens::Shoter do
 
     let(:path) { temp_dir.join "test.jpeg" }
 
+    it "sanitizes content" do
+      sanitizer = instance_spy Terminus::Aspects::Sanitizer
+      shoter = described_class.new(sanitizer:)
+
+      shoter.call content, path, width: 800, height: 480
+
+      expect(sanitizer).to have_received(:call).with(content)
+    end
+
     it "creates screenshot" do
       shoter.call content, path, width: 800, height: 480
       image = MiniMagick::Image.new path
@@ -48,6 +57,12 @@ RSpec.describe Terminus::Aspects::Screens::Shoter do
       shoter = described_class.new(chromium:)
 
       expect(shoter.call(content, path, width: 800, height: 480)).to be_failure("Danger!")
+    end
+  end
+
+  describe "#inspect" do
+    it "has inspected attributes" do
+      expect(shoter.inspect).to match_inspection(sanitizer: "Terminus::Aspects::Sanitizer")
     end
   end
 end
