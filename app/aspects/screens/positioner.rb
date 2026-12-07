@@ -12,16 +12,17 @@ module Terminus
           :i18n,
           :logger,
           playlist_repository: "repositories.playlist",
-          item_repository: "repositories.playlist_item"
+          item_repository: "repositories.playlist_item",
+          device_repository: "repositories.device"
         ]
         include Initable[
           directions: {forward: :subsequent, backward: :previous, first: :first, last: :last}
         ]
         include Dry::Monads[:result]
 
-        def call device, direction: :forward, command: :skip
-          find_playlist(device).bind { |playlist| process command, playlist, by: direction }
-                               .bind { |item| obtain_screen item }
+        def call device, direction: :forward
+          find_playlist(device).bind { |playlist| process playlist, by: direction }
+                               .bind { |item| process_current_screen item, device }
         end
 
         private
@@ -35,11 +36,11 @@ module Terminus
           Failure "Unable to obtain next screen. Can't find playlist with ID: #{id.inspect}."
         end
 
-        def process command, playlist, by:
-          if command != :skip || playlist.automatic?
-            update playlist, by:
-          else
+        def process playlist, by:
+          if by == :none || playlist.manual?
             Success playlist.current_item
+          else
+            update playlist, by:
           end
         end
 
@@ -67,10 +68,14 @@ module Terminus
           end
         end
 
-        def obtain_screen item
-          return Success item.screen if item
-
-          Failure i18n.translate("aspects.screens.positioner.empty_playlist")
+        def process_current_screen item, device
+          if item
+            screen = item.screen
+            device_repository.update device.id, current_screen_id: screen.id
+            Success screen
+          else
+            Failure i18n.translate("aspects.screens.positioner.empty_playlist")
+          end
         end
       end
     end
