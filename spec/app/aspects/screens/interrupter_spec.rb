@@ -2,90 +2,155 @@
 
 require "hanami_helper"
 
-RSpec.describe Terminus::Aspects::Screens::Interrupter do
+RSpec.describe Terminus::Aspects::Screens::Interrupter, :db do
   subject(:interrupter) { described_class.new positioner: }
 
   let(:positioner) { instance_spy Terminus::Aspects::Screens::Positioner }
 
   describe "#call" do
-    let(:device) { Factory.structs[:device] }
+    let(:device) { Factory[:device] }
 
-    it "processes device identify command" do
-      device = Factory.structs[:device, command: "identify"]
+    it "updates device commanded at" do
+      device = Factory[:device, command: "screen_first"]
+      interrupter.call device, event: "screen_first"
+
+      expect(Terminus::Repositories::Device.new.find(device.id).commanded_at).to be_a(Time)
+    end
+
+    it "doesn't update device commanded at when there is no event" do
+      device = Factory[:device]
+      interrupter.call device
+
+      expect(Terminus::Repositories::Device.new.find(device.id).commanded_at).to be(nil)
+    end
+
+    it "processes guest command" do
+      device = Factory[:device, command: "guest"]
+      guest = instance_spy Terminus::Aspects::Screens::Interrupts::Guest
+      interrupter = described_class.new(guest:)
+
+      interrupter.call device, event: "button"
+
+      expect(guest).to have_received(:call).with(kind_of(Terminus::Structs::Device))
+    end
+
+    it "processes guest command and forwards position when screen duration has expired" do
+      device = Factory[:device, command: "guest", screen_duration: 0]
+
+      interrupter.call device, event: "button"
+
+      expect(positioner).to have_received(:call).with(
+        kind_of(Terminus::Structs::Device),
+        direction: :forward
+      )
+    end
+
+    it "processes identify command" do
+      device = Factory[:device, command: "identify"]
       identify = instance_spy Terminus::Aspects::Screens::Interrupts::Identify
       interrupter = described_class.new(identify:)
 
       interrupter.call device, event: "button"
 
-      expect(identify).to have_received(:call).with(device)
+      expect(identify).to have_received(:call).with(kind_of(Terminus::Structs::Device))
     end
 
-    it "processes device screen first command" do
-      device = Factory.structs[:device, command: "screen_first"]
+    context "when pause command is paused" do
+      let(:device) { Factory[:device, command: "pause"] }
+      let(:device_repository) { Terminus::Repositories::Device.new }
+
+      it "updates paused at" do
+        interrupter.call device, event: "button"
+        expect(device_repository.find(device.id).paused_at).to be_a(Time)
+      end
+
+      it "uses none direction" do
+        interrupter.call device, event: "button"
+        expect(positioner).to have_received(:call).with(
+          kind_of(Terminus::Structs::Device),
+          direction: :none
+        )
+      end
+    end
+
+    context "when pause command is unpaused" do
+      let(:device) { Factory[:device, command: "pause", paused_at: Time.now] }
+      let(:device_repository) { Terminus::Repositories::Device.new }
+
+      it "removes paused at" do
+        interrupter.call device, event: "button"
+        expect(device_repository.find(device.id).paused_at).to be(nil)
+      end
+
+      it "uses forward direction" do
+        interrupter.call device, event: "button"
+        expect(positioner).to have_received(:call).with(
+          kind_of(Terminus::Structs::Device),
+          direction: :forward
+        )
+      end
+    end
+
+    it "processes screen first command" do
+      device = Factory[:device, command: "screen_first"]
       interrupter.call device, event: "screen_first"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "screen_first",
+        kind_of(Terminus::Structs::Device),
         direction: :first
       )
     end
 
-    it "processes device screen first command as restart playlist" do
+    it "processes restart playlist command (alias: screen first)" do
       interrupter.call device, event: "restart_playlist"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "restart_playlist",
+        kind_of(Terminus::Structs::Device),
         direction: :first
       )
     end
 
-    it "processes device screen backward command" do
-      device = Factory.structs[:device, command: "screen_backward"]
+    it "processes screen backward command" do
+      device = Factory[:device, command: "screen_backward"]
       interrupter.call device, event: "screen_backward"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "screen_backward",
+        kind_of(Terminus::Structs::Device),
         direction: :backward
       )
     end
 
-    it "processes device screen backward command as rewind" do
+    it "processes rewind command (alias: screen backward)" do
       interrupter.call device, event: "rewind"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "rewind",
+        kind_of(Terminus::Structs::Device),
         direction: :backward
       )
     end
 
-    it "processes device screen forward command" do
-      device = Factory.structs[:device, command: "screen_forward"]
+    it "processes screen forward command" do
+      device = Factory[:device, command: "screen_forward"]
       interrupter.call device, event: "screen_forward"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "screen_forward",
+        kind_of(Terminus::Structs::Device),
         direction: :forward
       )
     end
 
-    it "processes device screen last command" do
-      device = Factory.structs[:device, command: "screen_last"]
+    it "processes screen last command" do
+      device = Factory[:device, command: "screen_last"]
       interrupter.call device, event: "screen_last"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "screen_last",
+        kind_of(Terminus::Structs::Device),
         direction: :last
       )
     end
 
-    it "processes device screen wipe command" do
-      device = Factory.structs[:device, command: "screen_wipe"]
+    it "processes screen wipe command" do
+      device = Factory[:device, command: "screen_wipe"]
       wipe = instance_spy Terminus::Aspects::Screens::Interrupts::Wipe
       interrupter = described_class.new(wipe:)
 
@@ -94,33 +159,65 @@ RSpec.describe Terminus::Aspects::Screens::Interrupter do
       expect(wipe).to have_received(:call)
     end
 
-    it "forwards to next screen when event is unknown" do
-      device = Factory.structs[:device]
-      interrupter.call device
+    it "processes screen refresh command" do
+      device = Factory[:device, command: "screen_refresh"]
+      refresh = instance_spy Terminus::Aspects::Screens::Interrupts::Refresh
+      interrupter = described_class.new(refresh:)
 
-      expect(positioner).to have_received(:call).with(device, direction: :forward, command: :skip)
+      interrupter.call device, event: "button"
+
+      expect(refresh).to have_received(:call)
     end
 
-    it "processes device command for the EXT0 event" do
-      device = Factory.structs[:device, command: "screen_first"]
+    it "processes sleep command" do
+      device = Factory[:device, command: "sleep"]
+      sleep = instance_spy Terminus::Aspects::Screens::Interrupts::Sleep
+      interrupter = described_class.new(sleep:)
+
+      interrupter.call device, event: "button"
+
+      expect(sleep).to have_received(:call).with(kind_of(Terminus::Structs::Device))
+    end
+
+    it "processes sleep command and forwards position when screen duration has expired" do
+      device = Factory[:device, command: "sleep", screen_duration: 0]
+      interrupter.call device, event: "button"
+
+      expect(positioner).to have_received(:call).with(
+        kind_of(Terminus::Structs::Device),
+        direction: :forward
+      )
+    end
+
+    it "forwards to next screen when event is unknown" do
+      device = Factory[:device]
+      interrupter.call device
+
+      expect(positioner).to have_received(:call).with(
+        kind_of(Terminus::Structs::Device),
+        direction: :forward
+      )
+    end
+
+    it "processes EXT0 event" do
+      device = Factory[:device, command: "screen_first"]
       interrupter.call device, event: "EXT0"
 
       expect(positioner).to have_received(:call).with(
-        device,
-        command: "screen_first",
+        kind_of(Terminus::Structs::Device),
         direction: :first
       )
     end
 
-    it "renders invalid device command error screen" do
-      device = Factory.structs[:device, command: "bogus"]
+    it "renders error screen for invalid command" do
+      device = Factory[:device, command: "bogus"]
       error = instance_spy Terminus::Aspects::Screens::Interrupts::Error
       interrupter = described_class.new(error:)
 
       interrupter.call device, event: "button"
 
       expect(error).to have_received(:call).with(
-        device,
+        kind_of(Terminus::Structs::Device),
         "Invalid device command: bogus. Please check your device's settings."
       )
     end
@@ -134,15 +231,14 @@ RSpec.describe Terminus::Aspects::Screens::Interrupter do
 
       it "remains asleep when button isn't pressed" do
         interrupter.call device, event: "timer"
-        expect(sleep).to have_received(:call).with(device)
+        expect(sleep).to have_received(:call).with(kind_of(Terminus::Structs::Device))
       end
 
       it "temporarily wakes when button is pressed" do
         interrupter.call device, event: "button"
 
         expect(positioner).to have_received(:call).with(
-          device,
-          command: "screen_forward",
+          kind_of(Terminus::Structs::Device),
           direction: :forward
         )
       end
