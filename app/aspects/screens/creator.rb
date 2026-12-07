@@ -8,7 +8,7 @@ module Terminus
       # Creates (or finds) record with image attachment using only HTML content.
       class Creator
         include Deps[
-          "aspects.screens.temp_pather",
+          "aspects.screens.builder",
           "aspects.screens.mold_builder",
           repository: "repositories.screen"
         ]
@@ -28,7 +28,9 @@ module Terminus
         end
 
         def create mold
-          temp_pather.call(mold) { |path| Success repository.create_with_image(path, mold) }
+          Pathname.mktmpdir do |root|
+            builder.call(mold, root).fmap { repository.create_with_image it.output_path, it }
+          end
         end
       end
     end
