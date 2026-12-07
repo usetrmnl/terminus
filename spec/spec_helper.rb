@@ -42,6 +42,8 @@ SPEC_ROOT = Pathname(__dir__).realpath.freeze
 
 POORLY_MAINTAINED_GEMS = /
   http.cookie
+  |
+  icalendar
 /x
 
 using Refinements::Pathname
