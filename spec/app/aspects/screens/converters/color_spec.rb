@@ -80,8 +80,8 @@ RSpec.describe Terminus::Aspects::Screens::Converters::Color do
       )
     end
 
-    it "answers path" do
-      expect(converter.call(test_mold)).to be_success(test_mold.output_path)
+    it "answers mold" do
+      expect(converter.call(test_mold)).to be_success(test_mold)
     end
 
     it "answers failure when MiniMagick can't convert" do

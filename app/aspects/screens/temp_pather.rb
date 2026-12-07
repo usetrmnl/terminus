@@ -20,7 +20,10 @@ module Terminus
           mold.with(output_path: directory.join(mold.file_name))
               .then { capture_input it, directory }
               .bind { converter.call it }
-              .bind { |path| block_given? ? yield(path) : path }
+              .bind do |updated_mold|
+                path = updated_mold.output_path
+                block_given? ? yield(path) : path
+              end
         end
 
         def capture_input mold, directory

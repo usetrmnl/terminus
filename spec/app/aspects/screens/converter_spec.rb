@@ -57,8 +57,8 @@ RSpec.describe Terminus::Aspects::Screens::Converter do
       )
     end
 
-    it "answers image path" do
-      expect(converter.call(test_mold)).to be_success(test_mold.output_path)
+    it "answers mold" do
+      expect(converter.call(test_mold)).to be_success(test_mold)
     end
   end
 end

@@ -26,10 +26,10 @@ module Terminus
             image.open(updated_mold.content)
                  .write(updated_mold.input_path)
                  .then { converter.call updated_mold }
-                 .bind { |path| save updated_mold, path }
+                 .bind { save it }
           end
 
-          def save(mold, path) = Success repository.upsert_with_image(path, mold)
+          def save(mold) = Success repository.upsert_with_image(mold.output_path, mold)
         end
       end
     end

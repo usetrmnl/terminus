@@ -170,8 +170,8 @@ RSpec.describe Terminus::Aspects::Screens::Converters::Monochrome do
       )
     end
 
-    it "answers path" do
-      expect(converter.call(test_mold)).to be_success(test_mold.output_path)
+    it "answers mold" do
+      expect(converter.call(test_mold)).to be_success(test_mold)
     end
 
     it "answers failure with unsupported bit depth" do

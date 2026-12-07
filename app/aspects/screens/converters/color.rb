@@ -18,7 +18,6 @@ module Terminus
           private
 
           def convert mold
-            output_path = mold.output_path
             colors = mold.color_codes.map { "xc:#{it}" }
             type = mold.file_type
 
@@ -54,10 +53,10 @@ module Terminus
                 tool.define "webp:lossless=true"
               end
 
-              tool << "#{type}:#{output_path}"
+              tool << "#{type}:#{mold.output_path}"
             end
 
-            Success output_path
+            Success mold
           end
         end
       end

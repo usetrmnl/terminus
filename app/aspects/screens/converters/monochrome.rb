@@ -79,7 +79,7 @@ module Terminus
               tool << "#{mold.file_type}:#{output_path}"
             end
 
-            Success output_path
+            Success mold
           end
         end
       end
