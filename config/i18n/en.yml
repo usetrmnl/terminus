@@ -128,12 +128,16 @@ en:
     shared:
       _fields:
         commands:
+          guest: Guest
           identify: Identify
+          pause: Pause
           screen_backward: Previous Screen
           screen_first: First Screen
           screen_forward: Next Screen
           screen_last: Last Screen
+          screen_refresh: Screen Refresh
           screen_wipe: Screen Wipe
+          sleep: Sleep
   dry_validation:
     errors:
       device:
