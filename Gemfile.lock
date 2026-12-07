@@ -73,7 +73,7 @@ GEM
     diff-lcs (1.6.2)
     domain_name (0.7.20261117)
     dotenv (3.2.0)
-    down (6.1.1)
+    down (6.1.2)
       addressable (~> 2.8)
       tempfile (>= 0.3.1)
     dry-auto_inject (1.2.2)
@@ -245,7 +245,7 @@ GEM
     htmx (4.2.0)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
-    http (6.0.4)
+    http (6.0.5)
       http-cookie (~> 1.0)
       llhttp (~> 0.6.1)
     http-cookie (1.1.6)
@@ -256,7 +256,7 @@ GEM
       base64
       ice_cube (~> 0.16)
       logger
-    ice_cube (0.17.0)
+    ice_cube (0.18.0)
     ice_nine (0.11.2)
     infusible (5.5.0)
       marameters (~> 5.0)
@@ -273,7 +273,7 @@ GEM
       irb (~> 1.16)
       zeitwerk (~> 2.8)
     json (3.2.0)
-    jwt (3.3.2)
+    jwt (3.4.0)
       base64
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
@@ -284,7 +284,7 @@ GEM
     liquid (5.14.0)
       bigdecimal
       strscan (>= 3.1.1)
-    llhttp (0.6.2)
+    llhttp (0.6.3)
     localhost (1.8.0)
       bake
     logger (1.7.0)
@@ -298,7 +298,7 @@ GEM
       dry-schema (~> 1.16)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
-    mini_magick (5.4.0)
+    mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
@@ -331,7 +331,7 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    pg (1.7.0)
+    pg (1.7.1)
     pipeable (2.6.0)
       containable (~> 2.5)
       core (~> 3.4)
@@ -395,13 +395,13 @@ GEM
     repl_type_completor (0.1.18)
       prism (>= 1.0)
       rbs (>= 2.7.0)
-    rexml (3.4.4)
+    rexml (3.4.5)
     rfc-api-problem (0.2.0)
       rack (~> 3.0)
       rexml (~> 3.4)
     roda (3.110.0)
       rack
-    rodauth (2.52.0)
+    rodauth (2.52.1)
       roda (>= 2.6.0)
       sequel (>= 4)
     rom (5.4.3)
@@ -514,11 +514,11 @@ GEM
     sanitize (7.0.3)
       crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
-    sequel (5.111.0)
+    sequel (5.111.1)
       bigdecimal
-    shrine (3.11.1)
+    shrine (3.12.1)
       content_disposition (~> 1.0)
-      down (>= 5.1, < 7)
+      down (>= 6.1.2, < 7)
     sidekiq (8.1.8)
       connection_pool (>= 3.0.0)
       json (>= 2.16.0)
@@ -713,7 +713,7 @@ CHECKSUMS
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
-  down (6.1.1) sha256=5a86d62e9d1ec09e832df76ed0c4cccf48060acffe2d7e47172cd0c2bc8dd537
+  down (6.1.2) sha256=18dffeefd5d008a77706e2cce904bc89cecce15ca85b90d974f4c4bf1138848c
   dry-auto_inject (1.2.2) sha256=e548b45177c12768a1cb7b18563da21252420cbfce8e415ae8bafa97ca12d152
   dry-cli (1.4.1) sha256=b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874
   dry-configurable (1.4.0) sha256=e35d1b5f3c081753ef361f564919db79000f32cfa6f20ee3a3ba5921b41b73ce
@@ -755,11 +755,11 @@ CHECKSUMS
   hanami-view (3.0.3) sha256=aba79f0ee943526eb7589776901682693800029bab6f30bf430de2eeb845a85f
   hanami-webconsole (3.0.1) sha256=71b361dc081710fbc5cd2866c3dc4737e353de550a11d881a4bba48800759de3
   htmx (4.2.0) sha256=6aa873b3cc35eaae9728fb8fc23d40f86bfe0326a440d640bab2288ac69d6c2e
-  http (6.0.4) sha256=3768f902489ea8309424f1881c668af8d3ca73675648a755dfe2cb0030d42d26
+  http (6.0.5) sha256=24f8c2bd8269392478f986bdd93e2df411a20aa5f673c56228883ba22f4b0ec5
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   icalendar (2.14.0) sha256=e1eec38259d66b9461c702f33d405b35258a49785e59068e7c26e987bccf68b5
-  ice_cube (0.17.0) sha256=32deb45dda4b4acc53505c2f581f6d32b5afc04d29b9004769944a0df5a5fcbe
+  ice_cube (0.18.0) sha256=83efce234b8b59f59c788d526dd8316f72ba4d6debc8cb1775f89abbc67d28f2
   ice_nine (0.11.2) sha256=5d506a7d2723d5592dc121b9928e4931742730131f22a1a37649df1c1e2e63db
   infusible (5.5.0) sha256=c6296c4e856e9a56edfc9df593816671e57bed506647fd07476b74f8f3848aa5
   initable (1.5.0) sha256=116cd2c4bea2b58cc3d38b9f04eb09670b51ff14298e940ccfac398ad2d2a651
@@ -768,19 +768,19 @@ CHECKSUMS
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   irb-kit (2.5.0) sha256=8ea492c46876cfc3a3c7a4d72709584a1f44d74d3c76eb9933c8036df124d7c4
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
-  jwt (3.3.2) sha256=8240002e6f9a68fd5b9a05ed5cc1493ac90bfdcfd8ff10faa3831f67f7fb60ad
+  jwt (3.4.0) sha256=e1a3211c224b2b7927c5ef8c7324721b03c45681fdbeb9fd0ce37543b777ab66
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   launchy (3.1.1) sha256=72b847b5cc961589dde2c395af0108c86ff0119f42d4648d25b5440ebb10059e
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   liquid (5.14.0) sha256=e1020c2b2ee58c7a4d3bfdc7a331537bd27a783353748bff0bf27c6ac0c17065
-  llhttp (0.6.2) sha256=3c3c59aafb1e1594ab2f45293478f697458f5a91eb0f0db4b27f61a064024982
+  llhttp (0.6.3) sha256=9f1dc5e7e183db31de2c737a5a8f84cc4fec89b8995ff2d2224dafc93fed1de2
   localhost (1.8.0) sha256=df7ea825b4f64949c588c17efac86bc47ddc4460d723778abe933b71759b2701
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   marameters (5.5.0) sha256=d38ffcfe3773581d0762a070f0a9c4fd27adea55871b3b4acf3c290762918d60
   marcel (2.1.0) sha256=f8b0327111dc7e516331eeefe052e981ce50e2bd826c1042a53cdf047fcc3512
   matrix (0.4.3) sha256=a0d5ab7ddcc1973ff690ab361b67f359acbb16958d1dc072b8b956a286564c5b
   metapath (0.0.1) sha256=5d5a933926565f65c45e0d78c991c8f98f65787bb4b99a41d4defce8a60e542b
-  mini_magick (5.4.0) sha256=f120af581d9ed4ec52c57f35a67a605d112bb1d8f582d1415b147fda42d11d78
+  mini_magick (5.4.1) sha256=4f47de71c7aa285f37568c4742a586f467dc4df14d6a889ba344fae031a55cb2
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
   mini_portile2 (2.8.9) sha256=0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289
   mustermann (3.1.1) sha256=4c6170c7234d5499c345562ba7c7dfe73e1754286dcc1abb053064d66a127198
@@ -798,7 +798,7 @@ CHECKSUMS
   optparse (0.8.1) sha256=42bea10d53907ccff4f080a69991441d611fbf8733b60ed1ce9ee365ce03bd1a
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
-  pg (1.7.0) sha256=f7b536501284e883d4c9ef86dbde0313063e4aaafc23575b0017b0d572a26afb
+  pg (1.7.1) sha256=e03adf331a67554b3123289a562878089f630d434a00c6980098ef54c2a70f42
   pipeable (2.6.0) sha256=796424f2aa5b0997e4cadded413d5f9e2e6fa7b6c9ec2cb8d7aec4575d7aa68d
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
@@ -832,10 +832,10 @@ CHECKSUMS
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
   repl_type_completor (0.1.18) sha256=38f6f99076512d3f38f1a0fe177226d2260908d1220dc5294877a45370010f39
-  rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
+  rexml (3.4.5) sha256=65533089925a7cdfd416ba865d44f5bb1d13e106a3d7f2551de678e7bcd3be24
   rfc-api-problem (0.2.0) sha256=1494dceee3eb2fd59f5f8e64541fdc669542bd26446ac20674df03e6dce0dc41
   roda (3.110.0) sha256=474afda2668759c668b87de5bd6ddb996669a6fe75cca5c90c999c6abd8e7b30
-  rodauth (2.52.0) sha256=d75ad41ae315d4c9cce0d71fc6623a3f33af7671d028271c60b70ed5c5b0ceae
+  rodauth (2.52.1) sha256=31f0f7357822349d539139130e7d5915486ba734181fe43417c03accae4ace72
   rom (5.4.3) sha256=dc8925ba216e9635651edbbb1b4ddc0f145782a100e78458434e5f0aacfec2c8
   rom-changeset (5.4.0) sha256=503b9d2ad082743a28c06da70d431c7f12c18c4c0bca7f90c66d5aa2e13db898
   rom-core (5.4.0) sha256=a08264e40892cf86a57e32f6c09803b30e4fb3b1da86a64d41e71d92575df08f
@@ -867,8 +867,8 @@ CHECKSUMS
   runcom (13.5.0) sha256=5553c09b881a2f9a3e65a582c1bea8c72f86f91b4049af82a584b94293fb5b80
   samovar (2.5.1) sha256=8a9fc41eb8868084f0321eb41678c485cfbc7d282fb306c0be67c3284b1d2394
   sanitize (7.0.3) sha256=7f92d7b56843ecb36924bc5b7a360a09af281aeef88fd603fe02c7070c2f9d78
-  sequel (5.111.0) sha256=ecb5490d8d79f630bf95ee8ce6d1bb0b5a276adcbd7b23e038ac53ce4235890e
-  shrine (3.11.1) sha256=01ce366066013c226a88f1e078328e59b58812ba14193acec9f14fdd4b04e41e
+  sequel (5.111.1) sha256=0dfe8b7e2d517e195604e62a8e531b29c451ce749aabc02178828c33a95d8b06
+  shrine (3.12.1) sha256=dfc8269b775c8700e869cfea0ec75bc1e809b291d0794698668afef25ad738d9
   sidekiq (8.1.8) sha256=27cde03db00d3b683b75225733a37f9b6537ef8067e7b377e216e553d21f9104
   sidekiq-scheduler (6.0.2) sha256=1065f1a989e750849de1d23d1f34338c104ed6ec5a6dc22a2620c5af54a2d6fc
   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
