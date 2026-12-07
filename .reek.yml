@@ -47,6 +47,7 @@ detectors:
       - Terminus::Aspects::Extensions::Renderers::Image#render_multiple
       - Terminus::Aspects::Firmware::Synchronizer#attach
       - Terminus::Aspects::Playlists::ScreenOptioner#call
+      - Terminus::Aspects::Screens::Builder#screenshot
       - Terminus::Aspects::Screens::Compressor#convert
       - Terminus::Aspects::Screens::Converters::Color#convert
       - Terminus::Aspects::Screens::Converters::Monochrome#as_one_bit
