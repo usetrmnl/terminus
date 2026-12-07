@@ -15,7 +15,7 @@ module Terminus
                          .to_a
       end
 
-      def create_with_image path, mold, struct
+      def create_with_image path, mold, struct: Structs::Screen.new
         path.open { struct.upload it, metadata: {"filename" => mold.file_name} }
         find create(image_data: struct.image_attributes, **mold.image_attributes).id
       end
@@ -35,9 +35,9 @@ module Terminus
                          .to_a
       end
 
-      def upsert_with_image path, mold, struct
+      def upsert_with_image path, mold, struct: Structs::Screen.new
         record = find_by(name: mold.name, model_id: mold.model_id).then do |found|
-          found ? update_with_image(path, mold, found) : create_with_image(path, mold, struct)
+          found ? update_with_image(path, mold, found) : create_with_image(path, mold, struct:)
         end
 
         find record.id

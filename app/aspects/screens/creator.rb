@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "dry/monads"
-require "initable"
 
 module Terminus
   module Aspects
@@ -13,7 +12,6 @@ module Terminus
           "aspects.screens.mold_builder",
           repository: "repositories.screen"
         ]
-        include Initable[struct: proc { Terminus::Structs::Screen.new }]
         include Dry::Monads[:result]
 
         def call(**)
@@ -30,9 +28,7 @@ module Terminus
         end
 
         def create mold
-          temp_pather.call mold do |path|
-            Success repository.create_with_image(path, mold, struct)
-          end
+          temp_pather.call(mold) { |path| Success repository.create_with_image(path, mold) }
         end
       end
     end

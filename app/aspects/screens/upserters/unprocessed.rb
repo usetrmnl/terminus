@@ -15,16 +15,9 @@ module Terminus
           ]
           include Dry::Monads[:result]
 
-          def initialize(struct: Terminus::Structs::Screen.new, **)
-            @struct = struct
-            super(**)
-          end
-
           def call(mold) = Pathname.mktmpdir { process mold, it }
 
           private
-
-          attr_reader :struct
 
           def process mold, directory
             updated_mold = mold.with input_path: Pathname(directory).join("input.png"),
@@ -36,7 +29,7 @@ module Terminus
                  .bind { |path| save updated_mold, path }
           end
 
-          def save(mold, path) = Success repository.upsert_with_image(path, mold, struct)
+          def save(mold, path) = Success repository.upsert_with_image(path, mold)
         end
       end
     end

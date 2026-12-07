@@ -53,7 +53,7 @@ RSpec.describe Terminus::Repositories::Screen, :db do
 
     it "creates record" do
       path = SPEC_ROOT.join "support/fixtures/test.bmp"
-      record = repository.create_with_image path, mold, struct
+      record = repository.create_with_image(path, mold, struct:)
 
       expect(record).to have_attributes(proof)
     end
@@ -158,7 +158,7 @@ RSpec.describe Terminus::Repositories::Screen, :db do
 
       it "updates attributes" do
         path = SPEC_ROOT.join "support/fixtures/test.bmp"
-        record = repository.upsert_with_image path, mold, struct
+        record = repository.upsert_with_image(path, mold, struct:)
 
         expect(record).to have_attributes(proof)
       end
@@ -169,7 +169,7 @@ RSpec.describe Terminus::Repositories::Screen, :db do
 
       it "creates record" do
         path = SPEC_ROOT.join "support/fixtures/test.bmp"
-        record = repository.upsert_with_image path, mold, struct
+        record = repository.upsert_with_image(path, mold, struct:)
 
         expect(record).to have_attributes(proof)
       end
