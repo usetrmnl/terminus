@@ -4,7 +4,7 @@ module Terminus
   module Aspects
     module Screens
       module Interrupts
-        # Renders device error screen.
+        # Renders error screen.
         class Error
           include Deps["aspects.screens.upserter", view: "views.screens.interrupts.error.show"]
 

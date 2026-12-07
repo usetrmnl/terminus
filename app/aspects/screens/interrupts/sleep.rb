@@ -4,7 +4,7 @@ module Terminus
   module Aspects
     module Screens
       module Interrupts
-        # Renders device sleep screen.
+        # Renders sleep screen.
         class Sleep
           include Deps["aspects.screens.creator", view: "views.screens.interrupts.sleep.show"]
 

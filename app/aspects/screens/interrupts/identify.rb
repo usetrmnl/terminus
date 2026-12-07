@@ -4,7 +4,7 @@ module Terminus
   module Aspects
     module Screens
       module Interrupts
-        # Renders device identify screen.
+        # Renders identify screen.
         class Identify
           include Deps["aspects.screens.creator", view: "views.screens.interrupts.identify.show"]
 

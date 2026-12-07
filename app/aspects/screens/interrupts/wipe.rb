@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Screens
       module Interrupts
-        # Renders device wipe screen.
+        # Renders wipe screen.
         class Wipe
           include Deps["aspects.screens.faux", device_repository: "repositories.device"]
           include Dry::Monads[:result]
