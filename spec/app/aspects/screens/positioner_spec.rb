@@ -14,15 +14,33 @@ RSpec.describe Terminus::Aspects::Screens::Positioner, :db do
 
     let(:playlist_repository) { Terminus::Repositories::Playlist.new }
     let(:item_repository) { Terminus::Repositories::PlaylistItem.new }
+    let(:device_reppository) { Terminus::Repositories::Device.new }
 
-    it "answers current screen when playlist has single item" do
-      expect(positioner.call(device).success).to have_attributes(label: /Welcome/)
+    it "answers current screen for device when direction is none" do
+      device = Factory[:device, :with_screen]
+
+      expect(positioner.call(device.id, direction: :none).success).to have_attributes(
+        label: /Screen \d+/
+      )
     end
 
-    it "answers current screen when command is current" do
-      expect(positioner.call(device, command: :current).success).to have_attributes(
-        label: /Welcome/
+    it "fails when direction is none and device doesn't have current screen" do
+      device = Factory[:device]
+
+      expect(positioner.call(device.id, direction: :none).failure).to eq(
+        "Device has no associated screen."
       )
+    end
+
+    it "answers current screen when playlist is manual" do
+      playlist_repository.update device.playlist_id, mode: "manual"
+      Factory[:playlist_item, playlist_id: device.playlist_id, position: 2]
+
+      expect(positioner.call(device.id).success).to have_attributes(label: /Welcome/)
+    end
+
+    it "answers current screen when playlist has single item" do
+      expect(positioner.call(device.id).success).to have_attributes(label: /Welcome/)
     end
 
     it "answers next screen when current screen isn't last" do
@@ -33,7 +51,7 @@ RSpec.describe Terminus::Aspects::Screens::Positioner, :db do
         position: 2
       ]
 
-      expect(positioner.call(device).success).to have_attributes(label: "Test")
+      expect(positioner.call(device.id).success).to have_attributes(label: "Test")
     end
 
     it "answers first screen when current screen is last screen" do
@@ -48,7 +66,7 @@ RSpec.describe Terminus::Aspects::Screens::Positioner, :db do
 
       playlist_repository.update device.playlist_id, current_item_id: item.id
 
-      expect(positioner.call(device).success).to have_attributes(label: /Welcome/)
+      expect(positioner.call(device.id).success).to have_attributes(label: /Welcome/)
     end
 
     it "answers last screen when current screen is last screen" do
@@ -63,46 +81,33 @@ RSpec.describe Terminus::Aspects::Screens::Positioner, :db do
 
       playlist_repository.update device.playlist_id, current_item_id: item.id
 
-      expect(positioner.call(device, direction: :last).success).to have_attributes(label: /Test/)
+      expect(positioner.call(device.id, direction: :last).success).to have_attributes(label: /Test/)
     end
 
-    context "with manual playlist" do
-      before { playlist_repository.update device.playlist_id, mode: "manual" }
+    it "updates device's current screen ID" do
+      screen = Factory[:screen, label: "Test"]
 
-      it "answers current screen and does not advance position" do
-        screen = positioner.call(device).value!
-        expect(positioner.call(device).value!).to have_attributes(id: screen.id)
-      end
+      Factory[:playlist_item, playlist_id: device.playlist_id, screen_id: screen.id, position: 2]
+      positioner.call device.id
 
-      it "answers next screen when command is given" do
-        positioner.call device
+      updated_device = device_reppository.find device.id
 
-        screen = Factory[:screen, label: "Test"]
-
-        Factory[
-          :playlist_item,
-          playlist_id: device.playlist_id,
-          screen_id: screen.id,
-          position: 2
-        ]
-
-        expect(positioner.call(device, command: "button").success).to have_attributes(id: screen.id)
-      end
+      expect(updated_device.screen_id).to eq(screen.id)
     end
 
     it "logs debug message for movement" do
-      positioner.call device
+      positioner.call device.id
       expect(logger.reread).to match(/DEBUG.+Updated playlist.+\d+.+to.+forward/)
     end
 
     it "answers failure with invalid direction" do
-      expect(positioner.call(device, direction: :bogus)).to be_failure(
+      expect(positioner.call(device.id, direction: :bogus)).to be_failure(
         "Invalid playlist direction: bogus."
       )
     end
 
     it "answers failure when playlist can't be found" do
-      expect(positioner.call(Factory[:device])).to be_failure(
+      expect(positioner.call(Factory[:device].id)).to be_failure(
         "Unable to obtain next screen. Can't find playlist with ID: nil."
       )
     end
@@ -111,7 +116,7 @@ RSpec.describe Terminus::Aspects::Screens::Positioner, :db do
       playlist = Factory[:playlist]
       device = Factory[:device, playlist_id: playlist.id]
 
-      expect(positioner.call(device)).to be_failure(
+      expect(positioner.call(device.id)).to be_failure(
         "Unable to obtain next screen. Playlist has no items."
       )
     end

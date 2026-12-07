@@ -69,6 +69,7 @@ en:
       mold_builder:
         debug: Screen mold built.
       positioner:
+        missing_screen: Device has no associated screen.
         empty_playlist: Unable to obtain next screen. Playlist has no items.
     unzipper:
       no_directories: Directories are not allowed.

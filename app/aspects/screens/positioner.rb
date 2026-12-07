@@ -12,16 +12,21 @@ module Terminus
           :i18n,
           :logger,
           playlist_repository: "repositories.playlist",
-          item_repository: "repositories.playlist_item"
+          item_repository: "repositories.playlist_item",
+          device_repository: "repositories.device"
         ]
         include Initable[
           directions: {forward: :subsequent, backward: :previous, first: :first, last: :last}
         ]
         include Dry::Monads[:result]
 
-        def call device, direction: :forward, command: :skip
-          find_playlist(device).bind { |playlist| process command, playlist, by: direction }
-                               .bind { |item| obtain_screen item }
+        def call device_id, direction: :forward
+          device = device_repository.find device_id
+
+          return current_screen device if direction == :none
+
+          find_playlist(device).bind { |playlist| process playlist, by: direction }
+                               .bind { |item| screen_for item, device }
         end
 
         private
@@ -35,11 +40,11 @@ module Terminus
           Failure "Unable to obtain next screen. Can't find playlist with ID: #{id.inspect}."
         end
 
-        def process command, playlist, by:
-          if command != :skip || playlist.automatic?
-            update playlist, by:
-          else
+        def process playlist, by:
+          if playlist.manual?
             Success playlist.current_item
+          else
+            update playlist, by:
           end
         end
 
@@ -67,10 +72,20 @@ module Terminus
           end
         end
 
-        def obtain_screen item
-          return Success item.screen if item
+        def current_screen device
+          return Success device.screen if device.screen_id
 
-          Failure i18n.translate("aspects.screens.positioner.empty_playlist")
+          Failure i18n.translate("aspects.screens.positioner.missing_screen")
+        end
+
+        def screen_for item, device
+          if item
+            screen = item.screen
+            device_repository.update device.id, screen_id: screen.id
+            Success screen
+          else
+            Failure i18n.translate("aspects.screens.positioner.empty_playlist")
+          end
         end
       end
     end
