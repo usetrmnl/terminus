@@ -183,6 +183,8 @@ en:
       interrupts:
         error:
           label: "Display Error!"
+        guest:
+          label: "Welcome To Our Place!"
         identify:
           label: "Device Identification"
         welcome:
