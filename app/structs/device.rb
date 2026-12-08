@@ -9,18 +9,7 @@ module Terminus
     class Device < DB::Struct
       using Refinements::Hash
 
-      def asleep? at = Time.now, type: Sequel::SQLTime
-        return false unless sleep_start_at && sleep_stop_at
-
-        at in {hour:, min:, sec:}
-        now = type.create hour, min, sec
-
-        if sleep_stop_at < sleep_start_at
-          now >= sleep_start_at || now <= sleep_stop_at
-        else
-          (sleep_start_at..sleep_stop_at).cover? now
-        end
-      end
+      def asleep?(at = Time.now) = sleepable?(at) || sleeping?(at)
 
       def battery_percentage
         battery_charge.positive? ? battery_charge : battery_voltage_to_percent
@@ -40,18 +29,30 @@ module Terminus
 
       def liquid_attributes = {id:, battery_percentage:, wifi_percentage:}.stringify_keys!
 
+      def paused? = command == "pause" && paused_at.is_a?(Time)
+
       def refresh_rate_until_wake at = Time.now, type: Sequel::SQLTime, day: 86_400
         return refresh_rate unless asleep? at
 
-        at in {hour:, min:, sec:}
-
-        [(sleep_stop_at - type.create(hour, min, sec)).round.modulo(day), 1].max
+        if sleepable? at
+          screen_duration_until at
+        else
+          at in {hour:, min:, sec:}
+          [(sleep_stop_at - type.create(hour, min, sec)).round.modulo(day), 1].max
+        end
       end
 
       def slug
         return Core::EMPTY_STRING unless mac_address
 
         mac_address.tr ":", Core::EMPTY_STRING
+      end
+
+      def screen_duration_until at
+        duration = commanded_at.to_i + screen_duration
+        remainder = duration - at.to_i
+
+        remainder.positive? ? remainder : 0
       end
 
       def screen_label(suffix) = "#{label} (#{suffix})"
@@ -85,6 +86,19 @@ module Terminus
       end
 
       private
+
+      def sleepable?(now) = command == "sleep" && screen_duration_until(now).positive?
+
+      def sleeping? at, type: Sequel::SQLTime
+        return false unless sleep_start_at && sleep_stop_at
+
+        at in {hour:, min:, sec:}
+        now = type.create hour, min, sec
+
+        if sleep_stop_at < sleep_start_at then now >= sleep_start_at || now <= sleep_stop_at
+        else (sleep_start_at..sleep_stop_at).cover? now
+        end
+      end
 
       def battery_voltage_to_percent
         raw = ((battery_voltage - 3) / 0.012).round 2
