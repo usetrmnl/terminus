@@ -187,5 +187,8 @@ en:
           label: "Welcome To Our Place!"
         identify:
           label: "Device Identification"
+        refresh:
+          label: "Screen Refresh"
+          message: "Your screen is being updated and will be displayed shortly..."
         welcome:
           label: "Welcome to Terminus!"
