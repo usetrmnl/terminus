@@ -1,0 +1,49 @@
+# frozen_string_literal: true
+
+require "hanami_helper"
+
+RSpec.describe Terminus::Aspects::Screens::Interrupts::Refresh, :db do
+  subject(:interrupter) { described_class.new }
+
+  describe "#call" do
+    let(:device) { Factory[:device, model_id: model.id] }
+    let(:model) { Factory[:model] }
+
+    it "answers new screen when not found" do
+      expect(interrupter.call(device).success).to have_attributes(
+        label: "#{device.label} (Refresh)",
+        name: "refresh_#{device.id}",
+        image_attributes: hash_including(
+          metadata: hash_including(
+            filename: "refresh_#{device.id}.png",
+            mime_type: "image/png",
+            width: 800,
+            height: 480
+          )
+        )
+      )
+    end
+
+    it "answers updates existing screen when found" do
+      Factory[
+        :screen,
+        model_id: device.model_id,
+        label: "#{device.label} (Refresh)",
+        name: "refresh_#{device.id}"
+      ]
+
+      expect(interrupter.call(device).success).to have_attributes(
+        label: "#{device.label} (Refresh)",
+        name: "refresh_#{device.id}",
+        image_attributes: hash_including(
+          metadata: hash_including(
+            filename: "refresh_#{device.id}.png",
+            mime_type: "image/png",
+            width: 800,
+            height: 480
+          )
+        )
+      )
+    end
+  end
+end
