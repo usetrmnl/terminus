@@ -16,12 +16,19 @@ RSpec.describe Terminus::Structs::Device, :db do
       ]
     end
 
-    it "answers true when current time is within same day" do
-      expect(device.asleep?(Time.utc(2025, 1, 1, 1, 5, 0))).to be(true)
+    it "answers true when commanded date/time and screen duration are greater than now" do
+      device = Factory.structs[
+        :device,
+        screen_duration: 100,
+        command: "sleep",
+        commanded_at: Time.now
+      ]
+
+      expect(device.asleep?).to be(true)
     end
 
-    it "answers false when current time is outside same day" do
-      expect(device.asleep?(Time.utc(2025, 1, 1, 1, 20, 0))).to be(false)
+    it "answers true when current time is within same day" do
+      expect(device.asleep?(Time.utc(2025, 1, 1, 1, 5, 0))).to be(true)
     end
 
     context "when crossing midnight" do
@@ -42,7 +49,16 @@ RSpec.describe Terminus::Structs::Device, :db do
       end
     end
 
-    it "answers false when start and end are nil" do
+    it "answers false when commanded date/time is set but screen duration is zero" do
+      device = Factory.structs[:device, commanded_at: Time.now, screen_duration: 0]
+      expect(device.asleep?).to be(false)
+    end
+
+    it "answers false when current time is outside same day" do
+      expect(device.asleep?(Time.utc(2025, 1, 1, 1, 20, 0))).to be(false)
+    end
+
+    it "answers false when commanded, start, and end are nil" do
       expect(Factory.structs[:device].asleep?).to be(false)
     end
   end
@@ -163,6 +179,41 @@ RSpec.describe Terminus::Structs::Device, :db do
     end
   end
 
+  describe "#guested?" do
+    it "answers true when command is guest, positive sleep duration, and commanded at is present" do
+      device = Factory.structs[
+        :device,
+        command: "guest",
+        screen_duration: 60,
+        commanded_at: Time.now
+      ]
+
+      expect(device.guested?).to be(true)
+    end
+
+    it "answers false when command isn't guest" do
+      device = Factory.structs[:device, command: "screen_forwared", commanded_at: Time.now]
+      expect(device.guested?).to be(false)
+    end
+
+    it "answers false when command is guest and commanded at is nil" do
+      device = Factory.structs[:device, command: "guest", commanded_at: nil]
+      expect(device.guested?).to be(false)
+    end
+  end
+
+  describe "#paused?" do
+    it "answers true when command is pause and commanded at is present" do
+      device = Factory.structs[:device, command: "pause", paused_at: Time.now]
+      expect(device.paused?).to be(true)
+    end
+
+    it "answers false when command is pause and commanded at is nil" do
+      device = Factory.structs[:device, command: "pause", paused_at: nil]
+      expect(device.paused?).to be(false)
+    end
+  end
+
   describe "#refresh_rate_until_wake" do
     subject :device do
       Factory[
@@ -173,11 +224,32 @@ RSpec.describe Terminus::Structs::Device, :db do
       ]
     end
 
-    it "answers seconds until wake when asleep before midnight" do
+    it "answers remaining seconds when sleepable" do
+      now = Time.now
+      device = Factory.structs[:device, screen_duration: 60, command: "sleep", commanded_at: now]
+
+      expect(device.refresh_rate_until_wake(now)).to eq(60)
+    end
+
+    it "answers original refresh rate when when not sleepable" do
+      now = Time.now
+
+      device = Factory.structs[
+        :device,
+        refresh_rate: 60,
+        screen_duration: 0,
+        command: "sleep",
+        commanded_at: now
+      ]
+
+      expect(device.refresh_rate_until_wake(now)).to eq(60)
+    end
+
+    it "answers remaining seconds when sleeping before midnight" do
       expect(device.refresh_rate_until_wake(Time.utc(2025, 1, 1, 23, 0, 0))).to eq(21_600)
     end
 
-    it "answers seconds until wake when asleep after midnight" do
+    it "answers remaining seconds when sleeping after midnight" do
       expect(device.refresh_rate_until_wake(Time.utc(2025, 1, 2, 4, 30, 15))).to eq(1_785)
     end
 
@@ -203,7 +275,7 @@ RSpec.describe Terminus::Structs::Device, :db do
         ]
       end
 
-      it "answers seconds until wake" do
+      it "answers remaining seconds" do
         expect(device.refresh_rate_until_wake(Time.utc(2025, 1, 1, 2, 0, 0))).to eq(14_400)
       end
     end
@@ -217,6 +289,30 @@ RSpec.describe Terminus::Structs::Device, :db do
     it "answers empty string when slug is nil" do
       device = Factory.structs[:device, mac_address: nil]
       expect(device.slug).to eq("")
+    end
+  end
+
+  describe "#screen_duration_until" do
+    let(:now) { Time.now }
+
+    it "answers remaining seconds when screen duration is positive and future commanded at" do
+      device = Factory.structs[:device, screen_duration: 60, commanded_at: now + 60]
+      expect(device.screen_duration_until(now)).to eq(120)
+    end
+
+    it "answers remaining seconds when screen duration is positive" do
+      device = Factory.structs[:device, screen_duration: 60, commanded_at: now]
+      expect(device.screen_duration_until(now)).to eq(60)
+    end
+
+    it "answers zero seconds when screen duration is zero" do
+      device = Factory.structs[:device, screen_duration: 0, commanded_at: now]
+      expect(device.screen_duration_until(now)).to eq(0)
+    end
+
+    it "answers zero seconds when commanded at is nil" do
+      device = Factory.structs[:device, screen_duration: 60, commanded_at: nil]
+      expect(device.screen_duration_until).to eq(0)
     end
   end
 
