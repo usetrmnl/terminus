@@ -18,7 +18,7 @@ RSpec.describe "Devices", :db do
     fill_in "device[mac_address]", with: "Bogus!"
     click_button "Save"
 
-    expect(page).to have_text("is in invalid format")
+    expect(page).to have_text("must consists of six capitalized hexadecimal segments")
 
     fill_in "device[mac_address]", with: "AA:BB:CC:11:22:33"
     click_button "Save"

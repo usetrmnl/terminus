@@ -5,6 +5,8 @@ module Terminus
     module Devices
       # The contract for device updates.
       class Update < Contract
+        config.messages.namespace = :device
+
         params do
           required(:id).filled :integer
           required(:device).filled Schemas::Devices::Upsert

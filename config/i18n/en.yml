@@ -136,6 +136,10 @@ en:
           screen_wipe: Screen Wipe
   dry_validation:
     errors:
+      device:
+        rules:
+          mac_address:
+            format?: "must consists of six capitalized hexadecimal segments"
       extension:
         hash?: "must be a JSON object"
       model:

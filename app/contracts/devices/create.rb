@@ -5,6 +5,8 @@ module Terminus
     module Devices
       # The contract for device creates.
       class Create < Contract
+        config.messages.namespace = :device
+
         params { required(:device).filled Schemas::Devices::Upsert }
 
         rule device: :sleep_start_at, &Rules::SleepStartAt
