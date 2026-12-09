@@ -6,7 +6,7 @@ module Terminus
     module Attachments
       # Deletes a cached attachment.
       class CacheDelete < Base
-        include Deps[:shrine, :logger]
+        include Deps[:shrine]
         include Dry::Monads[:result]
 
         sidekiq_options queue: "within_1_minute"
