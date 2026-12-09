@@ -179,3 +179,11 @@ en:
     parts:
       device:
         unknown: "Unknown"
+    screens:
+      interrupts:
+        error:
+          label: "Display Error!"
+        identify:
+          label: "Device Identification"
+        welcome:
+          label: "Welcome to Terminus!"

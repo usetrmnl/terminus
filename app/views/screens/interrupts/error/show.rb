@@ -7,6 +7,9 @@ module Terminus
         module Error
           # The show view.
           class Show < Interrupts::Show
+            expose :label,
+                   default: Hanami.app[:i18n].translate("views.screens.interrupts.error.label")
+
             expose :message
           end
         end

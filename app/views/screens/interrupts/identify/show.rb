@@ -7,6 +7,9 @@ module Terminus
         module Identify
           # The show view.
           class Show < Interrupts::Show
+            expose :label,
+                   default: Hanami.app[:i18n].translate("views.screens.interrupts.identify.label")
+
             expose :device
           end
         end
