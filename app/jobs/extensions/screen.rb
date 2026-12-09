@@ -4,7 +4,7 @@
 module Terminus
   module Jobs
     module Extensions
-      # Creates screen for extension and model or device ID.
+      # Creates or updates screen for extension via model or device ID.
       class Screen < Base
         include Deps[
           :i18n,

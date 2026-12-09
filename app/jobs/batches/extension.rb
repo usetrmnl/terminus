@@ -6,7 +6,7 @@ require "initable"
 module Terminus
   module Jobs
     module Batches
-      # Enqueues a job for each model ID.
+      # Enqueues a job for each associated model.
       class Extension < Base
         include Deps[repository: "repositories.extension"]
         include Initable[job: Jobs::Extensions::Screen]
