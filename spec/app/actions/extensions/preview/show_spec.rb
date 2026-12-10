@@ -25,6 +25,10 @@ RSpec.describe Terminus::Actions::Extensions::Preview::Show, :db do
     context "with success" do
       let(:result) { Success "Test" }
 
+      it "includes custom CSP header" do
+        expect(response.headers["Content-Security-Policy"]).to include("sandbox allow-scripts")
+      end
+
       it "renders body" do
         expect(response.body.first).to include("Test")
       end

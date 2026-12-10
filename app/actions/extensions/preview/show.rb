@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "initable"
+
 module Terminus
   module Actions
     module Extensions
@@ -11,6 +13,7 @@ module Terminus
             repository: "repositories.extension",
             view: "views.extensions.dynamic"
           ]
+          include Initable[csp: "sandbox allow-scripts"]
 
           params do
             required(:id).filled :integer
@@ -26,10 +29,15 @@ module Terminus
 
             halt :not_found unless extension
 
+            response.set_header "Content-Security-Policy", policy_for(response)
             response.render view, content: content_for(extension, model_id, device_id)
           end
 
           private
+
+          def policy_for response
+            [response.headers["Content-Security-Policy"], csp].compact.join "; "
+          end
 
           def content_for extension, model_id, device_id
             case generator.call(extension, model_id:, device_id:)

@@ -41,8 +41,48 @@
                              device_id: %>
 
         <div class="bit-frame">
-          <%= tag.iframe src: uri,
-                         style: "width: #{model.width}px; height: #{model.height}px;" %>
+          <%= tag.iframe title: "Preview",
+                         src: uri,
+                         sandbox: "allow-scripts",
+                         allow: "autoplay 'none'; " \
+                                "bluetooth 'none'; " \
+                                "camera 'none'; " \
+                                "clipboard-read 'none'; " \
+                                "clipboard-write 'none'; " \
+                                "compute-pressure 'none'; " \
+                                "cross-origin-isolated 'none'; " \
+                                "display-capture 'none'; " \
+                                "encrypted-media 'none'; " \
+                                "fullscreen 'none'; " \
+                                "gamepad 'none'; " \
+                                "geolocation 'none'; " \
+                                "hid 'none'; " \
+                                "identity-credentials-get 'none'; " \
+                                "idle-detection 'none'; " \
+                                "local-fonts 'none'; " \
+                                "local-network 'none'; " \
+                                "loopback-network 'none'; " \
+                                "microphone 'none'; " \
+                                "midi 'none'; " \
+                                "otp-credentials 'none'; " \
+                                "payment 'none'; " \
+                                "picture-in-picture 'none'; " \
+                                "publickey-credentials-create 'none'; " \
+                                "publickey-credentials-get 'none'; " \
+                                "screen-wake-lock 'none'; " \
+                                "serial 'none'; " \
+                                "storage-access 'none'; " \
+                                "summarizer 'none'; " \
+                                "unload 'none'; " \
+                                "translator 'none'; " \
+                                "usb 'none'; " \
+                                "web-share 'none'; " \
+                                "window-management 'none'; " \
+                                "xr-spatial-tracking 'none'; ",
+                         referrerpolicy: "no-referrer",
+                         loading: "lazy",
+                         width: model.width,
+                         height: model.height %>
         </div>
       <% end %>
 
