@@ -7,6 +7,7 @@ module Terminus
       class Update < Action
         include Deps[
           :htmx_layout,
+          "aspects.devices.updater",
           repository: "repositories.device",
           model_repository: "repositories.model",
           playlist_repository: "repositories.playlist",
@@ -23,16 +24,17 @@ module Terminus
 
           halt :unprocessable_content unless device
 
-          if parameters.valid?
-            save request, response
-          else
-            render_errors request, response
+          case updater.call parameters.to_h, validator: contract
+            in Success(device)
+              response.render show_view, device:, layout: htmx_layout.call(request)
+            in Failure(result) then render_errors device, request, response
           end
         end
 
-        def render_errors request, response
+        private
+
+        def render_errors device, request, response
           parameters = request.params
-          device = repository.find parameters[:id]
 
           response.render view,
                           models: model_repository.all,
@@ -41,16 +43,6 @@ module Terminus
                           fields: parameters[:device],
                           errors: parameters.errors[:device],
                           layout: htmx_layout.call(request)
-        end
-
-        private
-
-        def save request, response
-          parameters = request.params
-          id = parameters[:id]
-
-          repository.update id, **parameters[:device]
-          response.render show_view, device: repository.find(id), layout: htmx_layout.call(request)
         end
       end
     end

@@ -295,6 +295,15 @@ RSpec.describe "/api/devices", :db do
     expect(json_payload.dig(:data, :label)).to eq("Test Patch")
   end
 
+  it "answers problem details when not found" do
+    patch routes.path(:api_device, id: 666),
+          {device: {label: "Test Patch"}}.to_json,
+          "HTTP_AUTHORIZATION" => access_token,
+          "CONTENT_TYPE" => "application/json"
+
+    expect(json_payload).to eq(RFC::API::Problem[status: :not_found].to_h)
+  end
+
   it "answers problem details with empty attributes" do
     patch routes.path(:api_device, id: device.id),
           {device: {}}.to_json,
