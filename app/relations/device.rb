@@ -8,6 +8,7 @@ module Terminus
         associations do
           belongs_to :model, relation: :model
           belongs_to :playlist, relation: :playlist
+          belongs_to :screen, relation: :screen
           has_many :device_logs, relation: :device_log, as: :logs
           has_many :device_sensors, relation: :device_sensor, as: :sensors
         end

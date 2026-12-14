@@ -48,7 +48,7 @@ module Terminus
 
       private
 
-      def with_associations = device.combine :model, :playlist
+      def with_associations = device.combine :model, :playlist, :screen
     end
   end
 end

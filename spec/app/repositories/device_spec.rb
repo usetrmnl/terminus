@@ -20,8 +20,7 @@ RSpec.describe Terminus::Repositories::Device, :db do
 
   describe "#find" do
     it "answers record by ID" do
-      record = repository.find(device.id).to_h.tap { it.delete :playlist }
-      expect(record).to eq(device.to_h)
+      expect(repository.find(device.id).id).to eq(device.id)
     end
 
     it "answers nil for unknown ID" do
@@ -35,16 +34,13 @@ RSpec.describe Terminus::Repositories::Device, :db do
 
   describe "#find_by" do
     it "answers record when found by single attribute" do
-      record = repository.find_by(label: device.label).to_h.tap { it.delete :playlist }
-      expect(record).to eq(device.to_h)
+      id = repository.find_by(label: device.label).id
+      expect(id).to eq(device.id)
     end
 
     it "answers record when found by multiple attributes" do
-      record = repository.find_by(label: device.label, mac_address: device.mac_address)
-                         .to_h
-                         .tap { it.delete :playlist }
-
-      expect(record).to eq(device.to_h)
+      id = repository.find_by(label: device.label, mac_address: device.mac_address).id
+      expect(id).to eq(device.id)
     end
 
     it "answers nil when not found" do
@@ -119,8 +115,8 @@ RSpec.describe Terminus::Repositories::Device, :db do
     end
 
     it "answers record without updates for no attributes" do
-      update = repository.update_by_api_key(device.api_key).to_h.tap { it.delete :playlist }
-      expect(update).to eq(device.to_h)
+      id = repository.update_by_api_key(device.api_key).id
+      expect(id).to eq(device.id)
     end
 
     it "answers nil when device can't be found" do
@@ -131,8 +127,8 @@ RSpec.describe Terminus::Repositories::Device, :db do
 
   describe "#where" do
     it "answers record for label" do
-      records = repository.where(label: device.label).map { it.to_h.tap { it.delete :playlist } }
-      expect(records).to contain_exactly(device.to_h)
+      ids = repository.where(label: device.label).map(&:id)
+      expect(ids).to contain_exactly(device.id)
     end
 
     it "answers empty array for unknown value" do

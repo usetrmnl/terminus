@@ -17,4 +17,8 @@ Factory.define :device, relation: :device do |factory|
   factory.touch_bar "tap"
   factory.wifi_band 0
   factory.wifi_signal(-44)
+
+  factory.trait :with_screen do |trait|
+    trait.association :screen
+  end
 end
