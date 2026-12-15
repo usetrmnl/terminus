@@ -5,6 +5,8 @@ require "hanami_helper"
 RSpec.describe Terminus::Aspects::Extensions::Contextualizer, :db do
   subject(:contextualizer) { described_class.new }
 
+  include_context "with user statuses"
+
   using Refinements::Hash
 
   describe "#call" do
@@ -55,7 +57,11 @@ RSpec.describe Terminus::Aspects::Extensions::Contextualizer, :db do
             "source" => "device",
             "created_at" => Time.new(2025, 1, 1).utc
           }
-        ]
+        ],
+        "trmnl" => {
+          "user" => {"time_zone" => "Etc/UTC", "time_zone_iana" => "Etc/UTC", "utc_offset" => 0}
+        },
+        "user" => {"time_zone" => "Etc/UTC", "utc_offset" => 0}
       )
     end
 
@@ -72,7 +78,27 @@ RSpec.describe Terminus::Aspects::Extensions::Contextualizer, :db do
           "device" => {}
         },
         "screen_variables" => nil,
-        "sensors" => []
+        "sensors" => [],
+        "trmnl" => {
+          "user" => {"time_zone" => "Etc/UTC", "time_zone_iana" => "Etc/UTC", "utc_offset" => 0}
+        },
+        "user" => {"time_zone" => "Etc/UTC", "utc_offset" => 0}
+      )
+    end
+
+    it "answers first user time zone" do
+      Factory[:user, time_zone: "Asia/Tokyo", created_at: Time.utc(2025, 1, 1)]
+      Factory[:user, time_zone: "America/New_York", created_at: Time.utc(2025, 1, 2)]
+
+      expect(contextualizer.call(extension)).to include(
+        "trmnl" => {
+          "user" => {
+            "time_zone" => "Asia/Tokyo",
+            "time_zone_iana" => "Asia/Tokyo",
+            "utc_offset" => 32_400
+          }
+        },
+        "user" => {"time_zone" => "Asia/Tokyo", "utc_offset" => 32_400}
       )
     end
   end

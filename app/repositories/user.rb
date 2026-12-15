@@ -17,6 +17,11 @@ module Terminus
 
       def find(id) = (with_status.by_pk(id).one if id)
 
+      def first
+        with_status.order { created_at.asc }
+                   .first
+      end
+
       def find_by(**) = with_status.where(**).one
 
       def search key, value

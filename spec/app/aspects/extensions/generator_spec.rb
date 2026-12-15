@@ -22,7 +22,11 @@ RSpec.describe Terminus::Aspects::Extensions::Generator, :db do
           "device" => {}
         },
         "screen_variables" => "",
-        "sensors" => []
+        "sensors" => [],
+        "trmnl" => {
+          "user" => {"time_zone" => "Etc/UTC", "time_zone_iana" => "Etc/UTC", "utc_offset" => 0}
+        },
+        "user" => {"time_zone" => "Etc/UTC", "utc_offset" => 0}
       }
     end
 

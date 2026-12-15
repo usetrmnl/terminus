@@ -34,6 +34,19 @@ RSpec.describe Terminus::Repositories::User, :db do
     end
   end
 
+  describe "#first" do
+    it "answers first record by created date/time" do
+      Factory[:user, created_at: Time.utc(2025, 1, 2)]
+      user = Factory[:user, created_at: Time.utc(2025, 1, 1)]
+
+      expect(repository.first).to have_attributes(id: user.id)
+    end
+
+    it "answers nil when records don't exist" do
+      expect(repository.first).to be(nil)
+    end
+  end
+
   describe "#find_by" do
     it "answers record when found by single attribute" do
       expect(repository.find_by(name: user.name)).to have_attributes(user.to_h)

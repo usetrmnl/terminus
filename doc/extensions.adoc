@@ -197,6 +197,22 @@ Your screen will constantly be updated, per your extension's schedule, for displ
 
 The build matrix is a powerful extension feature which allows you to apply your responsive {framework_link} design for rendering on multiple models. To use, select all models you want your extension to build screens for and they will show up in the _Screens_ UI which you can add to your device playlists as desired. This is also why the Liquid template scaffold is provided for you and why you see `{{model.bit_depth}}` and other attributes available to you. This is because model information is dynamically supplied to your Liquid template when rendering a screen which allows you to build for multiple models at once.
 
+== Time Zones
+
+All screens are rendered in UTC. To display local dates and times, edit your user and select your _Time Zone_. The time zone of the first user (by creation date) is then supplied to all Liquid templates via the following keys:
+
+* `user.time_zone`: The IANA time zone identifier. Example: `America/New_York`.
+* `user.utc_offset`: The current UTC offset, in seconds, which accounts for daylight saving time. Example: `-18000`.
+
+For example, the following renders the current local time:
+
+[source,liquid]
+----
+{{ "now" | date: "%s" | plus: user.utc_offset | date: "%H:%M" }}
+----
+
+For compatibility with {core_link} templates, the same information is available via `trmnl.user.time_zone`, `trmnl.user.time_zone_iana`, and `trmnl.user.utc_offset`. Unlike {core_link}, `trmnl.user.time_zone` answers the IANA time zone identifier instead of a Rails time zone name.
+
 == Sensors
 
 If you'd like to leverage sensor information, there are two ways to do this. Each is described in the sections below.
