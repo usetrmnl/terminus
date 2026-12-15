@@ -224,16 +224,23 @@ RSpec.describe Terminus::Structs::Device, :db do
       ]
     end
 
-    it "answers remaining seconds when sleepable" do
-      now = Time.now
-      device = Factory.structs[:device, screen_duration: 60, command: "sleep", commanded_at: now]
+    let(:now) { Time.now }
 
+    it "answers remaining seconds when sleeping" do
+      expect(device.refresh_rate_until_wake(Time.utc(2025, 1, 1, 4, 0, 0))).to eq(3_600)
+    end
+
+    it "answers remaining seconds when sleepable" do
+      device = Factory.structs[:device, screen_duration: 60, command: "sleep", commanded_at: now]
       expect(device.refresh_rate_until_wake(now)).to eq(60)
     end
 
-    it "answers original refresh rate when when not sleepable" do
-      now = Time.now
+    it "answers fast refresh rate when refreshable" do
+      device = Factory.structs[:device, command: "screen_refresh", commanded_at: now]
+      expect(device.refresh_rate_until_wake(now)).to eq(20)
+    end
 
+    it "answers original refresh rate when when not sleepable" do
       device = Factory.structs[
         :device,
         refresh_rate: 60,
@@ -278,6 +285,25 @@ RSpec.describe Terminus::Structs::Device, :db do
       it "answers remaining seconds" do
         expect(device.refresh_rate_until_wake(Time.utc(2025, 1, 1, 2, 0, 0))).to eq(14_400)
       end
+    end
+  end
+
+  describe "#refreshable?" do
+    let(:now) { Time.now }
+
+    it "answers true when command is screen refresh and commaded at is within time span" do
+      device = Factory.structs[:device, command: "screen_refresh", commanded_at: now]
+      expect(device.refreshable?).to be(true)
+    end
+
+    it "answers false when command isn't screen refresh" do
+      device = Factory.structs[:device, command: "screen_forward", commanded_at: now]
+      expect(device.refreshable?).to be(false)
+    end
+
+    it "answers false when command is screen refresh but commaded at is outside time span" do
+      device = Factory.structs[:device, command: "screen_forward", commanded_at: now - 16]
+      expect(device.refreshable?).to be(false)
     end
   end
 

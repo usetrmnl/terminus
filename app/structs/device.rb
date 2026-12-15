@@ -8,6 +8,8 @@ module Terminus
     # The device struct.
     # :reek:TooManyMethods
     class Device < DB::Struct
+      FAST_REFRESH = 20
+
       using Refinements::Hash
 
       def asleep?(at = Time.now) = sleepable?(at) || sleeping?(at)
@@ -34,15 +36,18 @@ module Terminus
 
       def paused? = command == "pause" && paused_at.is_a?(Time)
 
-      def refresh_rate_until_wake at = Time.now, type: Sequel::SQLTime, day: 86_400
-        return refresh_rate unless asleep? at
-
-        if sleepable? at
-          screen_duration_until at
-        else
+      def refresh_rate_until_wake at = Time.now, fast: FAST_REFRESH, day: 86_400
+        if sleeping? at
           at in {hour:, min:, sec:}
-          [(sleep_stop_at - type.create(hour, min, sec)).round.modulo(day), 1].max
+          [(sleep_stop_at - Sequel::SQLTime.create(hour, min, sec)).round.modulo(day), 1].max
+        elsif sleepable? at then screen_duration_until at
+        elsif refreshable? at then fast
+        else refresh_rate
         end
+      end
+
+      def refreshable? at = Time.now, maximum: FAST_REFRESH
+        command == "screen_refresh" && (...maximum).cover?(at - commanded_at)
       end
 
       def slug
