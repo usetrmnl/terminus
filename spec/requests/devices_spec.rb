@@ -39,7 +39,8 @@ RSpec.describe "/api/devices", :db do
       wake_reason: "Awoken from test.",
       sleep_start_at: "18:00:00+0000",
       sleep_stop_at: "06:00:00+0000",
-      synced_at: "2026-06-01T01:02:03+00:00"
+      synced_at: "2026-06-01T01:02:03+00:00",
+      setup_at: "2026-06-01T01:02:03+00:00"
     }
   end
 
@@ -82,6 +83,7 @@ RSpec.describe "/api/devices", :db do
           sleep_start_at: nil,
           sleep_stop_at: nil,
           synced_at: nil,
+          setup_at: nil,
           created_at: match_rfc_3339,
           updated_at: match_rfc_3339
         )
@@ -192,9 +194,10 @@ RSpec.describe "/api/devices", :db do
         wake_reason: "Awoken from test.",
         sleep_start_at: "18:00:00",
         sleep_stop_at: "06:00:00",
+        synced_at: match_rfc_3339,
+        setup_at: match_rfc_3339,
         created_at: match_rfc_3339,
-        updated_at: match_rfc_3339,
-        synced_at: match_rfc_3339
+        updated_at: match_rfc_3339
       )
     )
   end
@@ -241,9 +244,10 @@ RSpec.describe "/api/devices", :db do
         wake_reason: nil,
         sleep_start_at: nil,
         sleep_stop_at: nil,
+        synced_at: nil,
+        setup_at: match_rfc_3339,
         created_at: match_rfc_3339,
-        updated_at: match_rfc_3339,
-        synced_at: nil
+        updated_at: match_rfc_3339
       )
     )
   end
