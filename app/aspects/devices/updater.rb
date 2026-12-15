@@ -10,7 +10,7 @@ module Terminus
       class Updater
         include Deps[repository: "repositories.device"]
         include Dry::Monads[:result]
-        include Initable[pausable_commands: %w[pause screen_refresh]]
+        include Initable[pausable_commands: ["pause"]]
 
         def call attributes, validator:
           validator.call(attributes).to_monad.bind { update it.to_h }

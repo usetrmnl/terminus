@@ -37,24 +37,8 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
       expect(result.success).to have_attributes(command: "pause", paused_at: at)
     end
 
-    it "keeps paused at when screen refresh command" do
-      device = Factory[:device, command: "screen_refresh", paused_at: at]
-      attributes = {id: device.id, device: {command: "screen_refresh"}}
-      result = updater.call(attributes, validator:)
-
-      expect(result.success).to have_attributes(command: "screen_refresh", paused_at: at)
-    end
-
     it "clears paused at when no longer a pause command" do
       device = Factory[:device, command: "pause", paused_at: at]
-      attributes = {id: device.id, device: {command: "screen_forward"}}
-      result = updater.call(attributes, validator:)
-
-      expect(result.success).to have_attributes(command: "screen_forward", paused_at: nil)
-    end
-
-    it "clears paused at when no longer a screen refresh command" do
-      device = Factory[:device, command: "screen_refresh", paused_at: at]
       attributes = {id: device.id, device: {command: "screen_forward"}}
       result = updater.call(attributes, validator:)
 
