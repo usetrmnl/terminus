@@ -29,6 +29,12 @@
         <dd class="value"><%= tag.a user.email, href: "mailto:#{user.email}" %></dd>
 
         <dt class="key">
+          Time Zone
+          <%= scope(:popover_trigger_button, tip: :info, target: :time_zone).render %>
+        </dt>
+        <dd class="value"><%= user.time_zone %></dd>
+
+        <dt class="key">
           Status
           <%= scope(:popover_trigger_button, tip: :info, target: :status).render %>
         </dt>

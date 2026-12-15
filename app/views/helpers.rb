@@ -4,6 +4,7 @@ require "core"
 require "htmx"
 require "refinements/hash"
 require "refinements/string"
+require "tzinfo"
 
 module Terminus
   module Views
@@ -102,6 +103,10 @@ module Terminus
         end
 
         "#{bytes.round 2} #{units[index]}"
+      end
+
+      def time_zone_options timezone: TZInfo::Timezone, default: "Etc/UTC"
+        timezone.all_country_zone_identifiers.sort.prepend(default).map { [it, it] }
       end
 
       def build_label_and_id key_map, defaults: {label: :label, id: :id}

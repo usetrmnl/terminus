@@ -242,4 +242,22 @@ RSpec.describe Terminus::Views::Helpers do
       expect(helper.size(1_099_511_627_776)).to eq("1.0 TB")
     end
   end
+
+  describe ".time_zone_options" do
+    let(:timezone) { class_double TZInfo::Timezone }
+
+    it "answers sorted options with UTC first" do
+      allow(timezone).to receive(:all_country_zone_identifiers).and_return(
+        %w[Europe/Berlin America/New_York]
+      )
+
+      expect(helper.time_zone_options(timezone:)).to eq(
+        [
+          %w[Etc/UTC Etc/UTC],
+          %w[America/New_York America/New_York],
+          %w[Europe/Berlin Europe/Berlin]
+        ]
+      )
+    end
+  end
 end

@@ -34,10 +34,12 @@ RSpec.describe "Users", :db do
     expect(page).to have_text("must be filled")
 
     fill_in "Name", with: "Test User"
+    select "Europe/Berlin", from: "Time Zone"
     select "Closed", from: "Status"
     click_button "Save"
 
     expect(page).to have_text("Test User")
+    expect(page).to have_text("Europe/Berlin")
     expect(page).to have_text("Closed")
   end
 end

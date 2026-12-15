@@ -838,6 +838,7 @@ CREATE TABLE public."user" (
     settings jsonb DEFAULT '{}'::jsonb NOT NULL,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    time_zone text DEFAULT 'Etc/UTC'::text NOT NULL,
     CONSTRAINT valid_email CHECK ((email OPERATOR(public.~) '^[^,;@ \r\n]+@[^,@; \r\n]+\.[^,@; \r\n]+$'::public.citext))
 );
 
@@ -1869,4 +1870,5 @@ INSERT INTO schema_migrations (filename) VALUES
 ('20261021084105_remove_device_width_and_height_columns.rb'),
 ('20261103161019_add_device_panel_revision_column.rb'),
 ('20261123093706_update_device_command_default.rb'),
-('20261123101009_add_device_screen_and_datetime_columns.rb');
+('20261123101009_add_device_screen_and_datetime_columns.rb'),
+('20261215205848_add_user_time_zone_column.rb');

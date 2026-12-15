@@ -10,6 +10,7 @@ module Terminus
             required(:name).filled :string
             required(:email).filled :string
             optional(:password).maybe(:string, min_size?: 10)
+            optional(:time_zone).filled :string
             optional(:status_id).filled :integer
           end
 
@@ -18,6 +19,8 @@ module Terminus
             required(:label).filled :string
           end
         end
+
+        rule(user: :time_zone, &Rules::TimeZone)
       end
     end
   end

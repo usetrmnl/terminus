@@ -1,0 +1,3 @@
+<%= scope(:popover_default_content, name: :time_zone, label: "Time Zone").render do %>
+  <p>The time zone used when rendering extensions. The time zone of the first user is supplied to all Liquid templates via <code>user.time_zone</code> and <code>user.utc_offset</code> (seconds). Example: <code>{{ "now" | date: "%s" | plus: user.utc_offset | date: "%H:%M" }}</code>.</p>
+<% end %>
