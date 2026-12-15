@@ -20,6 +20,7 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
     end
 
     let(:device) { Factory[:device] }
+    let(:at) { Time.new 2020, 1, 1 }
 
     it "updates device" do
       attributes = {id: device.id, device: {label: "Update", refresh_rate: 60}}
@@ -29,25 +30,23 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
     end
 
     it "keeps paused at when pause command" do
-      now = Time.now
-      device = Factory[:device, command: "pause", paused_at: now]
+      device = Factory[:device, command: "pause", paused_at: at]
       attributes = {id: device.id, device: {command: "pause"}}
       result = updater.call(attributes, validator:)
 
-      expect(result.success).to have_attributes(command: "pause", paused_at: now)
+      expect(result.success).to have_attributes(command: "pause", paused_at: at)
     end
 
     it "keeps paused at when screen refresh command" do
-      now = Time.now
-      device = Factory[:device, command: "screen_refresh", paused_at: now]
+      device = Factory[:device, command: "screen_refresh", paused_at: at]
       attributes = {id: device.id, device: {command: "screen_refresh"}}
       result = updater.call(attributes, validator:)
 
-      expect(result.success).to have_attributes(command: "screen_refresh", paused_at: now)
+      expect(result.success).to have_attributes(command: "screen_refresh", paused_at: at)
     end
 
     it "clears paused at when no longer a pause command" do
-      device = Factory[:device, command: "pause", paused_at: Time.now]
+      device = Factory[:device, command: "pause", paused_at: at]
       attributes = {id: device.id, device: {command: "screen_forward"}}
       result = updater.call(attributes, validator:)
 
@@ -55,7 +54,7 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
     end
 
     it "clears paused at when no longer a screen refresh command" do
-      device = Factory[:device, command: "screen_refresh", paused_at: Time.now]
+      device = Factory[:device, command: "screen_refresh", paused_at: at]
       attributes = {id: device.id, device: {command: "screen_forward"}}
       result = updater.call(attributes, validator:)
 
