@@ -3,13 +3,19 @@
 require "hanami_helper"
 
 RSpec.describe Terminus::Aspects::Screens::Interrupts::Refresh, :db do
-  subject(:interrupter) { described_class.new job: }
+  subject(:interrupter) { described_class.new positioner:, job: }
 
   let(:job) { class_spy Terminus::Jobs::Extensions::Screen }
+  let(:positioner) { instance_spy Terminus::Aspects::Screens::Positioner }
 
   describe "#call" do
     let(:device) { Factory[:device, model_id: model.id] }
     let(:model) { Factory[:model] }
+
+    it "switches to previous playlist item" do
+      interrupter.call device
+      expect(positioner).to have_received(:call).with(device.id, direction: :backward)
+    end
 
     it "enqueues job when screen and associated extension exist" do
       extension = Factory[:extension]

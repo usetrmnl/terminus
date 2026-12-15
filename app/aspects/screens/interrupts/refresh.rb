@@ -10,12 +10,14 @@ module Terminus
         class Refresh
           include Deps[
             "aspects.screens.upserter",
+            "aspects.screens.positioner",
             screen_repository: "repositories.screen",
             view: "views.screens.interrupts.refresh.show"
           ]
           include Initable[job: Terminus::Jobs::Extensions::Screen]
 
           def call device
+            positioner.call device.id, direction: :backward
             maybe_enqueue device
             upserter.call content: String.new(view.call), **device.screen_attributes("refresh")
           end
