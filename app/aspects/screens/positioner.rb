@@ -49,14 +49,15 @@ module Terminus
         end
 
         def update playlist, by:
+          playlist_id = playlist.id
           direction = directions[by]
 
           return Failure "Invalid playlist direction: #{by}." unless direction
 
           item = find_item playlist, direction
 
-          playlist_repository.update_current_item playlist, item
-          logger.debug { "Updated playlist #{playlist.id} current item position to: #{by}." }
+          playlist_repository.update_current_item playlist_id, item
+          logger.debug { "Updated playlist #{playlist_id} current item position to: #{by}." }
           Success item
         end
 

@@ -126,14 +126,14 @@ RSpec.describe Terminus::Repositories::Playlist, :db do
     it "updates current item when item exists" do
       playlist = Factory[:playlist]
       item = Factory[:playlist_item]
-      update = repository.update_current_item playlist, item
+      update = repository.update_current_item playlist.id, item
 
       expect(update).to have_attributes(current_item_id: item.id)
     end
 
-    it "doesn't update current item is nil" do
+    it "doesn't update current item when nil" do
       playlist = Factory[:playlist]
-      update = repository.update_current_item playlist, nil
+      update = repository.update_current_item playlist.id, nil
 
       expect(update.current_item_id).to be(nil)
     end

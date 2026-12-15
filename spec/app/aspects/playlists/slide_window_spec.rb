@@ -50,14 +50,14 @@ RSpec.describe Terminus::Aspects::Playlists::SlideWindow, :db do
 
     it "centers on specific screen (last screen) when current item is set" do
       items
-      playlist_repository.update_current_item playlist, items.last
+      playlist_repository.update_current_item playlist.id, items.last
 
       expect(slide_window.screens.map(&:id)).to eq([2, 3, 1])
     end
 
     it "centers on specific screen (middle screen) when screen ID is supplied" do
       items
-      playlist_repository.update_current_item playlist, items[1]
+      playlist_repository.update_current_item playlist.id, items[1]
 
       expect(slide_window.screens.map(&:id)).to eq([1, 2, 3])
     end

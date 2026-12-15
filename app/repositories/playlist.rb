@@ -39,11 +39,9 @@ module Terminus
                 .to_a
       end
 
-      def update_current_item record, item
-        record_id = record.id
-
-        update record_id, current_item_id: item.id if item
-        find record_id
+      def update_current_item id, item
+        update id, current_item_id: item.id if item
+        find id
       end
 
       def update_with_items id, attributes, collection

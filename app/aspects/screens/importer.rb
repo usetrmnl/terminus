@@ -57,11 +57,9 @@ module Terminus
 
         def update_current_item playlist
           playlist_id = playlist.id
-          current_item = item_repository.first playlist_id: playlist_id
+          current_item = item_repository.first(playlist_id:)
 
-          return unless current_item
-
-          playlist_repository.update playlist_id, current_item_id: current_item.id
+          playlist_repository.update_current_item playlist_id, current_item
         end
 
         def upsert playlist, record
