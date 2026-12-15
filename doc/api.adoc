@@ -269,6 +269,7 @@ curl "https://localhost:2443/api/devices/1" \
       "id": 1,
       "model_id": 11,
       "playlist_id": 1,
+      "screen_id": 2,
       "label": "Demo",
       "mac_address": "02:A1:B2:C3:D4:E5",
       "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -292,10 +293,14 @@ curl "https://localhost:2443/api/devices/1" \
       "display_compatibility": false,
       "display_profile": "default",
       "command": "none",
+      "screen_duration": 3600,
       "touch_bar": "tap",
       "sleep_start_at": "18:00:00",
       "sleep_stop_at": "06:00:00",
+      "commanded_at": nil,
+      "paused_at": nil,
       "synced_at": "2026-06-09T10:29:10-06:00",
+      "setup_at": "2026-05-17T16:36:58-06:00",
       "created_at": "2026-05-17T16:36:58-06:00",
       "updated_at": "2026-06-09T10:29:10-06:00"
     }
@@ -308,6 +313,7 @@ curl "https://localhost:2443/api/devices/1" \
     "id": 1,
     "model_id": 11,
     "playlist_id": 1,
+    "screen_id": 2,
     "label": "Demo",
     "mac_address": "02:A1:B2:C3:D4:E5",
     "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -331,10 +337,14 @@ curl "https://localhost:2443/api/devices/1" \
     "display_compatibility": false,
     "display_profile": "default",
     "command": "none",
+    "screen_duration": 3600,
     "touch_bar": "tap",
     "sleep_start_at": "18:00:00",
     "sleep_stop_at": "06:00:00",
+    "commanded_at": nil,
+    "paused_at": nil,
     "synced_at": "2026-06-09T10:29:10-06:00",
+    "setup_at": "2026-05-17T16:36:58-06:00",
     "created_at": "2026-05-17T16:36:58-06:00",
     "updated_at": "2026-06-09T10:29:10-06:00"
   }
@@ -371,6 +381,7 @@ curl -X "POST" "https://localhost:2443/api/devices" \
   "device": {
     "model_id": 11,
     "playlist_id": 1,
+    "screen_id": 2,
     "label": "Demo",
     "mac_address": "02:A1:B2:C3:D4:E5",
     "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -394,19 +405,21 @@ curl -X "POST" "https://localhost:2443/api/devices" \
     "display_compatibility": false,
     "display_profile": "default",
     "command": "none",
+    "screen_duration": 3600,
     "touch_bar": "tap",
     "sleep_start_at": "18:00:00",
     "sleep_stop_at": "06:00:00",
-    "synced_at": "2026-06-09T10:29:10-06:00",
     "created_at": "2026-05-17T16:36:58-06:00",
     "updated_at": "2026-06-09T10:29:10-06:00"
   }
 }'
 ----
 
-💡 If you don't need a playlist, you can supply `null` for the `playlist_id`.
+The following stipulations apply:
 
-💡 When the `mac_address` is not supplied, a locally administered (unicast) MAC address will be generated for you so you can experiment with a virtual device. If you don't want this behavior, ensure you supply the actual MAC address of your physical device.
+* If you don't have a playlist ID, use `null` for the value and a new playlist will be created for you.
+* The `screen_id` is optional and can only be set when command is "guest".
+* *When the `mac_address` is not supplied, a locally administered (unicast) MAC address will be generated for you so you can experiment with a virtual device. If you don't want this behavior, ensure you supply the actual MAC address of your physical device.
 ====
 
 .POST Response
@@ -419,6 +432,7 @@ curl -X "POST" "https://localhost:2443/api/devices" \
     "id": 1,
     "model_id": 11,
     "playlist_id": 1,
+    "screen_id": 2,
     "label": "Demo",
     "mac_address": "02:A1:B2:C3:D4:E5",
     "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -442,10 +456,14 @@ curl -X "POST" "https://localhost:2443/api/devices" \
     "display_compatibility": false,
     "display_profile": "default",
     "command": "none",
+    "screen_duration": 3600,
     "touch_bar": "tap",
     "sleep_start_at": "18:00:00",
     "sleep_stop_at": "06:00:00",
+    "commanded_at": nil,
+    "paused_at": nil,
     "synced_at": "2026-06-09T10:29:10-06:00",
+    "setup_at": "2026-05-17T16:36:58-06:00",
     "created_at": "2026-05-17T16:36:58-06:00",
     "updated_at": "2026-06-09T10:29:10-06:00"
   }
@@ -483,6 +501,7 @@ You can change a single attribute or multiple attributes at once. All attributes
     "id": 1,
     "model_id": 11,
     "playlist_id": 1,
+    "screen_id": 2,
     "label": "Demo",
     "mac_address": "02:A1:B2:C3:D4:E5",
     "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -506,10 +525,14 @@ You can change a single attribute or multiple attributes at once. All attributes
     "display_compatibility": false,
     "display_profile": "default",
     "command": "none",
+    "screen_duration": 3600,
     "touch_bar": "tap",
     "sleep_start_at": "18:00:00",
     "sleep_stop_at": "06:00:00",
+    "commanded_at": nil,
+    "paused_at": nil,
     "synced_at": "2026-06-09T10:29:10-06:00",
+    "setup_at": "2026-05-17T16:36:58-06:00",
     "created_at": "2026-05-17T16:36:58-06:00",
     "updated_at": "2026-06-09T10:29:10-06:00"
   }
@@ -539,6 +562,7 @@ curl -X "DELETE" "https://localhost:2443/api/devices/1" \
     "id": 1,
     "model_id": 11,
     "playlist_id": 1,
+    "screen_id": 2,
     "label": "Demo",
     "mac_address": "02:A1:B2:C3:D4:E5",
     "api_key": "jiMMHN2kMSzpSi3n3bh4dmkNfgw5Z2",
@@ -562,10 +586,14 @@ curl -X "DELETE" "https://localhost:2443/api/devices/1" \
     "display_compatibility": false,
     "display_profile": "default",
     "command": "none",
+    "screen_duration": 3600,
     "touch_bar": "tap",
     "sleep_start_at": "18:00:00",
     "sleep_stop_at": "06:00:00",
+    "commanded_at": nil,
+    "paused_at": nil,
     "synced_at": "2026-06-09T10:29:10-06:00",
+    "setup_at": "2026-05-17T16:36:58-06:00",
     "created_at": "2026-05-17T16:36:58-06:00",
     "updated_at": "2026-06-09T10:29:10-06:00"
   }

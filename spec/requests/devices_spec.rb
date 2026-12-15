@@ -81,9 +81,9 @@ RSpec.describe "/api/devices", :db do
           wake_reason: nil,
           sleep_start_at: nil,
           sleep_stop_at: nil,
+          synced_at: nil,
           created_at: match_rfc_3339,
-          updated_at: match_rfc_3339,
-          synced_at: nil
+          updated_at: match_rfc_3339
         )
       ]
     )
@@ -109,6 +109,7 @@ RSpec.describe "/api/devices", :db do
         id: device.id,
         model_id: model.id,
         playlist_id: playlist.id,
+        screen_id: nil,
         label: "Test",
         mac_address: "A1:B2:C3:D4:E5:F6",
         api_key: match_device_api_key,
@@ -132,12 +133,16 @@ RSpec.describe "/api/devices", :db do
         wake_duration: 0,
         wake_reason: nil,
         command: "screen_forward",
+        screen_duration: 3_600,
         touch_bar: "tap",
         sleep_start_at: nil,
         sleep_stop_at: nil,
+        commanded_at: nil,
+        paused_at: nil,
+        synced_at: nil,
+        setup_at: nil,
         created_at: match_rfc_3339,
-        updated_at: match_rfc_3339,
-        synced_at: nil
+        updated_at: match_rfc_3339
       }
     )
   end
@@ -360,6 +365,7 @@ RSpec.describe "/api/devices", :db do
         id: device.id,
         model_id: model.id,
         playlist_id: playlist.id,
+        screen_id: nil,
         label: "Test",
         mac_address: "A1:B2:C3:D4:E5:F6",
         api_key: match_device_api_key,
@@ -381,14 +387,18 @@ RSpec.describe "/api/devices", :db do
         width: 800,
         height: 480,
         command: "screen_forward",
+        screen_duration: 3_600,
         touch_bar: "tap",
         wake_duration: 0,
         wake_reason: nil,
         sleep_start_at: nil,
         sleep_stop_at: nil,
+        commanded_at: nil,
+        paused_at: nil,
+        synced_at: nil,
+        setup_at: nil,
         created_at: match_rfc_3339,
-        updated_at: match_rfc_3339,
-        synced_at: nil
+        updated_at: match_rfc_3339
       }
     )
   end

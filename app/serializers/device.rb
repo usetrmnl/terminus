@@ -9,6 +9,7 @@ module Terminus
         id
         model_id
         playlist_id
+        screen_id
         label
         mac_address
         api_key
@@ -30,10 +31,14 @@ module Terminus
         panel_revision
         display_profile
         command
+        screen_duration
         touch_bar
         sleep_start_at
         sleep_stop_at
+        commanded_at
+        paused_at
         synced_at
+        setup_at
         created_at
         updated_at
       ].freeze
