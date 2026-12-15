@@ -23,6 +23,7 @@ RSpec.describe Terminus::Contracts::Devices::Create do
       }
     end
 
+    it_behaves_like "a guest screen contract"
     it_behaves_like "a sleep contract"
   end
 end
