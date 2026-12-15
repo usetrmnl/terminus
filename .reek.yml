@@ -60,7 +60,7 @@ detectors:
       - Terminus::Aspects::Screens::Designer::EventStream#render_preview
       - Terminus::Aspects::Screens::Importer#upsert_screen
       - Terminus::Aspects::Screens::Shoter#render
-      - Terminus::Aspects::Superfluid::Filters::NumberToCurrency#call
+      - Terminus::Superfluid::Filters::NumberToCurrency#call
       - Terminus::IPFinder#all
       - Terminus::Jobs::Batches::Extension#enqueue_devices
       - Terminus::Jobs::Batches::Extension#enqueue_models
@@ -113,7 +113,7 @@ detectors:
       - Terminus::Aspects::Screens::Faux#initialize
       - Terminus::Aspects::Screens::Interrupter#interrupt
       - Terminus::Aspects::Screens::Positioner#update
-      - Terminus::Aspects::Superfluid::Filters::NumberWithDelimiter#call
+      - Terminus::Superfluid::Filters::NumberWithDelimiter#call
       - Terminus::Chromium::Browser#call
       - Terminus::Chromium::Browser#initialize
       - Terminus::Chromium::Browser#maybe_recover

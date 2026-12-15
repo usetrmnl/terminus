@@ -85,7 +85,7 @@ Metrics/ParameterLists:
     - app/actions/api/display/show.rb
     - app/aspects/extensions/fetcher/request.rb
     - app/aspects/screens/faux.rb
-    - app/aspects/superfluid/filters/number_to_currency.rb
+    - lib/terminus/superfluid/filters/number_to_currency.rb
     - app/views/helpers.rb
     - lib/terminus/chromium/model.rb
 Metrics/PerceivedComplexity:

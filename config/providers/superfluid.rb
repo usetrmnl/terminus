@@ -5,7 +5,7 @@ Hanami.app.register_provider :superfluid, namespace: true do
 
   start do
     default = Superfluid.new do |environment|
-      environment.merge_filters(Terminus::Aspects::Superfluid::Filters::Container)
+      environment.merge_filters(Terminus::Superfluid::Filters::Container)
                  .register_tag(:template, Superfluid::Tags::Template)
     end
 
