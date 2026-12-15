@@ -39,6 +39,17 @@ RSpec.describe "/api/display", :db do
     )
   end
 
+  it "answers fast refresh rate for screen refresh command" do
+    device_creator.call model_id: model.id,
+                        api_key:,
+                        refresh_rate: 600,
+                        command: "screen_refresh",
+                        commanded_at: Time.now
+    get routes.path(:api_display), {}, **firmware_headers
+
+    expect(json_payload).to include(refresh_rate: Terminus::Structs::Device::FAST_REFRESH)
+  end
+
   it "answers payload with special function header" do
     device
 

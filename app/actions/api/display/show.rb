@@ -14,7 +14,8 @@ module Terminus
             "aspects.devices.synchronizer",
             "aspects.screens.interrupter",
             "aspects.screens.interrupts.error",
-            firmware_finder: "aspects.firmware.finder"
+            firmware_finder: "aspects.firmware.finder",
+            device_repository: "repositories.device"
           ]
           include Initable[model: TRMNL::API::Models::Display]
 
@@ -36,8 +37,11 @@ module Terminus
 
           private
 
-          def interrupt device, event, response
-            case interrupter.call(device, event:)
+          def interrupt original_device, event, response
+            result = interrupter.call(original_device, event:)
+            device = device_repository.find original_device.id
+
+            case result
               in Success(screen) then success event, device, screen, response
               in Failure(message) then error_for device, message, response
             end
