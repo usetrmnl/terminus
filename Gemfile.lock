@@ -57,7 +57,7 @@ GEM
       concurrent-ruby (~> 1.3)
     content_disposition (1.0.0)
     core (3.6.0)
-    crass (1.0.9)
+    crass (1.0.10)
     csv (3.3.7)
     cuprite (1.0)
       capybara (~> 3.0)
@@ -80,7 +80,7 @@ GEM
       dry-core (~> 1.1)
       zeitwerk (~> 2.6)
     dry-cli (1.4.1)
-    dry-configurable (1.4.0)
+    dry-configurable (1.4.1)
       dry-core (~> 1.0)
       zeitwerk (~> 2.6)
     dry-core (1.2.0)
@@ -395,7 +395,7 @@ GEM
     repl_type_completor (0.1.18)
       prism (>= 1.0)
       rbs (>= 2.7.0)
-    rexml (3.4.7)
+    rexml (3.4.8)
     rfc-api-problem (0.2.0)
       rack (~> 3.0)
       rexml (~> 3.4)
@@ -543,7 +543,7 @@ GEM
       refinements (~> 14.0)
       versionaire (~> 15.3)
       zeitwerk (~> 2.8)
-    stringio (3.2.0)
+    stringio (3.2.1)
     strscan (3.2.0)
     superfluid (0.3.0)
       base64 (~> 0.3)
@@ -704,7 +704,7 @@ CHECKSUMS
   containable (2.7.0) sha256=92edb7fc4e66374ef8b034e6b9390f674f1a85e59b0dfb22282cd779a7b2c391
   content_disposition (1.0.0) sha256=aa153da9c1543a45413a3f5f281d8dd50384bb0fba864fe1bd42ba80d88da516
   core (3.6.0) sha256=6ebfe0a3b7a5fd44d9e5a50ad949db2e51dea3eac7c2bef1f816fd4ae96f1c12
-  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+  crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   database_cleaner-core (2.0.1) sha256=8646574c32162e59ed7b5258a97a208d3c44551b854e510994f24683865d846c
@@ -717,7 +717,7 @@ CHECKSUMS
   down (6.1.3) sha256=ce569a972b1899bb8fcbfd7bd0a9b8c87f05b168ec1d630427a89ae57a7d96d2
   dry-auto_inject (1.2.2) sha256=e548b45177c12768a1cb7b18563da21252420cbfce8e415ae8bafa97ca12d152
   dry-cli (1.4.1) sha256=b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874
-  dry-configurable (1.4.0) sha256=e35d1b5f3c081753ef361f564919db79000f32cfa6f20ee3a3ba5921b41b73ce
+  dry-configurable (1.4.1) sha256=c33edcf23b471ae4281f41e4ac62eefd5d1146e86b985b25eb32b9d86488409e
   dry-core (1.2.0) sha256=0cc5a7da88df397f153947eeeae42e876e999c1e30900f3c536fb173854e96a1
   dry-events (1.1.0) sha256=53f13960daf02cc06c2ea6cdf3209e29b0dd400f8977a8020834a68c044a78de
   dry-files (1.2.0) sha256=3cc17a445337498e4e6e24ef7ec2c637575a3971fb3ff7c609b51b25a9704948
@@ -833,7 +833,7 @@ CHECKSUMS
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   repl_type_completor (0.1.18) sha256=38f6f99076512d3f38f1a0fe177226d2260908d1220dc5294877a45370010f39
-  rexml (3.4.7) sha256=b54f660eccf6bde386725e01292b2e9552d522a14750021034656444b8f31618
+  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
   rfc-api-problem (0.2.0) sha256=1494dceee3eb2fd59f5f8e64541fdc669542bd26446ac20674df03e6dce0dc41
   roda (3.111.0) sha256=15b3c48e52d563b1ab621cab314231be3b5dcb39afc87a718481ec18bd2b200e
   rodauth (2.52.1) sha256=31f0f7357822349d539139130e7d5915486ba734181fe43417c03accae4ace72
@@ -875,7 +875,7 @@ CHECKSUMS
   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
   sod (2.6.0) sha256=848bf5c5ac714be3efa9ef7179aeb96d1ab2993819d13dcf657d5c67387e4f9c
   spek (5.6.0) sha256=dbe8e6d2e76288f5c490d15b0417e8a6a47842e6985687b3503689ec5d452b7c
-  stringio (3.2.0) sha256=c37cb2e58b4ffbd33fe5cd948c05934af997b36e0b6ca6fdf43afa234cf222e1
+  stringio (3.2.1) sha256=17054ab1d455bb13c07c4cc7af0b71ceb849fe589320faf5cf5f3a2bc9a928aa
   strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   superfluid (0.3.0) sha256=f4e97329358d30bc3c32201cfb4984f7138335fb187cffaa11a953b89313037d
   tempfile (0.3.2) sha256=5c35f90a620e429fb948ef54decf774dc26d36c2d63d285a2914884c42d80482
