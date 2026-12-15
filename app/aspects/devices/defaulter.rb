@@ -12,7 +12,7 @@ module Terminus
           @mac_address_builder = mac_address_builder
         end
 
-        def call
+        def call at: Time.now
           {
             api_key: randomizer.alphanumeric(30),
             firmware_update: true,
@@ -21,7 +21,8 @@ module Terminus
             mac_address: mac_address_builder.call,
             refresh_rate: 900,
             screen_duration: 0,
-            command: "screen_forward"
+            command: "screen_forward",
+            setup_at: at
           }
         end
 

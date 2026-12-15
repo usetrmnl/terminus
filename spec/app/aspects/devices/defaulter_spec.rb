@@ -6,6 +6,8 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
   subject(:builder) { described_class.new }
 
   describe "#call" do
+    let(:at) { Time.new 2020, 1, 1 }
+
     it "answers random defaults" do
       expect(builder.call).to match(
         api_key: match_device_api_key,
@@ -15,7 +17,8 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
         mac_address: match_mac_address,
         refresh_rate: 900,
         screen_duration: 0,
-        command: "screen_forward"
+        command: "screen_forward",
+        setup_at: kind_of(Time)
       )
     end
 
@@ -24,7 +27,7 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
       mac_address_builder = instance_double Proc, call: "02:A1:B2:C3:D4:E5"
       builder = described_class.new(randomizer:, mac_address_builder:)
 
-      expect(builder.call).to eq(
+      expect(builder.call(at:)).to eq(
         api_key: "abc123",
         firmware_update: true,
         image_timeout: 0,
@@ -32,7 +35,8 @@ RSpec.describe Terminus::Aspects::Devices::Defaulter do
         mac_address: "02:A1:B2:C3:D4:E5",
         refresh_rate: 900,
         screen_duration: 0,
-        command: "screen_forward"
+        command: "screen_forward",
+        setup_at: at
       )
     end
   end

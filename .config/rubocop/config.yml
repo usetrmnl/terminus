@@ -73,6 +73,7 @@ Metrics/MethodLength:
     - interrupt
     - wifi_percentage
   Exclude:
+    - app/aspects/devices/defaulter.rb
     - app/aspects/screens/converters/color.rb
     - app/aspects/screens/converters/monochrome.rb
     - app/views/helpers.rb
