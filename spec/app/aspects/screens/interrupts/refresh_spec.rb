@@ -56,13 +56,15 @@ RSpec.describe Terminus::Aspects::Screens::Interrupts::Refresh, :db do
       )
     end
 
-    it "answers updates existing screen when found" do
-      Factory[
+    it "answers existing screen when found" do
+      screen = Factory[
         :screen,
-        model_id: device.model_id,
+        model_id: model.id,
         label: "#{device.label} (Refresh)",
         name: "refresh_#{device.id}"
       ]
+
+      device = Factory[:device, model_id: model.id, screen_id: screen.id]
 
       expect(interrupter.call(device).success).to have_attributes(
         label: "#{device.label} (Refresh)",

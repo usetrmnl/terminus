@@ -9,7 +9,7 @@ module Terminus
         # Renders refresh screen.
         class Refresh
           include Deps[
-            "aspects.screens.upserter",
+            "aspects.screens.creator",
             "aspects.screens.positioner",
             screen_repository: "repositories.screen",
             view: "views.screens.interrupts.refresh.show"
@@ -19,7 +19,7 @@ module Terminus
           def call device
             positioner.call device.id, direction: :backward
             maybe_enqueue device
-            upserter.call content: String.new(view.call), **device.screen_attributes("refresh")
+            creator.call content: String.new(view.call), **device.screen_attributes("refresh")
           end
 
           private
