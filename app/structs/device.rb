@@ -8,7 +8,7 @@ module Terminus
     # The device struct.
     # :reek:TooManyMethods
     class Device < DB::Struct
-      FAST_REFRESH = 20
+      FAST_REFRESH = 15
 
       using Refinements::Hash
 

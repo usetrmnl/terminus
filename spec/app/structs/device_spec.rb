@@ -237,7 +237,7 @@ RSpec.describe Terminus::Structs::Device, :db do
 
     it "answers fast refresh rate when refreshable" do
       device = Factory.structs[:device, command: "screen_refresh", commanded_at: now]
-      expect(device.refresh_rate_until_wake(now)).to eq(20)
+      expect(device.refresh_rate_until_wake(now)).to eq(15)
     end
 
     it "answers original refresh rate when when not sleepable" do
