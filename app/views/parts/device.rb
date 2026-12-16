@@ -7,7 +7,7 @@ module Terminus
     module Parts
       # The device presenter.
       class Device < Hanami::View::Part
-        include Deps[:routes, "aspects.screens.fetcher", "aspects.screens.faux"]
+        include Deps[:routes, "aspects.screens.faux"]
 
         def battery_measurement_label minimum_voltage: 4.2
           return "Charging" if charging || battery_voltage >= minimum_voltage
@@ -34,10 +34,7 @@ module Terminus
 
         def dimensions = model.then { "#{it.width}x#{it.height}" }
 
-        def current_screen
-          fetcher.call(value).either -> screen { screen },
-                                     proc { faux.with id: id }
-        end
+        def current_screen = screen_id ? screen : faux.with(id:)
 
         def version_link
           version = firmware_version || helpers.translate("shared.none")

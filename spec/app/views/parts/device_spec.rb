@@ -16,7 +16,15 @@ RSpec.describe Terminus::Views::Parts::Device, :db do
       expect(part.current_screen).to be_a(Terminus::Structs::Screen)
     end
 
-    context "without playlist" do
+    context "with screen" do
+      let(:device) { Factory[:device, :with_screen] }
+
+      it "answers placeholder when device has no playlist" do
+        expect(part.current_screen).to be_a(Terminus::Structs::Screen)
+      end
+    end
+
+    context "without screen or playlist" do
       let(:device) { Factory.structs[:device] }
 
       it "answers placeholder when device has no playlist" do
