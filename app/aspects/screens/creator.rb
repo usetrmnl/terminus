@@ -10,7 +10,8 @@ module Terminus
         include Deps[
           "aspects.screens.builder",
           "aspects.screens.molder",
-          repository: "repositories.screen"
+          repository: "repositories.screen",
+          device_repository: "repositories.device"
         ]
         include Dry::Monads[:result]
 
@@ -28,9 +29,15 @@ module Terminus
         end
 
         def create mold
-          Pathname.mktmpdir do |root|
-            builder.call(mold, root).fmap { repository.create_with_image it.output_path, it }
-          end
+          Pathname.mktmpdir { |root| builder.call(mold, root).fmap { maybe_associate_device it } }
+        end
+
+        def maybe_associate_device mold
+          screen = repository.create_with_image mold.output_path, mold
+          device_id = screen.device_id
+
+          device_repository.update device_id, screen_id: screen.id if device_id
+          screen
         end
       end
     end

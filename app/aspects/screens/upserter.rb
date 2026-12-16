@@ -11,11 +11,23 @@ module Terminus
           "aspects.screens.molder",
           "aspects.screens.upserters.html",
           "aspects.screens.upserters.preprocessed",
-          "aspects.screens.upserters.unprocessed"
+          "aspects.screens.upserters.unprocessed",
+          device_repository: "repositories.device"
         ]
         include Dry::Monads[:result]
 
         def call **attributes
+          dispatch(**attributes).fmap do |screen|
+            device_id = screen.device_id
+
+            device_repository.update device_id, screen_id: screen.id if device_id
+            screen
+          end
+        end
+
+        private
+
+        def dispatch **attributes
           case attributes
             in label:, name:, content: then handle_html label:, name:, content:, **attributes
             in label:, name:, uri:, preprocessed: true
@@ -24,8 +36,6 @@ module Terminus
             else Failure "Invalid attributes for screen upsert: #{attributes.inspect}."
           end
         end
-
-        private
 
         def handle_html(**) = molder.call(**).bind { html.call it }
 

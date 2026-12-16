@@ -11,6 +11,7 @@ RSpec.describe Terminus::Aspects::Screens::Upserter, :db do
     let(:model) { Factory[:model] }
     let(:content) { Base64.strict_encode64 SPEC_ROOT.join("support/fixtures/test.png").read }
     let(:output_path) { temp_dir.join "test.png" }
+    let(:device_repository) { Terminus::Repositories::Device.new }
 
     it "saves HTML as screen" do
       result = upserter.call model_id: model.id,
@@ -77,6 +78,20 @@ RSpec.describe Terminus::Aspects::Screens::Upserter, :db do
           )
         )
       )
+    end
+
+    it "associates device with screen if device ID exists" do
+      device = Factory[:device, model_id: model.id]
+
+      screen = upserter.call(
+        model_id: model.id,
+        device_id: device.id,
+        label: "Test",
+        name: "test",
+        content: "<h1>Test</h1>"
+      ).value!
+
+      expect(device_repository.find(device.id).screen_id).to eq(screen.id)
     end
 
     it "answers failure with no model ID" do
