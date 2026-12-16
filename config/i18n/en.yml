@@ -66,7 +66,7 @@ en:
     screens:
       interrupter:
         invalid_command: "Invalid device command: %{command}. Please check your device's settings."
-      mold_builder:
+      molder:
         debug: Screen mold built.
       positioner:
         missing_screen: Device has no associated screen.

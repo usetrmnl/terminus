@@ -8,7 +8,7 @@ module Terminus
   module Aspects
     module Screens
       # Initializes and builds a screen mold.
-      class MoldBuilder
+      class Molder
         include Deps[
           "aspects.models.finder",
           :i18n,
@@ -51,7 +51,7 @@ module Terminus
           logger.debug do
             {
               tags: [record.log_attributes],
-              message: i18n.translate("aspects.screens.mold_builder.debug")
+              message: i18n.translate("aspects.screens.molder.debug")
             }
           end
 

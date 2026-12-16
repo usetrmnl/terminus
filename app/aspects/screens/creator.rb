@@ -5,19 +5,19 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Screens
-      # Creates (or finds) record with image attachment using only HTML content.
+      # Finds or creates a screen.
       class Creator
         include Deps[
           "aspects.screens.builder",
-          "aspects.screens.mold_builder",
+          "aspects.screens.molder",
           repository: "repositories.screen"
         ]
         include Dry::Monads[:result]
 
         def call(**)
-          mold_builder.call(**).bind do |mold|
-            record = find mold
-            record ? Success(record) : create(mold)
+          molder.call(**).bind do |mold|
+            screen = find mold
+            screen ? Success(screen) : create(mold)
           end
         end
 

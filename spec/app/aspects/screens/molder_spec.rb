@@ -2,7 +2,7 @@
 
 require "hanami_helper"
 
-RSpec.describe Terminus::Aspects::Screens::MoldBuilder, :db do
+RSpec.describe Terminus::Aspects::Screens::Molder, :db do
   subject(:builder) { described_class.new }
 
   include_context "with application dependencies"

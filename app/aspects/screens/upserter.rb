@@ -8,7 +8,7 @@ module Terminus
       # Creates or updates a screen.
       class Upserter
         include Deps[
-          "aspects.screens.mold_builder",
+          "aspects.screens.molder",
           "aspects.screens.upserters.html",
           "aspects.screens.upserters.preprocessed",
           "aspects.screens.upserters.unprocessed"
@@ -27,11 +27,11 @@ module Terminus
 
         private
 
-        def handle_html(**) = mold_builder.call(**).bind { html.call it }
+        def handle_html(**) = molder.call(**).bind { html.call it }
 
-        def handle_unprocessed(**) = mold_builder.call(**).bind { unprocessed.call it }
+        def handle_unprocessed(**) = molder.call(**).bind { unprocessed.call it }
 
-        def handle_preprocessed(**) = mold_builder.call(**).bind { preprocessed.call it }
+        def handle_preprocessed(**) = molder.call(**).bind { preprocessed.call it }
       end
     end
   end
