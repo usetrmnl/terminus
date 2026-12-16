@@ -6,18 +6,10 @@ module Terminus
       module Interrupts
         # Renders guest screen.
         class Guest
-          include Deps[
-            "aspects.screens.upserter",
-            device_repository: "repositories.device",
-            view: "views.screens.interrupts.guest.show"
-          ]
+          include Deps["aspects.screens.creator", view: "views.screens.interrupts.guest.show"]
 
           def call device
-            upserter.call(content: String.new(view.call), **device.screen_attributes("guest"))
-                    .fmap do |screen|
-                      device_repository.update device.id, screen_id: screen.id
-                      screen
-                    end
+            creator.call(content: String.new(view.call), **device.screen_attributes("guest"))
           end
         end
       end
