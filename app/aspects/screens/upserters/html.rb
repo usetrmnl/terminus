@@ -13,7 +13,7 @@ module Terminus
 
           def call mold
             Pathname.mktmpdir do |root|
-              builder.call(mold, root).fmap { repository.upsert_with_image it.output_path, it }
+              builder.call(mold, root).fmap { repository.upsert_with_image it }
             end
           end
         end

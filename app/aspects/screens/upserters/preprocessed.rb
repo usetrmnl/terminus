@@ -17,10 +17,12 @@ module Terminus
 
           def process mold, directory
             path = Pathname(directory).join "input.png"
-            image.open(mold.content).write(path).then { save mold, path }
+
+            image.open(mold.content).write(path)
+            save mold.with(output_path: path)
           end
 
-          def save(mold, path) = Success repository.upsert_with_image(path, mold)
+          def save(mold) = Success repository.upsert_with_image(mold)
         end
       end
     end

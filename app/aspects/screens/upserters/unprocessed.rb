@@ -29,7 +29,7 @@ module Terminus
                  .bind { save it }
           end
 
-          def save(mold) = Success repository.upsert_with_image(mold.output_path, mold)
+          def save(mold) = Success repository.upsert_with_image(mold)
         end
       end
     end

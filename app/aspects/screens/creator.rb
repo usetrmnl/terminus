@@ -32,7 +32,7 @@ module Terminus
 
         def create mold
           Pathname.mktmpdir do |root|
-            builder.call(mold, root).fmap { repository.create_with_image it.output_path, it }
+            builder.call(mold, root).fmap { repository.create_with_image it }
           end
         end
 
