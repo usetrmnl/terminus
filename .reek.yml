@@ -57,10 +57,10 @@ detectors:
       - Terminus::Aspects::Screens::Converters::Monochrome#as_two_to_four_bit_dither
       - Terminus::Aspects::Screens::Converters::Monochrome#convert
       - Terminus::Aspects::Screens::Creator#find
+      - Terminus::Aspects::Screens::Creator#maybe_associate_device
       - Terminus::Aspects::Screens::Designer::EventStream#render_preview
       - Terminus::Aspects::Screens::Importer#upsert_screen
       - Terminus::Aspects::Screens::Shoter#render
-      - Terminus::Superfluid::Filters::NumberToCurrency#call
       - Terminus::IPFinder#all
       - Terminus::Jobs::Batches::Extension#enqueue_devices
       - Terminus::Jobs::Batches::Extension#enqueue_models
@@ -69,6 +69,7 @@ detectors:
       - Terminus::Repositories::Firmware#replace_attachment
       - Terminus::Repositories::Screen#create_with_image
       - Terminus::Repositories::Screen#update_with_image
+      - Terminus::Superfluid::Filters::NumberToCurrency#call
   LongParameterList:
     enabled: false
   ManualDispatch:
