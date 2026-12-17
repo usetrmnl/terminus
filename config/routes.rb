@@ -6,27 +6,21 @@ require "sidekiq/web"
 require "sidekiq-scheduler/web"
 
 require_relative "../app/aspects/designs/middleware"
+require_relative "../app/middleware/authenticator"
 
 module Terminus
   # The application base routes.
   class Routes < Hanami::Routes
     # Order matters.
     use Rack::Attack
+    use Authentication::Middleware
+    use Middleware::Authenticator, paths: %w[/preview /sidekiq]
     use Aspects::Designs::Middleware, pattern: %r(/preview/(?<id>.+))
+    mount Sidekiq::Web, at: "/sidekiq"
+    use Rack::Deflater
     use Rack::Static,
         root: "public",
-        urls: [
-          "/.well-known/security.txt",
-          "/fonts",
-          "/robots.txt",
-          "/uploads"
-        ]
-    use Rack::Deflater
-
-    slice :authentication, at: "/" do
-      use Authentication::Middleware
-      mount Middleware::SidekiqAuth.new(Sidekiq::Web), at: "/sidekiq"
-    end
+        urls: %w[/.well-known/security.txt /fonts /robots.txt /uploads]
 
     get "/", to: "dashboard.show", as: :root
 
