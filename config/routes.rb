@@ -5,8 +5,8 @@ require "sidekiq/web"
 
 require "sidekiq-scheduler/web"
 
-require_relative "../app/aspects/designs/middleware"
 require_relative "../app/middleware/authenticator"
+require_relative "../app/middleware/previewer"
 
 module Terminus
   # The application base routes.
@@ -15,7 +15,7 @@ module Terminus
     use Rack::Attack
     use Authentication::Middleware
     use Middleware::Authenticator, paths: %w[/preview /sidekiq]
-    use Aspects::Designs::Middleware, pattern: %r(/preview/(?<id>.+))
+    use Middleware::Previewer, pattern: %r(/preview/(?<id>.+))
     mount Sidekiq::Web, at: "/sidekiq"
     use Rack::Deflater
     use Rack::Static,

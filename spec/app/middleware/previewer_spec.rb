@@ -2,7 +2,7 @@
 
 require "hanami_helper"
 
-RSpec.describe Terminus::Aspects::Designs::Middleware do
+RSpec.describe Terminus::Middleware::Previewer do
   subject(:middleware) { described_class.new application, pattern: %r(/preview/(?<id>.+)) }
 
   let(:application) { proc { [200, {}, []] } }
