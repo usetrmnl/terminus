@@ -155,7 +155,7 @@
           Sleep Start
           <%= scope(:popover_trigger_button, tip: :info, target: :sleep_start).render %>
         </dt>
-        <dd class="value"><%= device.sleep_start_at %></dd>
+        <dd class="value"><%= human_time device.sleep_start_at %></dd>
 
         <dt class="key">
           Sleep Stop
