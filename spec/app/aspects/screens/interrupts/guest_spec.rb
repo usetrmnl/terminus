@@ -3,10 +3,12 @@
 require "hanami_helper"
 
 RSpec.describe Terminus::Aspects::Screens::Interrupts::Guest, :db do
-  subject(:interrupter) { described_class.new }
+  subject(:interrupter) { described_class.new positioner: }
+
+  let(:positioner) { instance_spy Terminus::Aspects::Screens::Positioner }
 
   describe "#call" do
-    let(:device) { Factory[:device, model_id: model.id] }
+    let(:device) { Factory[:device, model_id: model.id, commanded_at: Time.now] }
     let(:model) { Factory[:model] }
 
     it "answers existing screen when found" do
@@ -39,6 +41,14 @@ RSpec.describe Terminus::Aspects::Screens::Interrupts::Guest, :db do
           )
         )
       )
+    end
+
+    it "forwards position when screen duration has expired" do
+      device = Factory[:device, model_id: model.id, screen_duration: 0]
+
+      interrupter.call device
+
+      expect(positioner).to have_received(:call).with(device.id, direction: :forward)
     end
   end
 end
