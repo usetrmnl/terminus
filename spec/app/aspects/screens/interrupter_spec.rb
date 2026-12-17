@@ -34,21 +34,6 @@ RSpec.describe Terminus::Aspects::Screens::Interrupter, :db do
       expect(guest).to have_received(:call).with(kind_of(Terminus::Structs::Device))
     end
 
-    it "uses none direction when event is unknown and comand is guest (not expired)" do
-      device = Factory[:device, command: "guest", commanded_at: Time.now]
-      interrupter.call device
-
-      expect(positioner).to have_received(:call).with(device.id, direction: :none)
-    end
-
-    it "processes guest command and forwards position when screen duration has expired" do
-      device = Factory[:device, command: "guest", screen_duration: 0]
-
-      interrupter.call device, event: "button"
-
-      expect(positioner).to have_received(:call).with(device.id, direction: :forward)
-    end
-
     it "processes identify command" do
       device = Factory[:device, command: "identify"]
       identify = instance_spy Terminus::Aspects::Screens::Interrupts::Identify
@@ -59,41 +44,14 @@ RSpec.describe Terminus::Aspects::Screens::Interrupter, :db do
       expect(identify).to have_received(:call).with(kind_of(Terminus::Structs::Device))
     end
 
-    context "when pause command is paused" do
-      let(:device) { Factory[:device, command: "pause"] }
-      let(:device_repository) { Terminus::Repositories::Device.new }
+    it "processes pause command" do
+      device = Factory[:device, command: "pause"]
+      pause = instance_spy Terminus::Aspects::Screens::Interrupts::Pause
+      interrupter = described_class.new(pause:)
 
-      it "updates paused at" do
-        interrupter.call device, event: "button"
-        expect(device_repository.find(device.id).paused_at).to be_a(Time)
-      end
+      interrupter.call device, event: "button"
 
-      it "uses none direction" do
-        interrupter.call device, event: "button"
-        expect(positioner).to have_received(:call).with(device.id, direction: :none)
-      end
-
-      it "uses none direction when paused with timer event" do
-        interrupter.call device, event: "button"
-        interrupter.call device, event: "timer"
-
-        expect(positioner).to have_received(:call).with(device.id, direction: :none)
-      end
-    end
-
-    context "when pause command is unpaused" do
-      let(:device) { Factory[:device, command: "pause", paused_at: Time.now] }
-      let(:device_repository) { Terminus::Repositories::Device.new }
-
-      it "removes paused at" do
-        interrupter.call device, event: "button"
-        expect(device_repository.find(device.id).paused_at).to be(nil)
-      end
-
-      it "uses forward direction" do
-        interrupter.call device, event: "button"
-        expect(positioner).to have_received(:call).with(device.id, direction: :forward)
-      end
+      expect(pause).to have_received(:call).with(kind_of(Terminus::Structs::Device))
     end
 
     it "processes screen first command" do

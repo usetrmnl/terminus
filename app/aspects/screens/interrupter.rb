@@ -14,6 +14,7 @@ module Terminus
           "aspects.screens.interrupts.error",
           "aspects.screens.interrupts.guest",
           "aspects.screens.interrupts.identify",
+          "aspects.screens.interrupts.pause",
           "aspects.screens.interrupts.refresh",
           "aspects.screens.interrupts.sleep",
           "aspects.screens.interrupts.wipe",
@@ -27,7 +28,7 @@ module Terminus
         def call device, event: nil
           if buttons.include? event then interrupt device, device.command
           elsif commands.include? event then interrupt device, event
-          else sleep_pause_or_forward device
+          else insert_or_forward device
           end
         end
 
@@ -37,16 +38,16 @@ module Terminus
           device = timestamp_command original_device
 
           case command
-            when "guest" then halt_or_forward(device) { guest.call it }
+            when "guest" then guest.call device
             when "identify" then identify.call device
-            when "pause" then pause_or_forward device
+            when "pause" then pause.call device
             when "screen_first", "restart_playlist" then reposition(device, direction: :first)
             when "screen_forward" then reposition(device, direction: :forward)
             when "screen_backward", "rewind" then reposition(device, direction: :backward)
             when "screen_last" then reposition(device, direction: :last)
             when "screen_refresh" then refresh.call device
             when "screen_wipe" then wipe.call device
-            when "sleep" then sleep_pause_or_forward device
+            when "sleep" then insert_or_forward device
             else error.call device,
                             i18n.translate("aspects.screens.interrupter.invalid_command", command:)
           end
@@ -59,27 +60,7 @@ module Terminus
           device_repository.find id
         end
 
-        def halt_or_forward device, at: Time.now
-          if device.screen_duration_until(at).positive?
-            yield device
-          else
-            reposition device, direction: :forward
-          end
-        end
-
-        def pause_or_forward device, at: Time.now
-          id = device.id
-
-          if device.paused?
-            device_repository.update id, paused_at: nil
-            reposition device, direction: :forward
-          else
-            device_repository.update id, paused_at: at
-            reposition device, direction: :none
-          end
-        end
-
-        def sleep_pause_or_forward device
+        def insert_or_forward device
           if device.asleep? then sleep.call device
           elsif device.guested? || device.paused? then reposition device, direction: :none
           else reposition device, direction: :forward
