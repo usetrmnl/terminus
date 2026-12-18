@@ -35,6 +35,7 @@ detectors:
       - Terminus::Action#authorize
       - Terminus::Aspects::Devices::Creator#maybe_redact_api_key
       - Terminus::Aspects::Devices::Importer#process
+      - Terminus::Aspects::Devices::Updater#maybe_clear_paused_at
       - Terminus::Aspects::Errors::Detailer#build_message
       - Terminus::Aspects::Errors::Finesse#enum
       - Terminus::Aspects::Errors::Problem#enum

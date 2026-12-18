@@ -2,15 +2,18 @@
 
 require "dry/monads"
 require "initable"
+require "refinements/hash"
 
 module Terminus
   module Aspects
     module Devices
       # Updates existing device.
       class Updater
-        include Deps[repository: "repositories.device"]
-        include Dry::Monads[:result]
+        include Deps["aspects.devices.screen_updater", repository: "repositories.device"]
         include Initable[pausable_commands: ["pause"]]
+        include Dry::Monads[:result]
+
+        using Refinements::Hash
 
         def call attributes, validator:
           validator.call(attributes).to_monad.bind { update it.to_h }
@@ -20,23 +23,19 @@ module Terminus
 
         def update data
           id, attributes = data.values_at :id, :device
-          device = repository.find id
+          device = repository.update id, **maybe_clear_paused_at(attributes)
 
           if device
-            maybe_clear_paused_at device, attributes
-            Success repository.find(repository.update(id, **attributes).id)
+            Success screen_updater.call(device)
           else
             Failure "Unable to find device: #{id}."
           end
         end
 
-        def maybe_clear_paused_at device, attributes
-          current = device.command
-          updated = attributes[:command]
+        def maybe_clear_paused_at attributes
+          return attributes if pausable_commands.include? attributes[:command]
 
-          return if pausable_commands.include?(current) && pausable_commands.include?(updated)
-
-          attributes[:paused_at] = nil
+          attributes.merge! paused_at: nil
         end
       end
     end

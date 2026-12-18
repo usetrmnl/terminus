@@ -11,6 +11,7 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
         required(:id).filled :integer
 
         required(:device).filled :hash do
+          optional(:playlist_id).filled :integer
           optional(:label).filled :string
           optional(:refresh_rate).filled :integer
           optional(:command).filled :string
@@ -21,12 +22,23 @@ RSpec.describe Terminus::Aspects::Devices::Updater, :db do
 
     let(:device) { Factory[:device] }
     let(:at) { Time.new 2020, 1, 1 }
+    let(:playlist_repository) { Terminus::Repositories::Playlist.new }
 
     it "updates device" do
-      attributes = {id: device.id, device: {label: "Update", refresh_rate: 60}}
+      item = Factory[:playlist_item, :with_playlist]
+      playlist_repository.update_current_item item.playlist_id, item
+
+      attributes = {
+        id: device.id,
+        device: {playlist_id: item.playlist_id, label: "Update", refresh_rate: 60}
+      }
       result = updater.call(attributes, validator:)
 
-      expect(result.success).to have_attributes(label: "Update", refresh_rate: 60)
+      expect(result.success).to have_attributes(
+        screen_id: item.screen_id,
+        label: "Update",
+        refresh_rate: 60
+      )
     end
 
     it "keeps paused at when pause command" do
