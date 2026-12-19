@@ -58,7 +58,7 @@ GEM
     content_disposition (1.0.0)
     core (3.6.0)
     crass (1.0.10)
-    csv (3.3.7)
+    csv (3.3.8)
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
@@ -66,8 +66,8 @@ GEM
     database_cleaner-sequel (2.0.2)
       database_cleaner-core (~> 2.0.0)
       sequel
-    debug (1.11.2)
-      irb (~> 1.10)
+    debug (1.13.3)
+      irb (~> 1.17)
       reline (>= 0.3.8)
     debug_inspector (1.2.0)
     diff-lcs (1.6.2)
@@ -245,7 +245,7 @@ GEM
     htmx (4.2.0)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
-    http (6.0.5)
+    http (6.0.6)
       http-cookie (~> 1.0)
       llhttp (~> 0.6.1)
     http-cookie (1.1.6)
@@ -272,8 +272,8 @@ GEM
     irb-kit (2.5.0)
       irb (~> 1.16)
       zeitwerk (~> 2.8)
-    json (3.3.0)
-    jwt (3.4.0)
+    json (3.3.1)
+    jwt (3.5.0)
       base64
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
@@ -395,7 +395,7 @@ GEM
     repl_type_completor (0.1.18)
       prism (>= 1.0)
       rbs (>= 2.7.0)
-    rexml (3.4.8)
+    rexml (3.5.1)
     rfc-api-problem (0.2.0)
       rack (~> 3.0)
       rexml (~> 3.4)
@@ -502,7 +502,7 @@ GEM
       rubocop (~> 1.89)
       rubocop-ast (>= 1.44.0, < 2.0)
     ruby-progressbar (1.13.0)
-    rubyzip (3.7.1)
+    rubyzip (3.9.0)
     rufus-scheduler (3.9.2)
       fugit (~> 1.1, >= 1.11.1)
     runcom (13.5.0)
@@ -543,7 +543,7 @@ GEM
       refinements (~> 14.0)
       versionaire (~> 15.3)
       zeitwerk (~> 2.8)
-    stringio (3.2.1)
+    stringio (3.2.3)
     strscan (3.2.0)
     superfluid (0.3.0)
       base64 (~> 0.3)
@@ -618,7 +618,7 @@ DEPENDENCIES
   csv (~> 3.3)
   cuprite (~> 1.0)
   database_cleaner-sequel (~> 2.0)
-  debug (~> 1.11)
+  debug (~> 1.13)
   dotenv (~> 3.1)
   dry-monads (~> 1.9)
   dry-schema (~> 1.15)
@@ -705,11 +705,11 @@ CHECKSUMS
   content_disposition (1.0.0) sha256=aa153da9c1543a45413a3f5f281d8dd50384bb0fba864fe1bd42ba80d88da516
   core (3.6.0) sha256=6ebfe0a3b7a5fd44d9e5a50ad949db2e51dea3eac7c2bef1f816fd4ae96f1c12
   crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
-  csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
+  csv (3.3.8) sha256=1cac2923c8aace44c53f43953ab4ba38f347f4edccccec31c1e6036c09bf8a07
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   database_cleaner-core (2.0.1) sha256=8646574c32162e59ed7b5258a97a208d3c44551b854e510994f24683865d846c
   database_cleaner-sequel (2.0.2) sha256=f1e6566a1a34d7425ff94b447e2c16181bc215555aff3dfe463b7977b621d4bf
-  debug (1.11.2) sha256=8f124b8f1811a1f02b28087fea6febd663176311ff378e148fbdffbcf001b894
+  debug (1.13.3) sha256=21dacdbe35bcfca030f47f3c6c1888f20524e5afbf4195911f295e6e4eb218dd
   debug_inspector (1.2.0) sha256=9bdfa02eebc3da163833e6a89b154084232f5766087e59573b70521c77ea68a2
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
@@ -756,7 +756,7 @@ CHECKSUMS
   hanami-view (3.0.3) sha256=aba79f0ee943526eb7589776901682693800029bab6f30bf430de2eeb845a85f
   hanami-webconsole (3.0.1) sha256=71b361dc081710fbc5cd2866c3dc4737e353de550a11d881a4bba48800759de3
   htmx (4.2.0) sha256=6aa873b3cc35eaae9728fb8fc23d40f86bfe0326a440d640bab2288ac69d6c2e
-  http (6.0.5) sha256=24f8c2bd8269392478f986bdd93e2df411a20aa5f673c56228883ba22f4b0ec5
+  http (6.0.6) sha256=96899e9ad2b6a919f0d37b93bdc770cb6eaa8b3a96db24cda473f4984d258637
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   icalendar (2.14.0) sha256=e1eec38259d66b9461c702f33d405b35258a49785e59068e7c26e987bccf68b5
@@ -768,8 +768,8 @@ CHECKSUMS
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   irb-kit (2.5.0) sha256=8ea492c46876cfc3a3c7a4d72709584a1f44d74d3c76eb9933c8036df124d7c4
-  json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
-  jwt (3.4.0) sha256=e1a3211c224b2b7927c5ef8c7324721b03c45681fdbeb9fd0ce37543b777ab66
+  json (3.3.1) sha256=004ae4a1c1b110632839e176f9307b9fba95852ec92b27fbfe897e09db94ba04
+  jwt (3.5.0) sha256=ae3eee40256437d0109098107a46c97e7593a39c0f54a2a2dae7eec172eea6ef
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   launchy (3.1.1) sha256=72b847b5cc961589dde2c395af0108c86ff0119f42d4648d25b5440ebb10059e
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
@@ -833,7 +833,7 @@ CHECKSUMS
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   repl_type_completor (0.1.18) sha256=38f6f99076512d3f38f1a0fe177226d2260908d1220dc5294877a45370010f39
-  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
+  rexml (3.5.1) sha256=4403168ff667e7506ed1f325a5ac4da95ba674fd340c578635337ef84571c4fc
   rfc-api-problem (0.2.0) sha256=1494dceee3eb2fd59f5f8e64541fdc669542bd26446ac20674df03e6dce0dc41
   roda (3.111.0) sha256=15b3c48e52d563b1ab621cab314231be3b5dcb39afc87a718481ec18bd2b200e
   rodauth (2.52.1) sha256=31f0f7357822349d539139130e7d5915486ba734181fe43417c03accae4ace72
@@ -863,7 +863,7 @@ CHECKSUMS
   rubocop-sequel (0.4.1) sha256=f325dc470c1e3191a616b41a4bf8cfbb2c3c2f4fbc2eee6286de019ca1f7c113
   rubocop-thread_safety (0.8.0) sha256=71fe5e7894fb9acfbd4c2dcd394feabc35bd690f75b0bc846e1504d9e31f9034
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
-  rubyzip (3.7.1) sha256=483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e
+  rubyzip (3.9.0) sha256=e5087dd0f4604ae37a55b09b6f9fdc88b276e7c8fe057137591693da5639bf90
   rufus-scheduler (3.9.2) sha256=55fa9e4db0ff69d7f38c804f17baba0c9bce5cba39984ae3c5cf6c039d1323b9
   runcom (13.5.0) sha256=5553c09b881a2f9a3e65a582c1bea8c72f86f91b4049af82a584b94293fb5b80
   samovar (2.5.1) sha256=8a9fc41eb8868084f0321eb41678c485cfbc7d282fb306c0be67c3284b1d2394
@@ -875,7 +875,7 @@ CHECKSUMS
   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
   sod (2.6.0) sha256=848bf5c5ac714be3efa9ef7179aeb96d1ab2993819d13dcf657d5c67387e4f9c
   spek (5.6.0) sha256=dbe8e6d2e76288f5c490d15b0417e8a6a47842e6985687b3503689ec5d452b7c
-  stringio (3.2.1) sha256=17054ab1d455bb13c07c4cc7af0b71ceb849fe589320faf5cf5f3a2bc9a928aa
+  stringio (3.2.3) sha256=a1efa290dd9230be713d21ea2108c34683e18b9a3e1a35c0dda62d9cda760be3
   strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
   superfluid (0.3.0) sha256=f4e97329358d30bc3c32201cfb4984f7138335fb187cffaa11a953b89313037d
   tempfile (0.3.2) sha256=5c35f90a620e429fb948ef54decf774dc26d36c2d63d285a2914884c42d80482
