@@ -11,10 +11,11 @@ module Terminus
         protected
 
         def handle *, response
-          response.render view,
-                          api_uri: settings.api_uri,
-                          firmware: firmware_repository.latest,
-                          ip_addresses: ip_finder.all
+          response.body = "HI"
+          # response.render view,
+          #                 api_uri: settings.api_uri,
+          #                 firmware: firmware_repository.latest,
+          #                 ip_addresses: ip_finder.all
         end
       end
     end

@@ -70,6 +70,7 @@ group :development, :test do
 end
 
 group :development do
+  gem "hanami-reloader", "~> 3.1"
   gem "hanami-webconsole", "~> 3.1"
   gem "localhost", "~> 1.3"
   gem "rake", "~> 13.4"
