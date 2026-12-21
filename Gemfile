@@ -69,6 +69,10 @@ group :development, :test do
   gem "dotenv", "~> 3.1"
 end
 
+group :development, :cli do
+  gem "hanami-reloader", "~> 3.1"
+end
+
 group :development do
   gem "hanami-webconsole", "~> 3.1"
   gem "localhost", "~> 1.3"

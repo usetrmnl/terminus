@@ -219,6 +219,10 @@ GEM
       rom (~> 5.4, >= 5.4.1)
       rom-sql (~> 3.8)
       zeitwerk (~> 2.6)
+    hanami-reloader (3.1.0)
+      hanami-cli (~> 3.1.0)
+      rack (>= 2.2.16)
+      zeitwerk (~> 2.6)
     hanami-router (3.1.0)
       csv (~> 3.3)
       mustermann (~> 3.1)
@@ -626,6 +630,7 @@ DEPENDENCIES
   hanami-action (~> 3.1)
   hanami-assets (~> 3.1)
   hanami-db (~> 3.1)
+  hanami-reloader (~> 3.1)
   hanami-router (~> 3.1)
   hanami-view (~> 3.1)
   hanami-webconsole (~> 3.1)
@@ -744,6 +749,7 @@ CHECKSUMS
   hanami-assets (3.1.0) sha256=ce22121b3af73ee01bfabcbc68c870c53017be78bd7b3ce6ce40ec6f77ca3270
   hanami-cli (3.1.0) sha256=cb0b940d7142546dee25c3d24e1824f27a260f668e48f25e5ae0f6520094597e
   hanami-db (3.1.0) sha256=f0db32829beba8ba5437b65af1f68e89d582f6a07382397c9a24c8a2e9056ee2
+  hanami-reloader (3.1.0) sha256=f1d4db6ff229b2bb350aabe1d1e8ea4ba4520fe12a0aece7af1b20d4326c54e6
   hanami-router (3.1.0) sha256=68d587aefe8933247cd8e9538017aaecb416f6e51e6099e8e15f88c3bbc9dbc8
   hanami-utils (3.1.0) sha256=18a1606e5a1bfa507a89561b5ef06e2c1f894d4da6ccec1177d1d05fc27a1815
   hanami-view (3.1.0) sha256=7a1a0868553c1f01c35ab0805ae1ca353a4232b7876b59411d4e2a8afac597db
