@@ -30,8 +30,12 @@
     <%= scope(:popover_trigger_button, tip: :info, target: :mode).render %>
   </label>
 
-  <% options = [["Text", "text"], ["Art", "dither"]] %>
-  <%= form.select :mode, options, id: :design_mode, class: :value %>
+  <% modes = [%w[Text text], %w[Art dither]] %>
+  <%= tag.select id: :mode, name: "design[mode]", class: :value do %>
+    <% modes.each do |label, name| %>
+      <%= tag.option label, value: name, selected: (template.mode == name if template) %>
+    <% end %>
+  <% end %>
 <% end %>
 
 <%= form.text_area :content,
