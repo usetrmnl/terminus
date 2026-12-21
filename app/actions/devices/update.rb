@@ -27,7 +27,7 @@ module Terminus
           case updater.call parameters.to_h, validator: contract
             in Success(device)
               response.render show_view, device:, layout: htmx_layout.call(request)
-            in Failure(result) then render_errors device, request, response
+            in Failure then render_errors device, request, response
           end
         end
 
