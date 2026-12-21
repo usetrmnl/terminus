@@ -17,12 +17,12 @@ gem "dry-types", "~> 1.9"
 gem "dry-validation", "~> 1.11"
 gem "ferrum", "~> 1.0"
 gem "functionable", "~> 1.0"
-gem "hanami", "~> 3.0"
-gem "hanami-action", "~> 3.0"
-gem "hanami-assets", "~> 3.0"
-gem "hanami-db", "~> 3.0"
-gem "hanami-router", "~> 3.0"
-gem "hanami-view", "~> 3.0"
+gem "hanami", "~> 3.1"
+gem "hanami-action", "~> 3.1"
+gem "hanami-assets", "~> 3.1"
+gem "hanami-db", "~> 3.1"
+gem "hanami-router", "~> 3.1"
+gem "hanami-view", "~> 3.1"
 gem "htmx", "~> 4.0"
 gem "http", "~> 6.0"
 gem "i18n", "~> 1.14"
@@ -70,7 +70,7 @@ group :development, :test do
 end
 
 group :development do
-  gem "hanami-webconsole", "~> 3.0"
+  gem "hanami-webconsole", "~> 3.1"
   gem "localhost", "~> 1.3"
   gem "rake", "~> 13.4"
 end

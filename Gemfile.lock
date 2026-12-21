@@ -10,10 +10,6 @@ GEM
       samovar (~> 2.1)
     base64 (0.3.0)
     bcrypt (3.1.22)
-    better_errors (2.10.1)
-      erubi (>= 1.0.0)
-      rack (>= 0.9.0)
-      rouge (>= 1.0.0)
     bigdecimal (4.1.4)
     binding_of_caller (2.0.0)
       debug_inspector (>= 1.2.0)
@@ -79,7 +75,7 @@ GEM
     dry-auto_inject (1.2.2)
       dry-core (~> 1.1)
       zeitwerk (~> 2.6)
-    dry-cli (1.4.1)
+    dry-cli (2.0.0)
     dry-configurable (1.4.1)
       dry-core (~> 1.0)
       zeitwerk (~> 2.6)
@@ -121,7 +117,7 @@ GEM
       dry-types (~> 1.8, >= 1.8.2)
       ice_nine (~> 0.11)
       zeitwerk (~> 2.6)
-    dry-system (1.3.0)
+    dry-system (1.3.1)
       dry-auto_inject (~> 1.1)
       dry-configurable (~> 1.3)
       dry-core (~> 1.1)
@@ -143,7 +139,6 @@ GEM
       dry-schema (~> 1.17)
       zeitwerk (~> 2.6)
     erb (6.1.0)
-    erubi (1.13.1)
     et-orbi (1.4.2)
       tzinfo
     etcher (4.6.0)
@@ -189,59 +184,60 @@ GEM
       dry-monads (~> 1.11)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
-    hanami (3.0.3)
+    hanami (3.1.0)
       bundler (>= 2.0)
       dry-configurable (~> 1.0, >= 1.2.0, < 2)
       dry-core (~> 1.0, < 2)
       dry-inflector (~> 1.0, >= 1.1.0, < 2)
-      dry-logger (~> 1.3, >= 1.3.1)
+      dry-logger (~> 1.4)
       dry-monitor (~> 1.0, >= 1.0.1, < 2)
-      dry-system (~> 1.1)
-      hanami-cli (>= 2.3.1)
-      hanami-utils (~> 3.0.0)
+      dry-system (~> 1.3, >= 1.3.1)
+      hanami-cli (~> 3.1.0)
+      hanami-utils (~> 3.1.0)
       json (>= 2.7.2)
       rack-session
       zeitwerk (~> 2.6)
-    hanami-action (3.0.3)
+    hanami-action (3.1.0)
       dry-configurable (~> 1.4)
       dry-core (~> 1.0)
-      hanami-utils (~> 3.0.0.rc)
+      hanami-utils (~> 3.1.0)
       rack (>= 2.2.16)
       zeitwerk (~> 2.6)
-    hanami-assets (3.0.0)
+    hanami-assets (3.1.0)
       zeitwerk (~> 2.6)
-    hanami-cli (3.0.0)
+    hanami-cli (3.1.0)
       bundler (>= 2.1)
-      dry-cli (~> 1.0, >= 1.4.0)
-      dry-files (~> 1.0, >= 1.0.2)
+      dry-cli (~> 2.0)
+      dry-files (~> 1.2)
       dry-inflector (~> 1.0)
       irb
+      ostruct
       rackup
       rake (~> 13.0)
       zeitwerk (~> 2.6)
-    hanami-db (3.0.0)
+    hanami-db (3.1.0)
       rom (~> 5.4, >= 5.4.1)
-      rom-sql (~> 3.7)
+      rom-sql (~> 3.8)
       zeitwerk (~> 2.6)
-    hanami-router (3.0.2)
+    hanami-router (3.1.0)
       csv (~> 3.3)
       mustermann (~> 3.1)
       rack (>= 2.2.16)
-    hanami-utils (3.0.1)
+    hanami-utils (3.1.0)
       bigdecimal (>= 3.1)
       concurrent-ruby (~> 1.0)
       dry-core (~> 1.0, < 2)
       dry-transformer (~> 1.0, < 2)
-    hanami-view (3.0.3)
+    hanami-view (3.1.0)
       dry-configurable (~> 1.4)
       dry-core (~> 1.0)
       dry-inflector (~> 1.0, < 2)
       temple (~> 0.10.0, >= 0.10.2)
-      tilt (~> 2.3)
+      tilt (~> 2.6)
       zeitwerk (~> 2.6)
-    hanami-webconsole (3.0.1)
-      better_errors (~> 2.10, >= 2.10.1)
+    hanami-webconsole (3.1.0)
       binding_of_caller (~> 2.0)
+      rack (>= 2.0)
     htmx (4.2.0)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
@@ -327,6 +323,7 @@ GEM
       bigdecimal
       stringio
     optparse (0.8.1)
+    ostruct (0.6.3)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -437,8 +434,6 @@ GEM
       dry-types (~> 1.8)
       rom (~> 5.4)
       sequel (>= 4.49)
-    rouge (5.1.0)
-      strscan (~> 3.1)
     rqrcode (3.2.0)
       chunky_png (~> 1.0)
       rqrcode_core (~> 2.0)
@@ -627,13 +622,13 @@ DEPENDENCIES
   ferrum (~> 1.0)
   functionable (~> 1.0)
   git-lint (~> 11.0)
-  hanami (~> 3.0)
-  hanami-action (~> 3.0)
-  hanami-assets (~> 3.0)
-  hanami-db (~> 3.0)
-  hanami-router (~> 3.0)
-  hanami-view (~> 3.0)
-  hanami-webconsole (~> 3.0)
+  hanami (~> 3.1)
+  hanami-action (~> 3.1)
+  hanami-assets (~> 3.1)
+  hanami-db (~> 3.1)
+  hanami-router (~> 3.1)
+  hanami-view (~> 3.1)
+  hanami-webconsole (~> 3.1)
   htmx (~> 4.0)
   http (~> 6.0)
   i18n (~> 1.14)
@@ -688,7 +683,6 @@ CHECKSUMS
   bake (0.25.0) sha256=a47bdc6a26addc048827debc36fe27bb4d5d71ac2958ad910b5386e9baf49869
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
-  better_errors (2.10.1) sha256=f798f1bac93f3e775925b7fcb24cffbcf0bb62ee2210f5350f161a6b75fc0a73
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   binding_of_caller (2.0.0) sha256=e53eebf8428a85587aede7b43a83e7419eb85b8b690938a96aa330d03052d517
   bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
@@ -716,7 +710,7 @@ CHECKSUMS
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
   down (6.1.3) sha256=ce569a972b1899bb8fcbfd7bd0a9b8c87f05b168ec1d630427a89ae57a7d96d2
   dry-auto_inject (1.2.2) sha256=e548b45177c12768a1cb7b18563da21252420cbfce8e415ae8bafa97ca12d152
-  dry-cli (1.4.1) sha256=b8015bb76c708aa8705a36faf694973e75eeeffca39b89c8e172dc6f66a7d874
+  dry-cli (2.0.0) sha256=472fef1e0aa0a7051e4ade0ae6011db365efc5009f44f237337eb904f764d8d9
   dry-configurable (1.4.1) sha256=c33edcf23b471ae4281f41e4ac62eefd5d1146e86b985b25eb32b9d86488409e
   dry-core (1.2.0) sha256=0cc5a7da88df397f153947eeeae42e876e999c1e30900f3c536fb173854e96a1
   dry-events (1.1.0) sha256=53f13960daf02cc06c2ea6cdf3209e29b0dd400f8977a8020834a68c044a78de
@@ -729,12 +723,11 @@ CHECKSUMS
   dry-monitor (1.0.1) sha256=4ac8ed1f85b14bfde1aa0bce9496d7d2fc699c5a4a1131010c8014d5f9e7a309
   dry-schema (1.17.0) sha256=404b448f4266998795b88edcd9f5dc51af798d8b3831cc6f60da5a1af8d5faa1
   dry-struct (1.8.1) sha256=033868594c45241540172bf1ebbc8bb76b72b4f0717072325deba38ac13e80f1
-  dry-system (1.3.0) sha256=80fac57638fbb5ab189a8074a40599dfea2d706b68427566248c6d933ec39a56
+  dry-system (1.3.1) sha256=5fdf560a03dd7c5489e76ef4a0be8903066331fd8d41774624b71a08e6ea01b6
   dry-transformer (1.1.0) sha256=87bfe22a708aa69f3e6e76a6119aba0b42999f154e4fe7c261d4673720534da3
   dry-types (1.9.2) sha256=c52d3d6bdb0269fc299c44a7d9d5fcd736a63b393e2459b38728d9736b7df164
   dry-validation (1.12.0) sha256=b006887dfbf720d1dfb5c72cc3dd08368971f9fdc1b0a954c7aec1cb56332ae4
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
-  erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
   et-orbi (1.4.2) sha256=bb555dae668419cb24caa2a293a170e58be6d4df1e017c51f5030bdc133cd20c
   etcher (4.6.0) sha256=a99cd751468fac664383666901c0944f0b36ead8ca7bc2b742731ecccade921b
   faker (3.8.0) sha256=c147b308df73a90f27a4fc84f18d4c22ef0ad9c2a64b2b61c86fd0ca71753efc
@@ -746,15 +739,15 @@ CHECKSUMS
   functionable (1.6.0) sha256=e308adf6104a32b85718f3709ebc03d7320226f999653bef245b9bbb430b5154
   git-lint (11.3.0) sha256=e2a8214c9625ada6a66d53b6a7f699560fabfef131560fa1f4c78c94e3095e31
   gitt (5.5.1) sha256=baed2c3d61ddcf949682d9512dbf75549ee336d8f6e0dddd576ef011fa63d9c6
-  hanami (3.0.3) sha256=9e08d54ff71829964728fa1570fdc333f56a5f69e1f88cc07a7f8610b8711163
-  hanami-action (3.0.3) sha256=c389d5831ecbd6cacdb63c57772df06cf0dda827c309813c65f3ce4fa740be18
-  hanami-assets (3.0.0) sha256=b9ce246ca12ffa8e79f71194e312a484ffbb0d8fd28582b22869706c0afbd3da
-  hanami-cli (3.0.0) sha256=9d51bb7b0f0b4eaf67ea1dc8b27774428ee831647b107d2e9f6ad3317b1598ec
-  hanami-db (3.0.0) sha256=01d25fd514896b355c9677730e2a45bc3a0b847e2d569a67cb50954c17b1d499
-  hanami-router (3.0.2) sha256=f12c4eda18ba32cc4c711ea1238c23f8739a5d7d1da060ddd07ddb4b1acc3f65
-  hanami-utils (3.0.1) sha256=0d46181bd86115127a04a6d0481df819eb558714ce58c6b4da7e0bb65c5dcd9b
-  hanami-view (3.0.3) sha256=aba79f0ee943526eb7589776901682693800029bab6f30bf430de2eeb845a85f
-  hanami-webconsole (3.0.1) sha256=71b361dc081710fbc5cd2866c3dc4737e353de550a11d881a4bba48800759de3
+  hanami (3.1.0) sha256=3c7999c77bcf48c195ad04fc69b77d0e8b758f2ac8c97ac0b816acacc2cc3f22
+  hanami-action (3.1.0) sha256=59fc0dfd8fd4b6557875af155f1cfdcddcd958a85c146994b0cc945d4435d21f
+  hanami-assets (3.1.0) sha256=ce22121b3af73ee01bfabcbc68c870c53017be78bd7b3ce6ce40ec6f77ca3270
+  hanami-cli (3.1.0) sha256=cb0b940d7142546dee25c3d24e1824f27a260f668e48f25e5ae0f6520094597e
+  hanami-db (3.1.0) sha256=f0db32829beba8ba5437b65af1f68e89d582f6a07382397c9a24c8a2e9056ee2
+  hanami-router (3.1.0) sha256=68d587aefe8933247cd8e9538017aaecb416f6e51e6099e8e15f88c3bbc9dbc8
+  hanami-utils (3.1.0) sha256=18a1606e5a1bfa507a89561b5ef06e2c1f894d4da6ccec1177d1d05fc27a1815
+  hanami-view (3.1.0) sha256=7a1a0868553c1f01c35ab0805ae1ca353a4232b7876b59411d4e2a8afac597db
+  hanami-webconsole (3.1.0) sha256=e89c23ecb749c6ec72b8cb4f6b6cdb033108f9b52f36252ea674a20d770cd5f0
   htmx (4.2.0) sha256=6aa873b3cc35eaae9728fb8fc23d40f86bfe0326a440d640bab2288ac69d6c2e
   http (6.0.6) sha256=96899e9ad2b6a919f0d37b93bdc770cb6eaa8b3a96db24cda473f4984d258637
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
@@ -797,6 +790,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
   nori (2.9.1) sha256=72dd12420ccb3f62c32466c2e4d8ab1cc08ae525c2488f30524be6ee8cb6e606
   optparse (0.8.1) sha256=42bea10d53907ccff4f080a69991441d611fbf8733b60ed1ce9ee365ce03bd1a
+  ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   pg (1.7.1) sha256=e03adf331a67554b3123289a562878089f630d434a00c6980098ef54c2a70f42
@@ -843,7 +837,6 @@ CHECKSUMS
   rom-factory (0.14.1) sha256=47d92aefd1456b22f21f0073a77b9a9923a033fdfb0bc292398df5fb21684177
   rom-repository (5.4.3) sha256=a45477c6e01241ed9361c6d5e457c398882f97e376f7a0ac1276e0aa8c013557
   rom-sql (3.8.0) sha256=fe4e9cc7ad36cdc392379f10b236d07521aa3e9d9d39321cd54a607c1d7dc21d
-  rouge (5.1.0) sha256=b77c632842ab7f5147940212f0345808cccfbce864fd5b631d7d12a35ac85452
   rqrcode (3.2.0) sha256=64c1494ca6bb67d731330f38b50e3fd09eeab4f5dcd04b608e21218d1d0b9542
   rqrcode_core (2.1.0) sha256=f303b85df89c1b8fc5ee8dc19808c9dc4330e6329b660d99d4a8cbb36ca13051
   rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
