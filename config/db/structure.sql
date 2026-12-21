@@ -170,22 +170,6 @@ CREATE TYPE public.wake_reason_enum AS ENUM (
 
 
 --
--- Name: wifi_status_enum; Type: TYPE; Schema: public; Owner: -
---
-
-CREATE TYPE public.wifi_status_enum AS ENUM (
-    'no_shield',
-    'idle_status',
-    'no_ssid_avail',
-    'scan_completed',
-    'connected',
-    'connect_failed',
-    'connection_lost',
-    'disconnected'
-);
-
-
---
 -- Name: rodauth_get_salt(bigint); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -310,7 +294,7 @@ CREATE TABLE public.device_log (
     source_line integer CONSTRAINT device_logs_source_line_not_null NOT NULL,
     retry integer DEFAULT 0 CONSTRAINT device_logs_retry_not_null NOT NULL,
     wifi_signal integer DEFAULT 0 CONSTRAINT device_logs_wifi_signal_not_null NOT NULL,
-    wifi_status public.wifi_status_enum DEFAULT 'disconnected'::public.wifi_status_enum CONSTRAINT device_logs_wifi_status_not_null NOT NULL,
+    wifi_status text DEFAULT 'disconnected'::text CONSTRAINT device_logs_wifi_status_not_null NOT NULL,
     refresh_rate integer DEFAULT 0 CONSTRAINT device_logs_refresh_rate_not_null NOT NULL,
     sleep_duration bigint DEFAULT 0 CONSTRAINT device_logs_sleep_duration_not_null NOT NULL,
     firmware_version text CONSTRAINT device_logs_firmware_version_not_null NOT NULL,
@@ -1869,4 +1853,5 @@ INSERT INTO schema_migrations (filename) VALUES
 ('20261021084105_remove_device_width_and_height_columns.rb'),
 ('20261103161019_add_device_panel_revision_column.rb'),
 ('20261123093706_update_device_command_default.rb'),
-('20261123101009_add_device_screen_and_datetime_columns.rb');
+('20261123101009_add_device_screen_and_datetime_columns.rb'),
+('20261220000000_drop_wifi_status_enum.rb');
