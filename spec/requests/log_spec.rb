@@ -71,6 +71,21 @@ RSpec.describe "/api/log", :db do
     end
   end
 
+  context "with arbitrary WiFi status" do
+    before do
+      payload[:logs].first[:wifi_status] = "custom"
+      post routes.path(:api_log), payload.to_json, **headers
+    end
+
+    it "creates record" do
+      expect(repository.all.first).to have_attributes(wifi_status: "custom")
+    end
+
+    it "answers success (no content)" do
+      expect(last_response.status).to eq(204)
+    end
+  end
+
   context "with invalid ID header" do
     before do
       headers.delete "HTTP_ACCESS_TOKEN"
