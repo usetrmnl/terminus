@@ -34,9 +34,9 @@ module Terminus
       end
 
       def search key, value
-        playlist.where(Sequel.ilike(key, "%#{value}%"))
-                .order { created_at.asc }
-                .to_a
+        with_current_item.where(Sequel.ilike(key, "%#{value}%"))
+                         .order { created_at.asc }
+                         .to_a
       end
 
       def update_current_item id, item

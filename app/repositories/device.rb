@@ -25,10 +25,9 @@ module Terminus
       end
 
       def search key, value
-        device.combine(:model)
-              .where(Sequel.ilike(key, "%#{value}%"))
-              .order { created_at.asc }
-              .to_a
+        with_associations.where(Sequel.ilike(key, "%#{value}%"))
+                         .order { created_at.asc }
+                         .to_a
       end
 
       def update_by_api_key value, **attributes
