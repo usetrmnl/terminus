@@ -91,6 +91,7 @@ detectors:
       - Terminus::Chromium::Browser
   TooManyMethods:
     exclude:
+      - Terminus::Structs::Device
       - Terminus::Structs::Screen
   TooManyStatements:
     exclude:

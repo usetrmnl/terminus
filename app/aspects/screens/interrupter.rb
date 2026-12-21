@@ -6,7 +6,6 @@ module Terminus
   module Aspects
     module Screens
       # Renders immediate screen interrupt for device.
-      # :reek:DataClump
       class Interrupter
         include Deps[
           :i18n,

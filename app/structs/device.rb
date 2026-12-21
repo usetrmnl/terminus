@@ -6,7 +6,6 @@ require "refinements/hash"
 module Terminus
   module Structs
     # The device struct.
-    # :reek:TooManyMethods
     class Device < DB::Struct
       FAST_REFRESH = 15
 
