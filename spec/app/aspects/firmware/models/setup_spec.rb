@@ -24,7 +24,7 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
   describe "#initialize" do
     it "answers default attributes" do
       expect(model.to_h).to eq(
-        api_key: nil,
+        api_key: "",
         image_url: nil,
         message: "Device not registered.",
         status: 404,
@@ -38,7 +38,7 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
       payload = JSON model.to_json, symbolize_names: true
 
       expect(payload).to eq(
-        api_key: nil,
+        api_key: "",
         image_url: nil,
         message: "Device not registered.",
         status: 404,
