@@ -152,6 +152,18 @@
         <dd class="value"><%= device.wake_duration %> seconds</dd>
 
         <dt class="key">
+          Reset Reason
+          <%= scope(:popover_trigger_button, tip: :info, target: :reset_reason).render %>
+        </dt>
+        <dd class="value"><%= device.reset_reason %></dd>
+
+        <dt class="key">
+          Log Level
+          <%= scope(:popover_trigger_button, tip: :info, target: :log_level).render %>
+        </dt>
+        <dd class="value"><%= device.formatted_log_level %></dd>
+
+        <dt class="key">
           Sleep Start
           <%= scope(:popover_trigger_button, tip: :info, target: :sleep_start).render %>
         </dt>
