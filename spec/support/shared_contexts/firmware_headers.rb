@@ -18,9 +18,11 @@ RSpec.shared_context "with firmware headers" do
       "HTTP_HEIGHT" => "480",
       "HTTP_ID" => "A1:B2:C3:D4:E5:F6",
       "HTTP_IMAGE_CACHED" => "false",
+      "HTTP_LOG_LEVEL" => "info",
       "HTTP_MODEL" => "og",
       "HTTP_PERCENT_CHARGED" => "85",
       "HTTP_REFRESH_RATE" => "25",
+      "HTTP_RESET_REASON" => "ESP_RST_DEEPSLEEP",
       "HTTP_RSSI" => "-54",
       "HTTP_SENSORS" => "make=Sensirion;model=SCD41;kind=humidity;" \
                         "value=26;unit=percent;created_at=1735714800",

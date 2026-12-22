@@ -52,10 +52,12 @@ RSpec.describe Terminus::Aspects::Firmware::Headers::Parser do
           gauge_state_of_charge: 75,
           height: 480,
           image_cached: false,
+          log_level: "info",
           mac_address: "A1:B2:C3:D4:E5:F6",
           model_name: "og_plus",
           panel_revision: nil,
           refresh_rate: 25,
+          reset_reason: "ESP_RST_DEEPSLEEP",
           sensors: [
             {
               make: "Sensirion",

@@ -20,10 +20,12 @@ module Terminus
         optional(:HTTP_HEIGHT).filled :integer
         optional(:HTTP_ID).filled Types::MACAddress
         optional(:HTTP_IMAGE_CACHED).filled :bool
+        optional(:HTTP_LOG_LEVEL).filled :string
         optional(:HTTP_MODEL).filled :string
         optional(:HTTP_PANEL_REV).filled :string
         optional(:HTTP_PERCENT_CHARGED).filled :float
         optional(:HTTP_REFRESH_RATE).filled :integer
+        optional(:HTTP_RESET_REASON).filled :string
         optional(:HTTP_RSSI).filled :integer
         optional(:HTTP_SENSORS).maybe :string
         optional(:HTTP_SPECIAL_FUNCTION).filled :string
