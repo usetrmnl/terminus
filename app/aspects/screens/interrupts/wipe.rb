@@ -13,7 +13,7 @@ module Terminus
 
           def call device
             device_repository.update device.id, command: "screen_forward"
-            Success faux.with(name: "screen_wiper.png")
+            Success faux.with(name: "screen_wiper")
           end
         end
       end

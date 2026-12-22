@@ -9,7 +9,7 @@ RSpec.describe Terminus::Aspects::Screens::Interrupts::Wipe, :db do
     let(:device) { Factory[:device, command: "screen_wipe"] }
 
     it "answers screen" do
-      expect(interrupter.call(device).success).to have_attributes(name: "screen_wiper.png")
+      expect(interrupter.call(device).success).to have_attributes(name: "screen_wiper")
     end
 
     it "answers reverts to next screen command afterwards" do
