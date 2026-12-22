@@ -277,7 +277,9 @@ CREATE TABLE public.device (
     screen_duration integer DEFAULT 3600 NOT NULL,
     commanded_at timestamp without time zone,
     setup_at timestamp without time zone,
-    paused_at timestamp without time zone
+    paused_at timestamp without time zone,
+    reset_reason text,
+    log_level text DEFAULT 'info'::text CONSTRAINT device_log_level_not_null1 NOT NULL
 );
 
 
@@ -1854,4 +1856,5 @@ INSERT INTO schema_migrations (filename) VALUES
 ('20261103161019_add_device_panel_revision_column.rb'),
 ('20261123093706_update_device_command_default.rb'),
 ('20261123101009_add_device_screen_and_datetime_columns.rb'),
-('20261220000000_drop_wifi_status_enum.rb');
+('20261220000000_drop_wifi_status_enum.rb'),
+('20261222131920_add_device_reset_reason_and_log_level_columns.rb');
