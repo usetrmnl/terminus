@@ -25,7 +25,8 @@ module Terminus
           temperature_profile: display_profile,
           touchbar_mode: touch_bar,
           firmware_version:,
-          reset_firmware: firmware_reset
+          reset_firmware: firmware_reset,
+          verbose_logging: log_level
         }
       end
 
