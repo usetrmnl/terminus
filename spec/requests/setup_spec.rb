@@ -18,7 +18,8 @@ RSpec.describe "/api/setup", :db do
       api_key: match_device_api_key,
       image_url: %(#{settings.api_uri}/assets/setup.bmp),
       message: "Welcome to Terminus!",
-      status: 200
+      status: 200,
+      is_paired: true
     )
   end
 
@@ -30,7 +31,8 @@ RSpec.describe "/api/setup", :db do
       api_key: "",
       image_url: %(#{settings.api_uri}/assets/setup.bmp),
       message: "Welcome to Terminus!",
-      status: 200
+      status: 200,
+      is_paired: true
     )
   end
 
