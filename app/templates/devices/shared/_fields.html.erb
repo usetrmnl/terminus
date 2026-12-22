@@ -186,6 +186,20 @@
                     class: :value %>
   <% end %>
 
+  <%= scope(:form_field, key: :log_level, errors:).render do %>
+    <label class="key" for="device_log_level">
+      Log Level
+      <%= scope(:popover_trigger_button, tip: :info, target: :log_level).render %>
+    </label>
+
+    <% levels = [%w[Info info], %w[Debug debug]] %>
+    <%= tag.select id: :log_level, name: "device[log_level]", class: :value do %>
+      <% levels.each do |label, name| %>
+        <%= tag.option label, value: name, selected: (device.log_level == name if device) %>
+      <% end %>
+    <% end %>
+  <% end %>
+
   <%= scope(:form_field, key: :sleep_start_at, errors:).render do %>
     <label class="key" for="device_sleep_start_at">
       Sleep Start
