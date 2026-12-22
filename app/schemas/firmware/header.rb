@@ -3,7 +3,7 @@
 module Terminus
   module Schemas
     module Firmware
-      # Validates request headers.
+      # The header schema.
       Header = Dry::Schema.Params do
         optional(:HTTP_ACCESS_TOKEN).maybe :string
         optional(:HTTP_BATTERY_CAPACITY).filled :string

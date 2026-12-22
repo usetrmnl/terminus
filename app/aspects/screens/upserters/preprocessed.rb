@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Screens
       module Upserters
-        # Creates screen record with image attachment from preprocesed image URI.
+        # Creates record with image attachment from preprocesed image URI.
         class Preprocessed
           include Deps["mini_magick.image", repository: "repositories.screen"]
           include Dry::Monads[:result]

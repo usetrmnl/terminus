@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Models
-      # Finds model by model ID (primary) or device ID (fallback).
+      # Finds record by ID (primary) or device ID (fallback).
       class Finder
         include Deps[
           model_repository: "repositories.model",

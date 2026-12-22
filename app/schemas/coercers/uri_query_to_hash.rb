@@ -6,7 +6,7 @@ require "refinements/hash"
 
 module Terminus
   module Schemas
-    # Coerces key's URI query parameters value into a hash.
+    # Coerces key's URI query parameters value to a hash.
     module Coercers
       using Refinements::Hash
 

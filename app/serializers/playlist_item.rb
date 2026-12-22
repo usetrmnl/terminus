@@ -3,7 +3,7 @@
 
 module Terminus
   module Serializers
-    # A playlist item serializer for specific keys.
+    # A serializer of specific keys.
     class PlaylistItem
       KEYS = %i[id screen_id position created_at updated_at].freeze
 

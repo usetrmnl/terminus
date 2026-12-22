@@ -5,7 +5,7 @@ require "hanami/view"
 
 module Terminus
   module Views
-    # The application custom view context.
+    # The application root context.
     class Context < Hanami::View::Context
       include Deps[:htmx, :htmx_defaults]
 

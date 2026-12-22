@@ -3,7 +3,7 @@
 
 module Health
   module Views
-    # The slice view context.
+    # The slice root context.
     class Context < Hanami::View::Context
       include Deps[main_assets: "main.assets"]
     end

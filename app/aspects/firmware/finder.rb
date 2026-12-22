@@ -6,7 +6,7 @@ require "initable"
 module Terminus
   module Aspects
     module Firmware
-      # Finds firmware based on model ID and related attributes.
+      # Finds record based on model ID and related attributes.
       class Finder
         include Deps[:i18n, firmware_repository: "repositories.firmware"]
         include Dry::Monads[:result]

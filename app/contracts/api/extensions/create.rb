@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module API
       module Extensions
-        # The contract for extension creates.
+        # The create contract.
         class Create < Contract
           params do
             required(:extension).filled :hash do

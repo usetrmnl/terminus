@@ -10,7 +10,7 @@ require "refinements/pathname"
 module Terminus
   module Aspects
     module Screens
-      # Imports metadata enriched images as screens for rendering on devices.
+      # Imports metadata enriched images for rendering on devices.
       class Importer
         include Deps[
           "aspects.screens.upserter",

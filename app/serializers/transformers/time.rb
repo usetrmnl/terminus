@@ -4,7 +4,7 @@
 module Terminus
   module Serializers
     module Transformers
-      # Transforms SQL time to a string.
+      # Transforms SQL time into a string.
       Time = lambda do |value|
         case value
           when Sequel::SQLTime then value.to_s

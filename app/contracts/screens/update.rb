@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Screens
-      # Defines update contract.
+      # The update contract.
       class Update < Contract
         params do
           required(:id).filled :integer

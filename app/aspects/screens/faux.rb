@@ -5,7 +5,7 @@ require "wholeable"
 module Terminus
   module Aspects
     module Screens
-      # A screen imitation when you need a screen that behaves like one but isn't.
+      # An imitation record that behaves like a real one.
       class Faux
         include Wholeable[:id, :label, :name, :uri, :width, :height]
         include Deps[:assets]

@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Extensions
       module Imports
-        # The contract for an extension import.
+        # The create contract.
         class Create < Contract
           params do
             required(:extension).filled(:hash) do

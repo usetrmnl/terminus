@@ -7,7 +7,7 @@ module Terminus
   module Aspects
     module Extensions
       module Generators
-        # Uses Liquid template to render basic data.
+        # Uses a Liquid template to render basic data.
         class Basic
           include Deps[renderer: "superfluid.sanitize"]
           include Dry::Monads[:result]

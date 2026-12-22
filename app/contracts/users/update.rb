@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Users
-      # Defines user update contract.
+      # The update contract.
       class Update < Contract
         params do
           required(:id).filled :integer

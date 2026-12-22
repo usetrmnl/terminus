@@ -3,7 +3,7 @@
 
 module Terminus
   module Serializers
-    # A screen serializer for specific keys.
+    # A serializer of specific keys.
     class Screen
       KEYS = %i[id model_id label name created_at updated_at].freeze
 

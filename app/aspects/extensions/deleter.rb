@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Extensions
-      # Deletes an existing extension and job schedule.
+      # Deletes an existing record and job schedule.
       class Deleter
         include Deps["aspects.jobs.schedule", repository: "repositories.extension"]
         include Dry::Monads[:result]

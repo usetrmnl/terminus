@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Devices
-      # The contract for device creates.
+      # The create contract.
       class Create < Contract
         config.messages.namespace = :device
 

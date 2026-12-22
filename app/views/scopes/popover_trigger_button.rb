@@ -3,7 +3,7 @@
 module Terminus
   module Views
     module Scopes
-      # A customizable popover trigger button.
+      # A customized popover trigger button.
       class PopoverTriggerButton < Hanami::View::Scope
         def classes = locals.fetch __method__, "bit-popover-trigger"
 

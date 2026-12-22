@@ -5,7 +5,7 @@ require "initable"
 module Terminus
   module Aspects
     module Models
-      # A models synchronizer with Core server.
+      # Synchronizer records with Core server.
       class Synchronizer
         include Deps[
           :trmnl_api,

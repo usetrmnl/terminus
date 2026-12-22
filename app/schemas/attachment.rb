@@ -3,7 +3,7 @@
 
 module Terminus
   module Schemas
-    # Defines attachment schema.
+    # The attachment schema.
     Attachment = Dry::Schema.Params do
       required(:name).filled :string
       required(:type).filled :string

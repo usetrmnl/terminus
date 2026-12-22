@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 module Health
-  # The slice base view.
+  # The slice root view.
   class View < Terminus::View
   end
 end

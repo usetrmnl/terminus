@@ -7,7 +7,7 @@ module Terminus
   module Aspects
     module Extensions
       module Exchanges
-        # Updates an existing exchange.
+        # Updates an existing record.
         class Updater
           include Deps["aspects.jobs.schedule", repository: "repositories.extension_exchange"]
           include Initable[job: Terminus::Jobs::Extensions::ExchangeRefresh]

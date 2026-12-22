@@ -7,7 +7,7 @@ module Terminus
   module Aspects
     module Extensions
       module Generators
-        # Uses Liquid template to render images.
+        # Uses a Liquid template to render images.
         class Image
           include Deps[
             exchange_repository: "repositories.extension_exchange",

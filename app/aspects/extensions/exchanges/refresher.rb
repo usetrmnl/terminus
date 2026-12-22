@@ -7,7 +7,7 @@ module Terminus
   module Aspects
     module Extensions
       module Exchanges
-        # Updates an exchange based on multiple responses.
+        # Updates a record based on multiple responses.
         class Refresher
           include Deps[
             :i18n,

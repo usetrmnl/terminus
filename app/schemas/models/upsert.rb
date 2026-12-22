@@ -4,7 +4,7 @@
 module Terminus
   module Schemas
     module Models
-      # Defines model upsert schema.
+      # The upsert schema.
       Upsert = Dry::Schema.Params do
         required(:name).filled :string
         required(:label).filled :string

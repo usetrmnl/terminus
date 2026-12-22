@@ -4,7 +4,7 @@
 module Terminus
   module Schemas
     module Extensions
-      # Defines extension upsert schema.
+      # The upsert schema.
       Upsert = Dry::Schema.Params do
         required(:name).filled :string
         required(:label).filled :string

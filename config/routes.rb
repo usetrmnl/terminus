@@ -9,7 +9,7 @@ require_relative "../app/middleware/authenticator"
 require_relative "../app/middleware/previewer"
 
 module Terminus
-  # The application base routes.
+  # The application routes.
   class Routes < Hanami::Routes
     # Order matters.
     use Rack::Attack

@@ -4,7 +4,7 @@ require "core"
 
 module Terminus
   module Chromium
-    # Models configuration.
+    # Models the configuration.
     Model = Data.define :default_viewport, :browser_options, :maximums, :environment do
       def initialize default_viewport: Core::EMPTY_HASH,
                      browser_options: Core::EMPTY_HASH,

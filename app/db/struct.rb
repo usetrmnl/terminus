@@ -4,7 +4,7 @@ require "hanami/db/struct"
 
 module Terminus
   module DB
-    # The application database base struct.
+    # The application root struct.
     class Struct < Hanami::DB::Struct
     end
   end

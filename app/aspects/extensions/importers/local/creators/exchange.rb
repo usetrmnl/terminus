@@ -8,7 +8,7 @@ module Terminus
       module Importers
         module Local
           module Creators
-            # Creates exchange.
+            # Creates a new record.
             class Exchange
               include Deps[
                 "aspects.errors.detailer",

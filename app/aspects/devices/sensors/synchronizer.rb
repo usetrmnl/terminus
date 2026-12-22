@@ -10,7 +10,7 @@ module Terminus
   module Aspects
     module Devices
       module Sensors
-        # Creates or updates device sensor records based on hardware readings.
+        # Creates or updates records based on hardware readings.
         class Synchronizer
           include Deps[
             :settings,

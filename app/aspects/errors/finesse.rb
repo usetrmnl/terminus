@@ -8,7 +8,7 @@ require "refinements/hash"
 module Terminus
   module Aspects
     module Errors
-      # Builds details for global problems.
+      # Improves readability of messages.
       module Finesse
         extend Functionable
 

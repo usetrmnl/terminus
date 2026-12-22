@@ -7,7 +7,7 @@ module Terminus
   module Aspects
     module Extensions
       module Fetcher
-        # A specialized client for processing HTTP requests.
+        # Processes HTTP requests.
         class Client
           include Deps[:http]
           include Initable[source: Extensions::Source, special_header: "accept", response: Response]

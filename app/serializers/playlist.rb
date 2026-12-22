@@ -6,7 +6,7 @@ require "initable"
 
 module Terminus
   module Serializers
-    # A playlist serializer for specific keys.
+    # A serializer of specific keys.
     class Playlist
       include Initable[
         keys: %i[id name label current_item_id mode created_at updated_at],

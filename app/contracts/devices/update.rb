@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Devices
-      # The contract for device updates.
+      # The update contract.
       class Update < Contract
         config.messages.namespace = :device
 

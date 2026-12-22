@@ -6,7 +6,7 @@ require "refinements/hash"
 
 module Terminus
   module Schemas
-    # Coerces a key's JSON value into a hash.
+    # Coerces a key's JSON value to a hash.
     module Coercers
       using Refinements::Hash
 

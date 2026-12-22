@@ -2,7 +2,7 @@
 
 module Terminus
   module Repositories
-    # The user repository.
+    # The user status repository.
     class UserStatus < DB::Repository[:user_status]
       def all = user_status.to_a
 

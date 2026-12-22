@@ -3,7 +3,7 @@
 module Terminus
   module Aspects
     module Screens
-      # Defines the blueprint in which to create a screen.
+      # Defines the blueprint to create a record.
       Mold = Data.define(
         :model_id,
         :device_id,

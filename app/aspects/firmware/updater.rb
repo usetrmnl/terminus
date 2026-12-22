@@ -5,7 +5,7 @@ require "core"
 module Terminus
   module Aspects
     module Firmware
-      # Updates existing firmware with attachment and associations.
+      # Updates existing record with attachment and associations.
       class Updater
         include Deps[repository: "repositories.firmware"]
 

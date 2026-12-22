@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Extensions
       module Exchanges
-        # Deletes an existing exchange.
+        # Deletes an existing record.
         class Deleter
           include Deps[repository: "repositories.extension_exchange"]
           include Dry::Monads[:result]

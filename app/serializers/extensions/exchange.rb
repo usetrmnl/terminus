@@ -6,7 +6,7 @@ require "initable"
 module Terminus
   module Serializers
     module Extensions
-      # An extension serializer for specific keys.
+      # A serializer of specific keys.
       class Exchange
         KEYS = %i[
           id

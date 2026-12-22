@@ -5,7 +5,7 @@ require "yaml"
 module Terminus
   module Aspects
     module Models
-      # Exports a model for sharing.
+      # Exports a record for sharing.
       class Exporter
         include Deps[:settings, "aspects.zipper", palette_repository: "repositories.palette"]
 

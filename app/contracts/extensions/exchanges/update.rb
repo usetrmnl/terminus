@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Extensions
       module Exchanges
-        # The contract for extension exchange updating.
+        # The update contract.
         class Update < Contract
           params do
             required(:extension_id).filled :integer

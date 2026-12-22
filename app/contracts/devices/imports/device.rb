@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Devices
       module Imports
-        # Defines device import schema.
+        # The device contract.
         class Device < Contract
           params do
             required(:model_name).filled :string

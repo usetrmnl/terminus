@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Users
-      # Defines user create contract.
+      # The create contract.
       class Create < Contract
         params do
           required(:user).filled(:hash) do

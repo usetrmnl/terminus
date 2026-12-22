@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Designs
-      # The contract for a design import.
+      # The import contract.
       class Import < Contract
         params do
           required(:model_id).filled :integer

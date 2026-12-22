@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Extensions
       module Exchanges
-        # The contract for extension exchange creation.
+        # The create contract.
         class Create < Contract
           params do
             required(:extension_id).filled :integer

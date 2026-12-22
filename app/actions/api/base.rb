@@ -7,7 +7,7 @@ require_relative "../../aspects/errors/problem"
 module Terminus
   module Actions
     module API
-      # The base action.
+      # The root action.
       class Base < Action
         config.formats.accept :json
 

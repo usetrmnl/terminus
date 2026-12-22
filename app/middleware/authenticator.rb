@@ -5,7 +5,7 @@ require "core"
 
 module Terminus
   module Middleware
-    # Ensures paths, if given, are authenticated.
+    # Ensures route paths, if given, are authenticated.
     class Authenticator
       def initialize application, paths: Core::EMPTY_ARRAY
         @application = application

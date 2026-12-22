@@ -3,7 +3,7 @@
 
 module Terminus
   module Serializers
-    # A model serializer for specific keys.
+    # A serializer of specific keys.
     class Model
       KEYS = %i[
         default_palette_id

@@ -7,7 +7,7 @@ require_relative "../aspects/designs/event_source"
 
 module Terminus
   module Middleware
-    # Streams Server Side Events (SSE) for device screen previews.
+    # Streams Server Side Events (SSE) for screen previews.
     class Previewer
       include Initable[
         %i[req application],

@@ -3,7 +3,7 @@
 require "dry/validation"
 
 module Terminus
-  # Defines user create contract.
+  # The application root contract.
   class Contract < Dry::Validation::Contract
     config.messages.backend = :i18n
 

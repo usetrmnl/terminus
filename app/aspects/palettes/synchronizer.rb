@@ -6,7 +6,7 @@ require "refinements/hash"
 module Terminus
   module Aspects
     module Palettes
-      # A palettes synchronizer with Core server.
+      # Synchronizer records with Core server.
       class Synchronizer
         include Deps[:trmnl_api, repository: "repositories.palette"]
         include Initable[default_kind: "trmnl"]

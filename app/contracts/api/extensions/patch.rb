@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module API
       module Extensions
-        # The contract for extension patches.
+        # The patch contract.
         class Patch < Contract
           params do
             required(:id).filled :integer

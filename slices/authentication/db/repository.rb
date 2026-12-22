@@ -4,7 +4,7 @@ require "hanami/db/repo"
 
 module Authentication
   module DB
-    # The application database base repository.
+    # The slice root repository.
     class Repository < Terminus::DB::Repo
     end
   end

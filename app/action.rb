@@ -6,7 +6,7 @@ require "hanami/action"
 require "initable"
 
 module Terminus
-  # The application base action.
+  # The application root action.
   class Action < Hanami::Action
     handle_exception Dry::Types::SchemaError => :render_enum,
                      ROM::SQL::DatabaseError => :render_out_of_range,

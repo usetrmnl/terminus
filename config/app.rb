@@ -7,7 +7,7 @@ require "terminus/csp_appender"
 require_relative "initializers/universal_logger_patch"
 
 module Terminus
-  # The application base configuration.
+  # The application configuration.
   class App < Hanami::App
     RubyVM::YJIT.enable if defined? RubyVM::YJIT
     Dry::Schema.load_extensions :monads

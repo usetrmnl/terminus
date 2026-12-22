@@ -9,7 +9,7 @@ require "yaml"
 module Terminus
   module Aspects
     module Models
-      # Imports (creates) model from zip file.
+      # Imports (creates) record from zip file.
       class Importer
         include Deps[
           "aspects.unzipper",

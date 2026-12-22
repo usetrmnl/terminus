@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Extensions
-      # Clones an existing extension.
+      # Clones an existing record.
       class Cloner
         include Deps[
           "aspects.jobs.schedule",

@@ -4,7 +4,7 @@
 module Terminus
   module Schemas
     module Devices
-      # Defines device patch schema.
+      # The patch schema.
       Patch = Dry::Schema.Params do
         optional(:model_id).filled :integer
         optional(:playlist_id).filled :integer

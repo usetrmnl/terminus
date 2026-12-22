@@ -4,7 +4,7 @@ require "hanami/db/relation"
 
 module Terminus
   module DB
-    # The application database base relation.
+    # The application root relation.
     class Relation < Hanami::DB::Relation
     end
   end

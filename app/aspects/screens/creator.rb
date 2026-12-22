@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Screens
-      # Finds or creates a screen.
+      # Finds or creates a record.
       class Creator
         include Deps[
           "aspects.screens.builder",

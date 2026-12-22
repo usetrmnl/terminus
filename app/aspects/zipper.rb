@@ -5,7 +5,7 @@ require "refinements/string"
 
 module Terminus
   module Aspects
-    # A monadic compressor of zip file content.
+    # A zip file compressor.
     class Zipper
       include Deps["zip.output_stream"]
       include Dry::Monads[:result]

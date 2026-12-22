@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Devices
       module Imports
-        # Defines device bulk import schema.
+        # The bulk contract.
         class Bulk < Contract
           params { required(:rows).array(Device.schema) }
         end

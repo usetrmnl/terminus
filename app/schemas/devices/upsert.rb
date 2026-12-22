@@ -4,7 +4,7 @@
 module Terminus
   module Schemas
     module Devices
-      # Defines device upsert schema.
+      # The upsert schema.
       Upsert = Dry::Schema.Params do
         required(:model_id).filled :integer
         required(:playlist_id).maybe :integer

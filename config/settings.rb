@@ -4,7 +4,7 @@ require "core"
 require "terminus/types"
 
 module Terminus
-  # The application base settings.
+  # The application settings.
   class Settings < Hanami::Settings
     setting :allowed_uris, constructor: Terminus::Types::URIs, default: Core::EMPTY_STRING
     setting :api_access_token_period, constructor: Types::Params::Integer, default: 1_800

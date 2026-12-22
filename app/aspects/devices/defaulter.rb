@@ -5,7 +5,7 @@ require "securerandom"
 module Terminus
   module Aspects
     module Devices
-      # Builds default attributes for new devices.
+      # Builds default attributes.
       class Defaulter
         def initialize randomizer: SecureRandom, mac_address_builder: Devices::MACAddressBuilder
           @randomizer = randomizer

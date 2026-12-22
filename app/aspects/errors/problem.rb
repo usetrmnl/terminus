@@ -9,7 +9,7 @@ require "rfc/api/problem"
 module Terminus
   module Aspects
     module Errors
-      # Builds details for global problems.
+      # Builds problem details for API responses.
       module Problem
         extend Functionable
 

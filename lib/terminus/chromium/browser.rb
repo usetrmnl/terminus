@@ -10,7 +10,7 @@ require "refinements/string"
 
 module Terminus
   module Chromium
-    # A headless browser.
+    # The headless browser.
     class Browser
       include Deps[:settings, :i18n, :logger]
       include Initable[

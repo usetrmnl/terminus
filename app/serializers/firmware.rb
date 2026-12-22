@@ -5,7 +5,7 @@ require "initable"
 
 module Terminus
   module Serializers
-    # A model serializer for specific keys.
+    # A serializer of specific keys.
     class Firmware
       KEYS = %i[id version created_at updated_at].freeze
 

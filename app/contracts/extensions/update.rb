@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Extensions
-      # The contract for extension updates.
+      # The update contract.
       class Update < Contract
         config.messages.namespace = :extension
 

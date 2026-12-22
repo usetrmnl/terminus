@@ -5,7 +5,7 @@ require "yaml"
 module Terminus
   module Aspects
     module Extensions
-      # Exports extension attributes for sharing.
+      # Exports attributes for sharing.
       class Exporter
         include Deps[
           :settings,

@@ -9,7 +9,7 @@ module Terminus
       module Importers
         module Local
           module Creators
-            # Creates extension.
+            # Creates a new record.
             class Extension
               include Deps[
                 "aspects.errors.detailer",

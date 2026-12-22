@@ -9,7 +9,7 @@ require "yaml"
 module Terminus
   module Aspects
     module Designs
-      # Imports (creates) screen template from zip file.
+      # Imports (creates) record from zip file.
       class Importer
         include Deps[
           "aspects.unzipper",

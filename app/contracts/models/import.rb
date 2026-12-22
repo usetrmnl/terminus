@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Models
-      # The contract for an model import.
+      # The import contract.
       class Import < Contract
         params do
           required(:model).filled(:hash) { required(:attachment).filled Schemas::Attachment }

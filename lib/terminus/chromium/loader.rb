@@ -4,7 +4,7 @@ require "refinements/hash"
 
 module Terminus
   module Chromium
-    # Loads default configuration.
+    # The configuration loader.
     class Loader
       using Refinements::Hash
 

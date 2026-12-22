@@ -5,7 +5,7 @@ require "stringio"
 require "tempfile"
 
 module Terminus
-  # The custom types.
+  # The application types.
   module Types
     include Dry.Types(default: :strict)
 

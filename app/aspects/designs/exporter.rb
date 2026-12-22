@@ -5,7 +5,7 @@ require "yaml"
 module Terminus
   module Aspects
     module Designs
-      # Exports a design for sharing.
+      # Exports data for sharing.
       class Exporter
         include Deps[:settings, "aspects.zipper"]
 

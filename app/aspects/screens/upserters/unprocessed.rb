@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Screens
       module Upserters
-        # Creates screen record with image attachment from unprocessed image URI.
+        # Creates record with image attachment from unprocessed image URI.
         class Unprocessed
           include Deps[
             "mini_magick.image",

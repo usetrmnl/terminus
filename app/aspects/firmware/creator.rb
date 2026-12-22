@@ -5,7 +5,7 @@ require "core"
 module Terminus
   module Aspects
     module Firmware
-      # Creates new firmware with attachment and associations.
+      # Creates new record with attachment and associations.
       class Creator
         include Deps[repository: "repositories.firmware"]
 

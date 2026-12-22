@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Screens
-      # Builds a screen from HTML content.
+      # Builds record from HTML content.
       class Builder
         include Deps["aspects.screens.shoter", "aspects.screens.converter"]
         include Dry::Monads[:result]

@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Models
-      # Clones an existing model.
+      # Clones an existing record.
       class Cloner
         include Deps[repository: "repositories.model"]
         include Dry::Monads[:result]

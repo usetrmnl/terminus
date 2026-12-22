@@ -7,7 +7,7 @@ require "refinements/hash"
 module Terminus
   module Aspects
     module Firmware
-      # Transforms a raw firmware log into attributes fit for creating a device log record.
+      # Transforms a raw log into attributes fit for creating a device log record.
       class LogTransformer
         include Initable[key_map: {id: :external_id, special_function: :command}.freeze]
 

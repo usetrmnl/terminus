@@ -3,7 +3,7 @@
 
 module Terminus
   module Serializers
-    # A device serializer for specific keys.
+    # A serializer of specific keys.
     class Device
       KEYS = %i[
         id

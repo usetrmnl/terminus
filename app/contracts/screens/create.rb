@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Screens
-      # Defines create contract.
+      # The create contract.
       class Create < Contract
         params do
           required(:screen).filled(:hash) do

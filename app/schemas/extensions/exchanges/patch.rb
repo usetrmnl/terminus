@@ -5,7 +5,7 @@ module Terminus
   module Schemas
     module Extensions
       module Exchanges
-        # Defines extension exchange patch schema.
+        # The patch schema.
         Patch = Dry::Schema.Params do
           optional(:headers).maybe :hash
           optional(:verb).filled :string

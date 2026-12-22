@@ -4,7 +4,7 @@
 require "hanami/view"
 
 module Terminus
-  # The application base view.
+  # The application root view.
   class View < Hanami::View
   end
 end

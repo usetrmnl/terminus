@@ -5,7 +5,7 @@ require "refinements/hash"
 
 module Terminus
   module Schemas
-    # Coerces a key's line delimited string value into an array.
+    # Coerces a key's line delimited string value to an array.
     module Coercers
       using Refinements::Hash
 

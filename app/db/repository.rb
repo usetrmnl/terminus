@@ -4,7 +4,7 @@ require "hanami/db/repo"
 
 module Terminus
   module DB
-    # The application database base repository.
+    # The application root repository.
     class Repository < Hanami::DB::Repo
     end
   end

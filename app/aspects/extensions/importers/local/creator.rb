@@ -10,7 +10,7 @@ module Terminus
     module Extensions
       module Importers
         module Local
-          # Creates extension from zip file export.
+          # Creates record from zip file export.
           class Creator
             include Deps[
               "aspects.unzipper",

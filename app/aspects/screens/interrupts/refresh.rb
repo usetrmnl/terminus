@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Screens
       module Interrupts
-        # Renders refresh screen.
+        # Refreshes current screen.
         class Refresh
           include Deps[
             "aspects.screens.creator",

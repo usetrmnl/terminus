@@ -4,7 +4,7 @@ require "hanami/db/struct"
 
 module Authentication
   module DB
-    # The application database base struct.
+    # The slice root struct.
     class Struct < Terminus::DB::Struct
     end
   end

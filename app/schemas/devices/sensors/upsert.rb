@@ -5,7 +5,7 @@ module Terminus
   module Schemas
     module Devices
       module Sensors
-        # Defines device sensor upsert schema.
+        # The upsert schema.
         Upsert = Dry::Schema.Params do
           required(:make).filled :string
           required(:model).filled :string

@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Extensions
       module Exchanges
-        # Creates a new exchange.
+        # Creates a new record.
         class Creator
           include Deps["aspects.jobs.schedule", repository: "repositories.extension_exchange"]
           include Initable[job: Terminus::Jobs::Extensions::ExchangeRefresh]

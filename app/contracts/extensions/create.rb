@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Extensions
-      # The contract for extension creation.
+      # The create contract.
       class Create < Contract
         config.messages.namespace = :extension
 

@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Models
-      # The contract for model creation.
+      # The create contract.
       class Create < Contract
         config.messages.namespace = :model
 

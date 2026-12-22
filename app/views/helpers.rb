@@ -7,7 +7,7 @@ require "refinements/string"
 
 module Terminus
   module Views
-    # The view helpers.
+    # The application root helpers.
     module Helpers
       extend Hanami::View::Helpers::TagHelper
 

@@ -5,7 +5,7 @@ require "initable"
 
 module Terminus
   module Serializers
-    # An extension serializer for specific keys.
+    # A serializer of specific keys.
     class Extension
       KEYS = %i[
         id

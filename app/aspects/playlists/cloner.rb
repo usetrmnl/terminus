@@ -5,7 +5,7 @@ require "dry/monads"
 module Terminus
   module Aspects
     module Playlists
-      # Clones an existing playlist.
+      # Clones an existing record.
       class Cloner
         include Deps[
           repository: "repositories.playlist",

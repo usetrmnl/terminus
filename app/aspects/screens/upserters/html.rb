@@ -6,7 +6,7 @@ module Terminus
   module Aspects
     module Screens
       module Upserters
-        # Creates screen record with image attachment from HTML content.
+        # Creates record with image attachment from HTML content.
         class HTML
           include Deps["aspects.screens.builder", repository: "repositories.screen"]
           include Dry::Monads[:result]

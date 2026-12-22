@@ -4,7 +4,7 @@ module Terminus
   module Contracts
     module Devices
       module Imports
-        # The contract for an device import from source content.
+        # The import from source content contract.
         class Source < Contract
           params do
             required(:devices).filled(:hash) do

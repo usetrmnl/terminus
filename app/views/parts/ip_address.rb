@@ -5,7 +5,7 @@ require "hanami/view"
 module Terminus
   module Views
     module Parts
-      # The dashboard presenter.
+      # The IP address presenter.
       class IPAddress < Hanami::View::Part
         def address = addr.ip_address
 

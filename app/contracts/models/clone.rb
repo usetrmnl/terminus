@@ -3,7 +3,7 @@
 module Terminus
   module Contracts
     module Models
-      # The contract for model cloning.
+      # The clone contract.
       class Clone < Contract
         config.messages.namespace = :model
 

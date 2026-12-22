@@ -7,7 +7,7 @@ require "refinements/hash"
 module Terminus
   module Aspects
     module Screens
-      # Initializes and builds a screen mold.
+      # Initializes and builds a mold for further processing.
       class Molder
         include Deps[
           "aspects.models.finder",

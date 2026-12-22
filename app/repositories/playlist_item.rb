@@ -2,7 +2,7 @@
 
 module Terminus
   module Repositories
-    # The playlist repository.
+    # The playlist item repository.
     class PlaylistItem < DB::Repository[:playlist_item]
       commands :create, delete: :by_pk
 

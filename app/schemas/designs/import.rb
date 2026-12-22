@@ -4,7 +4,7 @@
 module Terminus
   module Schemas
     module Designs
-      # Defines import schema.
+      # The import schema.
       Import = Dry::Schema.Params do
         required(:version).filled Types::Version
         required(:name).filled :string

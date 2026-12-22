@@ -8,7 +8,7 @@ module Terminus
   module Aspects
     module Extensions
       module Generators
-        # Uses Liquid template to render poll data.
+        # Uses a Liquid template to render poll data.
         class Poll
           include Deps[
             "aspects.extensions.exchanges.refresher",

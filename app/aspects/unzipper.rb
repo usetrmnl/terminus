@@ -6,7 +6,7 @@ require "refinements/string"
 
 module Terminus
   module Aspects
-    # A monadic decompressor of zip file content.
+    # A zip file decompressor.
     class Unzipper
       include Deps[:i18n, "zip.file"]
       include Initable[max_files: 10, max_file_size: 1024**2]
