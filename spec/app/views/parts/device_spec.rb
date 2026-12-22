@@ -7,6 +7,27 @@ RSpec.describe Terminus::Views::Parts::Device, :db do
 
   let(:device) { Factory[:device] }
 
+  describe "#battery_measurement_label" do
+    it "answers only percentage when not charging" do
+      expect(part.battery_measurement_label).to eq("Battery (70%)")
+    end
+
+    it "answers charging when charging" do
+      allow(device).to receive(:charging).and_return(true)
+      expect(part.battery_measurement_label).to eq("Charging")
+    end
+
+    it "answers charging when battery voltage is at minimum voltage" do
+      allow(device).to receive(:battery_voltage).and_return(4.2)
+      expect(part.battery_measurement_label).to eq("Charging")
+    end
+
+    it "answers charging when battery voltage is higher than minimum voltage" do
+      allow(device).to receive(:battery_voltage).and_return(4.5)
+      expect(part.battery_measurement_label).to eq("Charging")
+    end
+  end
+
   describe "#current_screen" do
     let :device do
       Terminus::Aspects::Devices::Creator.new.call(model_id: Factory[:model].id).value!
@@ -48,30 +69,15 @@ RSpec.describe Terminus::Views::Parts::Device, :db do
     end
   end
 
-  describe "#battery_measurement_label" do
-    it "answers only percentage when not charging" do
-      expect(part.battery_measurement_label).to eq("Battery (70%)")
-    end
-
-    it "answers charging when charging" do
-      allow(device).to receive(:charging).and_return(true)
-      expect(part.battery_measurement_label).to eq("Charging")
-    end
-
-    it "answers charging when battery voltage is at minimum voltage" do
-      allow(device).to receive(:battery_voltage).and_return(4.2)
-      expect(part.battery_measurement_label).to eq("Charging")
-    end
-
-    it "answers charging when battery voltage is higher than minimum voltage" do
-      allow(device).to receive(:battery_voltage).and_return(4.5)
-      expect(part.battery_measurement_label).to eq("Charging")
-    end
-  end
-
   describe "#formatted_display_profile" do
     it "answers capitalized label" do
       expect(part.formatted_display_profile).to eq("Default")
+    end
+  end
+
+  describe "#formatted_log_level" do
+    it "answers capitalized label" do
+      expect(part.formatted_log_level).to eq("Info")
     end
   end
 
@@ -98,6 +104,17 @@ RSpec.describe Terminus::Views::Parts::Device, :db do
     end
   end
 
+  describe "#version_link" do
+    it "answers linked version" do
+      expect(part.version_link).to eq(%(<a href="/firmware">1.2.3</a>))
+    end
+
+    it "answers none link" do
+      allow(device).to receive(:firmware_version).and_return(nil)
+      expect(part.version_link).to eq(%(<a href="/firmware">None</a>))
+    end
+  end
+
   describe "#wake_description" do
     it "answers description when present" do
       allow(device).to receive(:wake_reason).and_return("Woken from test.")
@@ -117,17 +134,6 @@ RSpec.describe Terminus::Views::Parts::Device, :db do
     it "answers band and signal when band is positive" do
       allow(device).to receive(:wifi_band).and_return(2.4)
       expect(part.wifi_measurement_label).to eq("2.4 GHz (90%)")
-    end
-  end
-
-  describe "#version_link" do
-    it "answers linked version" do
-      expect(part.version_link).to eq(%(<a href="/firmware">1.2.3</a>))
-    end
-
-    it "answers none link" do
-      allow(device).to receive(:firmware_version).and_return(nil)
-      expect(part.version_link).to eq(%(<a href="/firmware">None</a>))
     end
   end
 end
