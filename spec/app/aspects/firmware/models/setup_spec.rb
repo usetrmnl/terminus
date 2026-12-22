@@ -14,7 +14,8 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
           api_key: "abc123",
           image_url: %(#{Hanami.app[:settings].api_uri}/assets/setup.bmp),
           message: "Welcome to Terminus!",
-          status: 200
+          status: 200,
+          is_paired: true
         ]
       )
     end
@@ -26,7 +27,8 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
         api_key: nil,
         image_url: nil,
         message: "Device not registered.",
-        status: 404
+        status: 404,
+        is_paired: false
       )
     end
   end
@@ -39,7 +41,8 @@ RSpec.describe Terminus::Aspects::Firmware::Models::Setup, :db do
         api_key: nil,
         image_url: nil,
         message: "Device not registered.",
-        status: 404
+        status: 404,
+        is_paired: false
       )
     end
   end
