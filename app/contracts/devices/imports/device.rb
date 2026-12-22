@@ -20,6 +20,7 @@ module Terminus
             optional(:command).filled :string
             optional(:screen_duration).filled :integer, gteq?: 0
             optional(:touch_bar).filled :string
+            optional(:log_level).filled :string
             optional(:sleep_start_at).maybe :string
             optional(:sleep_stop_at).maybe :string
           end

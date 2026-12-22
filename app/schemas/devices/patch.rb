@@ -32,6 +32,7 @@ module Terminus
         optional(:touch_bar).filled :string
         optional(:wake_duration).maybe :integer
         optional(:wake_reason).filled :string
+        optional(:log_level).filled :string
         optional(:sleep_start_at).maybe :string
         optional(:sleep_stop_at).maybe :string
         optional(:synced_at).maybe :string
