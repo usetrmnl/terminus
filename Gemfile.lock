@@ -245,7 +245,7 @@ GEM
     htmx (4.2.0)
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
-    http (6.0.6)
+    http (6.0.7)
       http-cookie (~> 1.0)
       llhttp (~> 0.6.1)
     http-cookie (1.1.6)
@@ -559,7 +559,7 @@ GEM
       refinements (~> 14.0)
       zeitwerk (~> 2.8)
     transproc (1.1.1)
-    trmnl-api (0.24.0)
+    trmnl-api (0.25.0)
       cogger (~> 2.3)
       containable (~> 2.5)
       core (~> 3.4)
@@ -754,7 +754,7 @@ CHECKSUMS
   hanami-view (3.1.0) sha256=7a1a0868553c1f01c35ab0805ae1ca353a4232b7876b59411d4e2a8afac597db
   hanami-webconsole (3.1.0) sha256=e89c23ecb749c6ec72b8cb4f6b6cdb033108f9b52f36252ea674a20d770cd5f0
   htmx (4.2.0) sha256=6aa873b3cc35eaae9728fb8fc23d40f86bfe0326a440d640bab2288ac69d6c2e
-  http (6.0.6) sha256=96899e9ad2b6a919f0d37b93bdc770cb6eaa8b3a96db24cda473f4984d258637
+  http (6.0.7) sha256=d869152cbb62a71a2b307a6a017470cc9c16d633f1c8465757d592117fe78857
   http-cookie (1.1.6) sha256=ba4b82be64de61dc281243dac70e3c382c45142f20268ed9276a3670c93feaa9
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   icalendar (2.14.0) sha256=e1eec38259d66b9461c702f33d405b35258a49785e59068e7c26e987bccf68b5
@@ -881,7 +881,7 @@ CHECKSUMS
   tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
   tone (3.5.0) sha256=abbe788e9f984e9105c7545803915267363e07343c8486427174da43e554b9b8
   transproc (1.1.1) sha256=b2f9a85ecaf7064f0b3893ffac929de9fd713b13f5aaf822b0bd091fd6f5c8c2
-  trmnl-api (0.24.0) sha256=978ab90729f7f1b61484280c797d64c0785fa435a2088438203d08598741b051
+  trmnl-api (0.25.0) sha256=92084994de90ebf4312d61d100e1d28ea144e989988fed95a34c602095209dc2
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613

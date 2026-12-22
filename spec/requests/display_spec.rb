@@ -35,7 +35,8 @@ RSpec.describe "/api/display", :db do
       temperature_profile: "default",
       touchbar_mode: "tap",
       action: "timer",
-      playlist_image_names: nil
+      playlist_image_names: nil,
+      verbose_logging: "info"
     )
   end
 
@@ -70,7 +71,8 @@ RSpec.describe "/api/display", :db do
       temperature_profile: "default",
       touchbar_mode: "tap",
       action: "identify",
-      playlist_image_names: nil
+      playlist_image_names: nil,
+      verbose_logging: "info"
     )
   end
 
@@ -109,7 +111,8 @@ RSpec.describe "/api/display", :db do
       temperature_profile: "default",
       touchbar_mode: "tap",
       action: "timer",
-      playlist_image_names: nil
+      playlist_image_names: nil,
+      verbose_logging: "info"
     )
   end
 
@@ -172,7 +175,8 @@ RSpec.describe "/api/display", :db do
         temperature_profile: "default",
         touchbar_mode: "tap",
         action: nil,
-        playlist_image_names: nil
+        playlist_image_names: nil,
+        verbose_logging: "info"
       )
     end
 
