@@ -353,7 +353,7 @@ GEM
     prism (2.3.0-x86_64-linux-gnu)
     prism (2.3.0-x86_64-linux-musl)
     public_suffix (7.1.0)
-    puma (8.2.0)
+    puma (8.2.1)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -369,11 +369,11 @@ GEM
       rack (>= 3)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -396,7 +396,7 @@ GEM
     repl_type_completor (0.1.18)
       prism (>= 1.0)
       rbs (>= 2.7.0)
-    rexml (3.5.1)
+    rexml (3.5.2)
     rfc-api-problem (0.2.0)
       rack (~> 3.0)
       rexml (~> 3.4)
@@ -527,7 +527,7 @@ GEM
     sidekiq-scheduler (6.0.2)
       rufus-scheduler (~> 3.2)
       sidekiq (>= 7.3, < 9)
-    simplecov (1.3.2)
+    simplecov (1.3.3)
     sod (2.6.0)
       cogger (~> 2.3)
       containable (~> 2.5)
@@ -543,7 +543,7 @@ GEM
       versionaire (~> 15.3)
       zeitwerk (~> 2.8)
     stringio (3.2.3)
-    strscan (3.2.0)
+    strscan (3.2.1)
     superfluid (0.3.0)
       base64 (~> 0.3)
       containable (~> 2.5)
@@ -812,7 +812,7 @@ CHECKSUMS
   prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
   prism (2.3.0-x86_64-linux-musl) sha256=e431e11aa598aef88563449db6f58bb60217634be1721f662af8d8a3e4d4261c
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
-  puma (8.2.0) sha256=236da0618bbdfeca3e386cbe62ec186f712ec6f1227a8569a531392dcd9f8fde
+  puma (8.2.1) sha256=cc7dd32aa23331099407b3337600bc6e51612e6f7a0cc7d413f0e1e1fafed7b0
   raabro (1.5.0) sha256=3f998a7bc84f9c84df3ab580634d2e0a5bda4f0841168d56035f529c9877440a
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
@@ -822,8 +822,8 @@ CHECKSUMS
   rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
-  rbs (4.3.0) sha256=b8d2b93b10b13599251ffc47545773b10856ca42be83b1339c743e28ed4c9ee0
-  rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
+  rbs (4.4.0) sha256=4e33e5fb6735a0a0bae8acc726c34f0cc404c47dd0895ec27c0b317f59b5463a
+  rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
   redcarpet (3.6.1) sha256=d444910e6aa55480c6bcdc0cdb057626e8a32c054c29e793fa642ba2f155f445
   redis (6.1.1) sha256=dd9c591a518c21ba42aa8d275dc7068d25dc4a352911280a644ec2abd0ebe573
   redis-client (0.31.0) sha256=6820cb2a21e6795a823141f50fd25e655de2b8dc8ff833b43509a27b0263fd75
@@ -832,7 +832,7 @@ CHECKSUMS
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   repl_type_completor (0.1.18) sha256=38f6f99076512d3f38f1a0fe177226d2260908d1220dc5294877a45370010f39
-  rexml (3.5.1) sha256=4403168ff667e7506ed1f325a5ac4da95ba674fd340c578635337ef84571c4fc
+  rexml (3.5.2) sha256=29fd9a1f0562a45eb9c4244d814731bac8371e587d22bf4a10ba472222640d0a
   rfc-api-problem (0.2.0) sha256=1494dceee3eb2fd59f5f8e64541fdc669542bd26446ac20674df03e6dce0dc41
   roda (3.111.0) sha256=15b3c48e52d563b1ab621cab314231be3b5dcb39afc87a718481ec18bd2b200e
   rodauth (2.52.1) sha256=31f0f7357822349d539139130e7d5915486ba734181fe43417c03accae4ace72
@@ -870,11 +870,11 @@ CHECKSUMS
   shrine (3.12.1) sha256=dfc8269b775c8700e869cfea0ec75bc1e809b291d0794698668afef25ad738d9
   sidekiq (8.1.8) sha256=27cde03db00d3b683b75225733a37f9b6537ef8067e7b377e216e553d21f9104
   sidekiq-scheduler (6.0.2) sha256=1065f1a989e750849de1d23d1f34338c104ed6ec5a6dc22a2620c5af54a2d6fc
-  simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
+  simplecov (1.3.3) sha256=a24750402d426b580bcc84f65058b2e290bbc230b90122dbadc685af81a3a427
   sod (2.6.0) sha256=848bf5c5ac714be3efa9ef7179aeb96d1ab2993819d13dcf657d5c67387e4f9c
   spek (5.6.0) sha256=dbe8e6d2e76288f5c490d15b0417e8a6a47842e6985687b3503689ec5d452b7c
   stringio (3.2.3) sha256=a1efa290dd9230be713d21ea2108c34683e18b9a3e1a35c0dda62d9cda760be3
-  strscan (3.2.0) sha256=602853681e6952472a74f79f3d50cdaac7dc23bdf658587d9505b8130af2f114
+  strscan (3.2.1) sha256=4cc1ca69281dbf5d2c217ae3398757e6e9b85dc454dd123cbe06323d07d58895
   superfluid (0.3.0) sha256=f4e97329358d30bc3c32201cfb4984f7138335fb187cffaa11a953b89313037d
   tempfile (0.3.2) sha256=5c35f90a620e429fb948ef54decf774dc26d36c2d63d285a2914884c42d80482
   temple (0.10.7) sha256=369fe560adb6534674ce232899c2232df614bcb29c5359b05efedff7a57ed9c0
@@ -899,4 +899,4 @@ RUBY VERSION
   ruby 4.0.10
 
 BUNDLED WITH
-  4.1.3
+  4.1.4
