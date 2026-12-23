@@ -5,7 +5,7 @@ development = ENV.fetch("HANAMI_ENV", "development") == "development"
 require "localhost" if development
 
 Bundler.require :tools if development
-Bundler.root.join("tmp").then { |path| path.mkdir unless path.exist? }
+Bundler.root.join("tmp").then(&:mkpath)
 
 max_threads = ENV.fetch "HANAMI_MAX_THREADS", 5
 min_threads = ENV.fetch "HANAMI_MIN_THREADS", max_threads
