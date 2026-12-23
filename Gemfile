@@ -65,18 +65,18 @@ group :quality do
   gem "simplecov", "~> 1.0", require: false
 end
 
-group :development, :test do
-  gem "dotenv", "~> 3.1"
+group :development do
+  gem "hanami-webconsole", "~> 3.1"
+  gem "localhost", "~> 1.3"
+  gem "rake", "~> 13.4"
 end
 
 group :development, :cli do
   gem "hanami-reloader", "~> 3.1"
 end
 
-group :development do
-  gem "hanami-webconsole", "~> 3.1"
-  gem "localhost", "~> 1.3"
-  gem "rake", "~> 13.4"
+group :development, :test do
+  gem "dotenv", "~> 3.1"
 end
 
 group :test do
