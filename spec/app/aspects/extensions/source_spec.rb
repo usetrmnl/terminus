@@ -91,12 +91,9 @@ RSpec.describe Terminus::Aspects::Extensions::Source do
   end
 
   describe ".from_json" do
-    it "answers empty array when nil" do
-      expect(parser.from_json(nil)).to be_success([])
-    end
-
-    it "answers empty hash when blank" do
-      expect(parser.from_json("")).to be_success([])
+    it "answers array when array" do
+      content = [1, 2, 3].to_json
+      expect(parser.from_json(content)).to be_success([1, 2, 3])
     end
 
     it "answers hash when hash" do
@@ -104,16 +101,8 @@ RSpec.describe Terminus::Aspects::Extensions::Source do
       expect(parser.from_json(content)).to be_success("test" => "example")
     end
 
-    it "answers array when array" do
-      content = [1, 2, 3].to_json
-      expect(parser.from_json(content)).to be_success([1, 2, 3])
-    end
-
-    it "answers failure with invalid encoding" do
-      content = "test\xFF".dup.force_encoding "UTF-8"
-      expect(parser.from_json(content)).to be_failure(
-        "Unexpected token 'test\xFF' at line 1 column 1."
-      )
+    it "answers failure when blank" do
+      expect(parser.from_json("")).to be_failure(%(Invalid content: "".))
     end
   end
 

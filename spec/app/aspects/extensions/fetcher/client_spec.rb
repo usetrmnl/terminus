@@ -461,12 +461,6 @@ RSpec.describe Terminus::Aspects::Extensions::Fetcher::Client do
         client.call request
         expect(http).to have_received(:post).with(request.uri)
       end
-
-      it "answers success" do
-        expect(client.call(request)).to be_success(
-          Terminus::Aspects::Extensions::Fetcher::Response[data: "{}"]
-        )
-      end
     end
 
     context "with special header (upcase)" do

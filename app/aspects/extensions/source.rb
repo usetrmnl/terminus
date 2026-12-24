@@ -36,12 +36,7 @@ module Terminus
 
         def from_image(content) = Success content
 
-        def from_json content
-          content = String(content).empty? ? Core::EMPTY_ARRAY : JSON(content)
-          Success content
-        rescue ::JSON::ParserError => error
-          Failure "#{error.message.up}."
-        end
+        def from_json(content, loader: Hanami.app[:omni_loader]) = loader[:json].call content
 
         def from_text content
           Success String(content).split

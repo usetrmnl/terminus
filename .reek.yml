@@ -140,16 +140,17 @@ detectors:
     enabled: false
   UtilityFunction:
     exclude:
-      - Terminus::Refines::Icalender
       - "::Icalendar::Event#coordinates"
       - Terminus::Aspects::Croner
-      - Terminus::Aspects::Errors::Problem#duplicate
-      - Terminus::Aspects::Errors::Problem#foreign_key
-      - Terminus::Aspects::Errors::Problem#out_of_range
-      - Terminus::Aspects::Liquid::Filters#json
       - Terminus::Aspects::Errors::Finesse#duplicate
       - Terminus::Aspects::Errors::Finesse#foreign_key
       - Terminus::Aspects::Errors::Finesse#out_of_range
+      - Terminus::Aspects::Errors::Problem#duplicate
+      - Terminus::Aspects::Errors::Problem#foreign_key
+      - Terminus::Aspects::Errors::Problem#out_of_range
+      - Terminus::Aspects::Extensions::Source#from_json
+      - Terminus::Aspects::Liquid::Filters#json
+      - Terminus::Refines::Icalender
 
 directories:
   "app/actions/**":
