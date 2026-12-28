@@ -21,12 +21,6 @@ RSpec.describe Terminus::Aspects::Unzipper do
       expect(unzipper.call(io)).to be_success("test.txt" => "Test")
     end
 
-    it "answers failure when type error" do
-      expect(unzipper.call(StringIO.new)).to be_failure(
-        "No implicit conversion of StringIO into String"
-      )
-    end
-
     it "answers failure when zip can't be decompressed" do
       file = class_double Zip::File
       unzipper = described_class.new(file:)

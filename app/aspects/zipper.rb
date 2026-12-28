@@ -23,7 +23,7 @@ module Terminus
         output_stream.write_buffer { self.class.compress manifest, it }
                      .tap(&:rewind)
                      .then { Success it }
-      rescue TypeError, Zip::Error => error
+      rescue Zip::Error => error
         Failure error.message.up
       end
     end

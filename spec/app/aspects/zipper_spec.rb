@@ -24,12 +24,6 @@ RSpec.describe Terminus::Aspects::Zipper do
       expect(zipper.call(manifest)).to match(Success(kind_of(StringIO)))
     end
 
-    it "answers failure with invalid type" do
-      expect(zipper.call({bogus: Object.new})).to be_failure(
-        "No implicit conversion of Object into String"
-      )
-    end
-
     it "answers failure with zip error" do
       stream = class_double Zip::OutputStream
       zipper = described_class.new output_stream: stream

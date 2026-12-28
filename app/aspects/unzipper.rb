@@ -16,7 +16,7 @@ module Terminus
 
       def call io
         file.open_buffer(io) { break decompress it }
-      rescue TypeError, Zip::Error => error
+      rescue Zip::Error => error
         Failure error.message.up
       end
 
