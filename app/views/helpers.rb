@@ -77,7 +77,7 @@ module Terminus
       def human_time(value) = (value.strftime "%I:%M %p" if value)
 
       def pluralize value, suffix, count = 0
-        %(#{count} #{value.pluralize suffix, count})
+        %(#{count} #{value.pluralize count, suffix:})
       end
 
       def select_options list, default: DEFAULT_OPTION

@@ -20,7 +20,7 @@ module Terminus
           model.then { helpers.link_to it.label, routes.path(:model, id: it.id) }
         end
 
-        def total_models = models.size.then { %(#{it} #{"model".pluralize "s", it}) }
+        def total_models = models.size.then { %(#{it} #{"model".pluralize it}) }
       end
     end
   end

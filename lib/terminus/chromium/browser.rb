@@ -109,7 +109,7 @@ module Terminus
 
           i18n.translate "aspects.browser.process_timeout",
                          seconds:,
-                         label: "second".pluralize("s", seconds)
+                         label: "second".pluralize(seconds)
         end
       end
 
@@ -136,7 +136,7 @@ module Terminus
         seconds = application_options.fetch :timeout, 0
         message = i18n.translate "aspects.browser.timeout",
                                  seconds:,
-                                 label: "second".pluralize("s", seconds)
+                                 label: "second".pluralize(seconds)
 
         logger.error { message }
         Failure message
