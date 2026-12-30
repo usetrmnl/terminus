@@ -34,6 +34,7 @@ gem "marcel", "~> 2.1"
 gem "metapath", "~> 1.0"
 gem "mini_magick", "~> 5.4"
 gem "nori", "~> 2.9"
+gem "omni_loader", ">= 0.1"
 gem "pg", "~> 1.7", force_ruby_platform: true
 gem "pipeable", "~> 3.0"
 gem "puma", "~> 8.2"
