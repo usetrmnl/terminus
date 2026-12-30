@@ -38,7 +38,7 @@ module Terminus
 
           def maybe_alter_mime_type headers, response
             type = headers && headers.transform_keys(&:downcase)[special_header]
-            [type || response.mime_type, response.body]
+            [type || response.mime_type, response.body.to_s]
           end
 
           def parse type, body

@@ -240,7 +240,7 @@ RSpec.describe Terminus::Aspects::Extensions::Fetcher::Client do
 
       it "answers success" do
         result = client.call request.with(headers: {content_type: "image/png"})
-        expect(result).to be_success(Terminus::Aspects::Extensions::Fetcher::Response.new)
+        expect(result).to be_success(Terminus::Aspects::Extensions::Fetcher::Response[data: "{}"])
       end
     end
 
