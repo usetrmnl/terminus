@@ -3,7 +3,7 @@
 require "hanami_helper"
 
 RSpec.describe Terminus::Middleware::Previewer do
-  subject(:middleware) { described_class.new application, pattern: %r(/preview/(?<id>.+)) }
+  subject(:middleware) { described_class.new application, pattern: %r(preview/(?<id>\d+)) }
 
   let(:application) { proc { [200, {}, []] } }
 
@@ -28,11 +28,7 @@ RSpec.describe Terminus::Middleware::Previewer do
     it "passes ID to event stream" do
       event_stream = class_spy Terminus::Aspects::Designs::EventSource
 
-      middleware = described_class.new(
-        application,
-        pattern: %r(/preview/(?<id>.+)),
-        event_stream:
-      )
+      middleware = described_class.new(application, pattern: %r(preview/(?<id>.+)), event_stream:)
 
       middleware.call environment
 
@@ -59,6 +55,11 @@ RSpec.describe Terminus::Middleware::Previewer do
       middleware.call environment
 
       expect(environment.dig("rack.session.options", :skip)).to be(true)
+    end
+
+    it "answers original response when path matches but is nested" do
+      path.replace "/preview/1/screen"
+      expect(middleware.call(environment)).to eq([200, {}, []])
     end
 
     it "answers original response when path doesn't match" do

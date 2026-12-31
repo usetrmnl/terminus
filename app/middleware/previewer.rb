@@ -24,7 +24,7 @@ module Terminus
         request = Rack::Request.new environment
         path = request.path
 
-        case path.match pattern
+        case path.match %r(\A/#{pattern}\z)
           in id: then response id, environment
           else application.call environment
         end
