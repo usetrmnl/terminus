@@ -530,7 +530,7 @@ GEM
       zeitwerk (~> 2.8)
     stringio (3.2.3)
     strscan (3.2.1)
-    superfluid (1.0.0)
+    superfluid (1.1.0)
       base64 (~> 0.3)
       containable (~> 3.0)
       core (~> 4.0)
@@ -653,7 +653,7 @@ DEPENDENCIES
   sidekiq (~> 8.1)
   sidekiq-scheduler (~> 6.0)
   simplecov (~> 1.4)
-  superfluid (~> 1.0)
+  superfluid (~> 1.1)
   trmnl-api (~> 0.26)
   versionaire (~> 16.0)
   warning (~> 1.6)
@@ -839,7 +839,7 @@ CHECKSUMS
   spek (6.0.0) sha256=c2ed5779360eba6ba23ff32c071512df5434ba3b24af4e2bc558ec7732da366d
   stringio (3.2.3) sha256=a1efa290dd9230be713d21ea2108c34683e18b9a3e1a35c0dda62d9cda760be3
   strscan (3.2.1) sha256=4cc1ca69281dbf5d2c217ae3398757e6e9b85dc454dd123cbe06323d07d58895
-  superfluid (1.0.0) sha256=28f1e31f24e3a4ac88cebbec76d85a6e935f40735213bc9824e957133762b6b8
+  superfluid (1.1.0) sha256=24305ecf914a0f63bf2b945040f26e3f422897050332d53cbd1c0b1a487f3214
   tempfile (0.3.2) sha256=5c35f90a620e429fb948ef54decf774dc26d36c2d63d285a2914884c42d80482
   temple (0.10.7) sha256=369fe560adb6534674ce232899c2232df614bcb29c5359b05efedff7a57ed9c0
   tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
