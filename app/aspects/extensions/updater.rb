@@ -17,16 +17,13 @@ module Terminus
 
           return Failure "Unable to find extension ID: #{id}." unless extension
 
-          validate(extension, attributes, validator).fmap do |result|
-            update id, extension.screen_name, result.to_h
-          end
+          validator.call(attributes)
+                   .to_monad
+                   .alt_map { [extension, it] }
+                   .fmap { |result| update id, extension.screen_name, result.to_h }
         end
 
         private
-
-        def validate extension, attributes, validator
-          validator.call(attributes).to_monad.alt_map { [extension, it] }
-        end
 
         def update id, old_name, attributes
           extension = repository.update id, attributes.fetch(:extension, Core::EMPTY_HASH)

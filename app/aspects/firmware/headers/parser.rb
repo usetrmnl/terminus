@@ -23,10 +23,7 @@ module Terminus
           end
 
           def call headers
-            logger.debug do
-              message = i18n.translate "aspects.firmware.headers.parser.debug"
-              {tags: tags(headers), message:}
-            end
+            log headers
 
             pipe headers,
                  validate(schema, as: :to_h),
@@ -39,9 +36,16 @@ module Terminus
 
           attr_reader :schema, :model
 
-          def tags headers
-            headers.select { |key, _| key.start_with? "HTTP_" }
-                   .then { [it] }
+          def log headers
+            logger.debug do
+              message = i18n.translate "aspects.firmware.headers.parser.debug"
+
+              {
+                tags: headers.select { |key, _| key.start_with? "HTTP_" }
+                             .then { [it] },
+                message:
+              }
+            end
           end
         end
       end

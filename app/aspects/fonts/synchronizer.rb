@@ -23,23 +23,13 @@ module Terminus
         end
 
         def call
-          root = settings.fonts_root.mkpath
           names = YAML.load_file(configuration_path).fetch "names"
-
-          delete_unknown_files root, names
-          names.map { download_to root, it }
+          names.map { download_to delete_unknown_files(names), it }
         end
 
         private
 
         attr_reader :configuration_path, :root_uri
-
-        def delete_unknown_files root, names
-          root.files
-              .map { it.basename.to_s }
-              .then { |locals| locals - names }
-              .each { root.join(it).delete }
-        end
 
         def download_to root, name
           path = root.join name
@@ -47,6 +37,17 @@ module Terminus
           return Success path if path.exist?
 
           downloader.call("#{root_uri}/#{name}").fmap { |response| path.write response.body }
+        end
+
+        def delete_unknown_files names
+          root = settings.fonts_root.mkpath
+
+          root.files
+              .map { it.basename.to_s }
+              .then { |locals| locals - names }
+              .each { root.join(it).delete }
+
+          root
         end
       end
     end

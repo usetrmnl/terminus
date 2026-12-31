@@ -35,6 +35,7 @@ detectors:
       - Terminus::Action#authorize
       - Terminus::Aspects::Devices::Creator#maybe_redact_api_key
       - Terminus::Aspects::Devices::Importer#process
+      - Terminus::Aspects::Devices::Sensors::Synchronizer#find_with
       - Terminus::Aspects::Devices::Updater#maybe_clear_paused_at
       - Terminus::Aspects::Errors::Detailer#build_message
       - Terminus::Aspects::Errors::Finesse#enum
@@ -43,10 +44,12 @@ detectors:
       - Terminus::Aspects::Extensions::Exchanges::Refresher#fetch
       - Terminus::Aspects::Extensions::Fetcher::Client#build_detailed_failure
       - Terminus::Aspects::Extensions::Fetcher::Client#maybe_alter_mime_type
+      - Terminus::Aspects::Extensions::Fetcher::Client#process
       - Terminus::Aspects::Extensions::Importers::Remote::Extractor#build
       - Terminus::Aspects::Extensions::Importers::Remote::Transformers::Kind#process
       - Terminus::Aspects::Extensions::Renderers::Image#render_multiple
       - Terminus::Aspects::Firmware::Synchronizer#attach
+      - Terminus::Aspects::Fonts::Synchronizer#delete_unknown_files
       - Terminus::Aspects::Playlists::ScreenOptioner#call
       - Terminus::Aspects::Screens::Builder#screenshot
       - Terminus::Aspects::Screens::Compressor#convert
@@ -71,6 +74,7 @@ detectors:
       - Terminus::Repositories::Screen#create_with_image
       - Terminus::Repositories::Screen#update_with_image
       - Terminus::Superfluid::Filters::NumberToCurrency#call
+      - Terminus::Views::Parts::Device#dimensions
   LongParameterList:
     enabled: false
   ManualDispatch:
