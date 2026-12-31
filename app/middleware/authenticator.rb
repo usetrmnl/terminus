@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require "core"
+require "rack"
 
 module Terminus
   module Middleware
@@ -13,7 +14,9 @@ module Terminus
       end
 
       def call environment
-        if paths.any? { environment["PATH_INFO"].start_with? it }
+        path = Rack::Utils.unescape_path environment["PATH_INFO"].to_s
+
+        if paths.any? { path.start_with? %r(\A/#{it}) }
           authenticate environment
         else
           application.call environment
