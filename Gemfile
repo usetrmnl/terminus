@@ -61,7 +61,7 @@ gem "wholeable", "~> 3.0"
 group :quality do
   gem "caliber", "~> 0.102"
   gem "git-lint", "~> 12.0"
-  gem "reek", "~> 6.6", require: false
+  gem "reek", "~> 6.7", require: false
   gem "rubocop-sequel", "~> 0.4"
   gem "simplecov", "~> 1.4", require: false
 end
