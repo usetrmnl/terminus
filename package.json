@@ -19,12 +19,12 @@
     "codemirror": "^6.0.2",
     "esbuild": "^0.28.2",
     "hanami-assets": "^3.1.0",
-    "htmx-remove": "^4.2.0",
+    "htmx-remove": "^4.3.0",
     "htmx-slide": "^0.8.1",
     "htmx.org": "^4.0.2"
   },
   "overrides": {
-    "glob": "^14.0.2"
+    "glob": "^15.0.20"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
