@@ -14,8 +14,8 @@ module Terminus
     # Order matters.
     use Rack::Attack
     use Authentication::Middleware
-    use Middleware::Authenticator, paths: %w[/preview /sidekiq]
-    use Middleware::Previewer, pattern: %r(/preview/(?<id>.+))
+    use Middleware::Authenticator, paths: %w[preview sidekiq]
+    use Middleware::Previewer, pattern: %r(preview/(?<id>\d+))
     mount Sidekiq::Web, at: "/sidekiq"
     use Rack::Deflater
     use Rack::Static,
