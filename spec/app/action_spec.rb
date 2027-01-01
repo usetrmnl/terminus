@@ -105,7 +105,7 @@ RSpec.describe Terminus::Action do
 
       it "fails when not implemented" do
         expectation = proc { action.call Hash.new }
-        expect(&expectation).to raise_error(NoMethodError, /must be implemented/)
+        expect(&expectation).to raise_error(AbstractMethodError, /must be implemented/)
       end
     end
   end
